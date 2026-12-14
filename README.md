@@ -50,6 +50,7 @@ sgot/
 │   └── glosario.md      # siglas y términos
 ├── correcciones/         # cambios aprobados que contradicen el informe de referencia (Cnn)
 ├── db/                  # scripts de apoyo (datos de prueba, respaldos); el esquema vive en migraciones
+├── scripts/             # utilidades de un solo uso (no forman parte del producto)
 ├── src/                 # código fuente (entidades, DbContext, migraciones)
 └── tests/               # pruebas
 ```

@@ -40,4 +40,4 @@ Documentos, reglas y tareas del plan que se ajustaron.
 |---|---|---|---|
 | [C001](C001-modelo-code-first.md) | El esquema se define en C# con EF Core Code First; se descarta el modelo físico del informe como implementación | D11 | 2026-12-13 |
 | [C002](C002-cuatro-estados.md) | Cuatro estados de orden y catálogo `EstadoPago` separado | D12 | 2026-12-13 |
-| [C003](C003-historial-de-estados.md) | El historial de cambios de estado es una entidad creada por migración | D13 | 2026-12-13 |
+| [C004](C004-columnas-en-ingles.md) | Las columnas del tablero usan los nombres de GitHub en inglés; se elimina Ready | D14 | 2026-12-14 |

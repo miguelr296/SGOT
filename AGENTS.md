@@ -47,7 +47,7 @@ Aplicación web **local** que reemplaza el cuaderno físico del taller. Cuatro m
 - Ramas `sN-xx` (una por tarjeta), PR a `main` con `Closes #N`. Sin revisor externo, el PR se revisa con la lista del DoD (`docs/plan/sprints.md` 5.4).
 - Commits con prefijo `feat:`, `fix:`, `test:`, `docs:`.
 - Tags semanales `semana-01`… `semana-06` y `final`.
-- Tablero Kanban en GitHub Projects: Por Hacer · En Desarrollo (WIP 1) · En Pruebas · Finalizado. Tareas de la semana 1 en `docs/plan/kanban.md` sección 7.
+- Tablero Kanban en GitHub Projects: Backlog · In progress (WIP 1) · In review (WIP 2) · Done. Tareas de la semana 1 en `docs/plan/kanban.md` sección 7.
 
 ## Uso del asistente
 

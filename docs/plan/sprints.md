@@ -93,7 +93,7 @@ Detalle de tareas: [tablero Kanban](kanban.md#7-sprint-1--tareas).
 
 ## 5.4 Definición de terminado (DoD)
 
-Una tarea pasa a **Finalizado** solo si:
+Una tarea pasa a **Done** solo si:
 
 - [ ] Está en `main` mediante un PR con `Closes #N`, revisado con esta lista.
 - [ ] Compila y las pruebas pasan.
