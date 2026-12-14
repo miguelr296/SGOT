@@ -76,6 +76,12 @@ D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. 
 **Alternativas:** guardar solo la fecha del último cambio en `Orden`; una tabla de auditoría genérica.
 **Por qué:** R08, R09 (120 min en máquina) y `CierreOperativo` necesitan la secuencia completa con fecha y hora; el historial también permite reconstruir quién cambió qué.
 
+## D14 — Columnas del tablero en inglés
+**Fecha:** 2026-12-14 · **Fuente:** decisión del desarrollador · **Corrección:** [C004](../correcciones/C004-columnas-en-ingles.md)
+**Decisión:** el tablero usa los nombres por defecto de GitHub Projects: **Backlog, In progress, In review y Done**. Se elimina la opción `Ready`. Se mantienen cuatro columnas y los límites WIP: In progress = 1, In review = 2.
+**Alternativas:** traducir las opciones a español (Por Hacer, En Desarrollo, En Pruebas, Finalizado).
+**Por qué:** la plantilla de GitHub ya viene en inglés; renombrar obligaría a tocar opciones y automatizaciones. Los cuatro estados y su orden no cambian, solo la etiqueta visible.
+
 ---
 
 ## Preguntas abiertas (resolver y pasar a Dnn)

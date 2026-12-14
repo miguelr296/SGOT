@@ -8,7 +8,7 @@
 
 - Cada tarjeta es un **Issue** de GitHub.
 - Cada sprint es una **Iteración** (campo *Iteration* de 1 semana).
-- Al abrir un PR se escribe `Closes #N` y la tarjeta pasa sola a Finalizado al hacer merge.
+- Al abrir un PR se escribe `Closes #N` y la tarjeta pasa sola a Done al hacer merge.
 
 ## 6.2 Columnas
 
@@ -16,22 +16,22 @@ Son los cuatro estados del informe (5.1).
 
 | Columna | Qué contiene | Límite WIP |
 |---|---|---|
-| **Por Hacer** | Tareas de la semana, detalladas y pendientes | — |
-| **En Desarrollo** | Lo que se trabaja ahora | **1** |
-| **En Pruebas** | PR abierto o funcionalidad en verificación | **2** |
-| **Finalizado** | Cumple la [definición de terminado](sprints.md#54-definición-de-terminado-dod) | — |
+| **Backlog** | Tareas de la semana, detalladas y pendientes | — |
+| **In progress** | Lo que se trabaja ahora | **1** |
+| **In review** | PR abierto o funcionalidad en verificación | **2** |
+| **Done** | Cumple la [definición de terminado](sprints.md#54-definición-de-terminado-dod) | — |
 
-El límite WIP solo se muestra en rojo en GitHub; no se impone solo. Si **En Pruebas** llega a 2, se cierra eso antes de empezar algo nuevo.
+El límite WIP solo se muestra en rojo en GitHub; no se impone solo. Si **In review** llega a 2, se cierra eso antes de empezar algo nuevo.
 
 ## 6.2.1 Configuración de GitHub Projects (una sola vez, tarjeta S1-02)
 
 1. Crear el proyecto: perfil → *Projects* → *New project* → plantilla **Kanban**.
 2. Vincularlo al repositorio (*Projects → Link a project*).
-3. Renombrar las opciones del campo `Status` a: Por Hacer, En Desarrollo, En Pruebas, Finalizado.
+3. Renombrar las opciones del campo `Status` a: Backlog, In progress, In review, Done. Borrar la opción `Ready` que trae la plantilla.
 4. Límites WIP: menú **⋯** de la columna → *Set limit*.
 5. Campos: `Sprint` (*Iteration*, 1 semana), `Estimación` (*Number*, horas), `Prioridad` (*Single select*: Núcleo, Si alcanza).
 6. Etiquetas del repo: `codigo`, `pruebas`, `docs`, `configuracion`, `riesgo`.
-7. Automatizaciones (*Workflows*): *Item closed → Finalizado*, *Pull request merged → Finalizado*, *Auto-add to project*.
+7. Automatizaciones (*Workflows*): *Item closed → Done*, *Pull request merged → Done*, *Auto-add to project*.
 8. Cargar tarjetas: **+ Add item** → título con ID → **⋯ → Convert to issue**.
 
 > Si la interfaz no coincide (GitHub la cambia seguido), comparar con una captura antes de improvisar.
@@ -75,3 +75,5 @@ Entregable: modelo de dominio en C# con migración inicial y diccionario de dato
 | S1-06 | Crear entidades financieras y de cierre (CuentaPorCobrar, Pago, CierreOperativo, HistorialEstadoOrden) | codigo | 3 | Entidades creadas; relaciones 1:1 y 1:N configuradas; migración aplicada | S1-05 |
 | S1-07 | Definir claves, índices y restricciones en EF Core | codigo | 2 | PK, FK, UNIQUE, longitudes y precisión configuradas; insertar un registro huérfano falla | S1-06 |
 | S1-08 | Cerrar diccionario de datos y revisión del modelo | docs | 3 | Diccionario actualizado desde las entidades; modelo revisado contra el informe (referencia funcional); capítulo de la semana 1 | S1-07 |
+
+Issues del sprint: S1-01 [#1](https://github.com/miguelr296/SGOT/issues/1) · S1-02 [#2](https://github.com/miguelr296/SGOT/issues/2) · S1-03 [#3](https://github.com/miguelr296/SGOT/issues/3) · S1-04 [#4](https://github.com/miguelr296/SGOT/issues/4) · S1-05 [#5](https://github.com/miguelr296/SGOT/issues/5) · S1-06 [#6](https://github.com/miguelr296/SGOT/issues/6) · S1-07 [#7](https://github.com/miguelr296/SGOT/issues/7) · S1-08 [#8](https://github.com/miguelr296/SGOT/issues/8).
