@@ -1,0 +1,2657 @@
+ "Año De La Esperanza Y El Fortalecimiento De La Democracia" Universidad Nacional José
+                               Faustino Sánchez Carrión
+
+
+
+
+                                       CURSO:
+
+                          COMPLEMENTO ESPECIALIZADO
+
+                                      DOCENTE:
+
+                           JORGE LUIS BARROZO GUILLEN
+
+                                     ALUMNOS:
+
+                    BARTROLO CUEVA CHRISTOFER GIACCOMO
+
+                         CLAROS RIVERA, MIGUEL ADOLFO
+
+                     HUARANGA CARREÑO PABLO SEBASTIAN
+
+                          LUIS CLEMENTE JESUS ALBERTO
+
+                         SANCHEZ ZAMBRANO LUIS ANGEL
+
+                                       TITULO:
+
+EVALUACIÓN DE RIESGOS TECNOLÓGICOS Y DESPLIEGUE OPERATIVO DEL SISTEMA
+    DE GESTIÓN DE ÓRDENES Y TIEMPOS (SGOT) PARA LA EMPRESA CLIVERA.
+
+                                      CICLO: VI
+
+                                  Huacho 2026
+Índice
+1 INTRODUCCIÓN .................................................................................................................. 5
+
+2 ANÁLISIS DE LA EMPRESA “CLIVERA BORDADOS” ................................................. 6
+
+   2.1 Perfil de la Empresa: ........................................................................................................ 6
+
+       2.1.1 Estructura Organizacional ......................................................................................... 6
+
+       2.1.2 Infraestructura Tecnológica y Activos Fijos ............................................................. 6
+
+       2.1.3 Compromisos Financieros Corrientes ....................................................................... 6
+
+   2.2 Caso de Uso de Negocio "As-Is" (Estado Actual): .......................................................... 7
+
+3 PROPUESTA DEL PROYECTO DE TI: SISTEMA DE GESTIÓN DE ÓRDENES Y
+TIEMPOS (SGOT) .................................................................................................................. 10
+
+   3.1 Objetivos del proyecto: .................................................................................................. 10
+
+       3.1.1 Descripción de la Solución Propuesta..................................................................... 10
+
+       3.1.2 Objetivo General ..................................................................................................... 10
+
+       3.1.3 Objetivos Específicos.............................................................................................. 10
+
+   3.2 Alcance del proyecto (Producto Mínimo Viable - MVP): ............................................. 11
+
+       3.2.1 Módulo de Seguridad y Control de Accesos........................................................... 11
+
+       3.2.2 Módulo de Gestión Comercial ................................................................................ 11
+
+       3.2.3 Módulo de Monitoreo de Producción ..................................................................... 12
+
+       3.2.4 Módulo de Caja y Liquidación Comercial .............................................................. 12
+
+       Exclusiones Explícitas (Fuera de Alcance)...................................................................... 13
+
+   3.3 Arquitectura Tecnológica y Conectividad: .................................................................... 14
+
+       3.3.1 Sustento del Stack Tecnológico .............................................................................. 14
+
+       3.3.2 Modelo de Conectividad: Red Local a Costo Cero (Zona Wi-Fi) .......................... 15
+
+   3.4 Cronograma de Ejecución y Presupuesto del Proyecto ................................................. 16
+
+       3.4.1 Metodología de Estimación de Esfuerzo (Horas-Hombre) ..................................... 16
+
+       3.4.2 Tabla de Cronograma de Actividades (WBS/EDT por Semanas) .......................... 16
+
+       3.4.3 Presupuesto Analítico de Inversión vs. Desembolso Financiero ............................ 17
+
+       3.4.4 Justificación Financiera del Esquema "Costo Cero"............................................... 18
+4 IDENTIFICACION Y ANÁLISIS DE RIESGOS DEL PROYECTO ................................ 19
+
+  4.1 Riesgos Financieros: ...................................................................................................... 19
+
+     4.1.1 Riesgo F1: Degradación de Rendimiento del Hardware por Concurrencia de
+     Servicios ........................................................................................................................... 19
+
+     4.1.2 Riesgo F2: Costo de Oportunidad por Retraso en el Cronograma de Desarrollo
+     (Tiempo vs. Dinero) ......................................................................................................... 20
+
+     4.1.3 Riesgo F3: Desestabilización del Flujo de Caja por Fallos Críticos post-Despliegue
+     .......................................................................................................................................... 20
+
+  4.2 Riesgos Estratégicos: ..................................................................................................... 21
+
+     4.2.1 Riesgo E1: Fricción Operativa por Capacidad de Soporte Técnico Limitada ........ 21
+
+     4.2.2 Riesgo E2: Vulnerabilidad Estratégica por Dependencia Total de la Red
+     Inalámbrica Móvil ............................................................................................................ 21
+
+     4.2.3 Riesgo E3: Resistencia al Cambio frente a la Disciplina de Digitación Digital ..... 22
+
+  4.3 Riesgos de Desempeño: ................................................................................................. 22
+
+     4.3.1 Riesgo D1: Inconsistencia en la Recaudación por Procesamiento Manual de
+     Métodos de Pago Diversos............................................................................................... 22
+
+     4.3.2 Riesgo D2: Contaminación de Métricas de Tiempo por Omisión de Cierre de
+     Estados de Producción ..................................................................................................... 23
+
+     4.3.3 Riesgo D3: Errores de Estimación por Carga Inicial de Datos de Puntadas
+     Incorrectas "al ojo" .......................................................................................................... 24
+
+     4.3.4 Riesgo D4: Pérdida de Integridad y Disponibilidad de Datos Históricos por
+     Ausencia de Respaldos Automatizados. .......................................................................... 24
+
+  4.4 Riesgos Externos:........................................................................................................... 25
+
+     4.4.1 Riesgo X1: Paralización Crítica por Falla Mecánica o Eléctrica en la Maquinaria
+     Industrial (Dependencia de Hardware Externo) .............................................................. 25
+
+     4.4.2 Riesgo X2: Interrupción de Operaciones por Desabastecimiento de la Cadena de
+     Suministro ........................................................................................................................ 25
+
+  4.5 Matriz de Impacto de Riesgos en las Restricciones del Proyecto .................................. 26
+
+  4.6 Análisis Estadístico y Promedio de Criticidad por Restricción ..................................... 28
+   4.7 Interpretación Metodológica del Perfil de Riesgo del Proyecto .................................... 29
+
+   4.8 Plan de Acción y Estrategias de Respuesta a los Riesgos (Enfoque PMBOK) ............. 31
+
+   4.9 Gobernanza y Seguimiento de Riesgos mediante los Dominios de Desempeño del
+   PMBOK 7 ............................................................................................................................ 33
+
+   4.10 Análisis de Riesgos Tecnológicos y Seguridad de la Información mediante MAGERIT
+   v3.......................................................................................................................................... 35
+
+       4.10.1 Identificación de Activos Críticos ........................................................................ 35
+
+       4.10.2 Relación de Dependencia entre Activos ............................................................... 36
+
+       4.10.3 Evaluación de Riesgos sobre las Dimensiones de Seguridad de la Información .. 37
+
+       4.10.4 Salvaguardas Tecnológicas Asociadas ................................................................. 38
+
+       4.10.5 Integración del Enfoque PMBOK y MAGERIT .................................................. 38
+
+5 DESARROLLO E IMPLEMENTACIÓN DEL SGOT ....................................................... 40
+
+   5.1 Metodología de Desarrollo e Implementación ............................................................... 40
+
+   5.2 Arquitectura del Sistema ................................................................................................ 41
+
+       5.2.1 Arquitectura Física .................................................................................................. 42
+
+       5.2.2 Arquitectura Lógica ................................................................................................ 43
+
+   5.3 Diseño y Modelado de la Base de Datos ....................................................................... 45
+
+       5.3.1 Modelo Entidad – Relación (MER) ........................................................................ 45
+
+       5.3.2 Modelo Lógico ........................................................................................................ 49
+
+       5.3.3 Modelo Físico del SGOT ........................................................................................ 53
+
+       5.3.4 Diccionario de Datos............................................................................................... 55
+
+6 CONCLUSIONES Y RECOMENDACIONES ................................................................... 64
+
+   6.1 Conclusiones .................................................................................................................. 64
+
+   6.2 Recomendaciones .......................................................................................................... 65
+
+7 BIBLIOGRAFIA .................................................................................................................. 67
+
+8 ANEXOS .............................................................................................................................. 68
+
+   8.1 ANEXO A ...................................................................................................................... 68
+
+   8.2 ANEXO B ...................................................................................................................... 70
+                                     1 INTRODUCCIÓN
+
+El panorama empresarial actual exige que incluso las micro y pequeñas empresas (MYPES)
+en etapas tempranas de operación adopten tecnologías de la información (TI) no solo para
+automatizar tareas rutinarias, sino como un pilar fundamental para la recopilación de datos y
+la toma de decisiones estratégicas. En el sector de la manufactura textil y el bordado
+computarizado, la eficiencia operativa digital suele ser un terreno inexplorado; las actividades
+diarias se gestionan tradicionalmente mediante métodos analógicos y empíricos que ocultan
+ineficiencias críticas bajo la fachada de extenuantes jornadas laborales o saturación de tareas.
+
+El propósito del presente documento es formular, analizar y estructurar de manera integral la
+propuesta de implementación de un Sistema de Gestión de Órdenes y Tiempos (SGOT)
+desarrollado bajo el ecosistema de Microsoft (C# ASP.NET Core y SQL Server Express) con
+un despliegue de arquitectura cliente-servidor en red local. Este proyecto de TI está diseñado
+específicamente para mitigar la "ceguera de capacidad" productiva en un taller de bordado
+computarizado con diez meses de fundación. A través del modelado de procesos de negocio
+actuales y la planificación orientada a datos, se busca dotar a la organización de
+predictibilidad operativa para equilibrar la alta demanda con sus obligaciones financieras
+fijas.
+
+Asimismo, este informe pone un foco riguroso en la Gestión de Riesgos de TI,
+reconociéndola como una disciplina obligatoria en la ingeniería de software moderna. Ningún
+sistema informático se construye de forma aislada a la realidad económica y logística de la
+organización que lo albergará. Por lo tanto, se identifican, catalogan y evalúan los riesgos
+transversales del proyecto divididos en cuatro cuadrantes fundamentales: financieros,
+estratégicos, de desempeño y externos. Anticipar las vulnerabilidades asociadas a la
+infraestructura local disponible (como la dependencia de una sola laptop de diseño y la
+conectividad mediante la zona Wi-Fi de un dispositivo móvil) garantiza que el esfuerzo de
+desarrollo de software actúe como un catalizador de crecimiento seguro y no como un factor
+de disrupción o pérdida de capital para el negocio.
+               2 ANÁLISIS DE LA EMPRESA “CLIVERA BORDADOS”
+
+2.1 Perfil de la Empresa:
+
+   •   Nombre Comercial: Clivera Bordados
+   •   Giro de Negocio: Manufactura Textil y Servicios de Bordado Computarizado.
+   •   Tiempo de Operación: 10 meses.
+   •   Ubicación Física: Centro Comercial ACOMERSUR, Distrito de Huacho, Provincia de
+       Huaura, Departamento de Lima.
+
+   2.1.1 Estructura Organizacional
+
+   El modelo de gestión de la empresa es de carácter unipersonal y centralizado. La
+   administración, la operación de la maquinaria, la atención al cliente y el diseño
+   digitalizado (ponchado) son ejecutados exclusivamente por una sola persona. Aunque la
+   empresa opera principalmente bajo este esquema, durante periodos de alta demanda se
+   incorpora ocasionalmente personal de apoyo para actividades operativas. A pesar de ello,
+   esta centralización de funciones implica que cualquier ineficiencia en el manejo del
+   tiempo impacta directamente en todas las áreas del negocio, desde la producción hasta las
+   finanzas.
+
+   2.1.2 Infraestructura Tecnológica y Activos Fijos
+
+   La capacidad instalada para responder a la demanda local se compone de dos activos
+   tecnológicos principales:
+
+       •   Línea de Producción: Una (1) máquina bordadora industrial automatizada de
+           cuatro (4) cabezales. Su rendimiento óptimo depende de una programación
+           continua de tareas para evitar que los cabezales queden inactivos.
+       •   Estación de Trabajo: Una (1) computadora portátil (laptop) dedicada al
+           desarrollo de matrices en formatos industriales “. EMB” y “. DST” y a la
+           comunicación ocasional con los clientes. Este equipo opera de manera
+           ininterrumpida en el taller, actuando como el núcleo de procesamiento de los
+           diseños antes de ser transferidos a la bordadora.
+
+   2.1.3 Compromisos Financieros Corrientes
+
+   Para garantizar la continuidad operativa en su ubicación comercial, el negocio debe cubrir
+   una estructura de costos fijos obligatorios:
+
+       •   Costo de Arrendamiento (OPEX): Un pago mensual estipulado de 580.00 soles
+           por el uso del local en el C.C. ACOMERSUR.
+       •   Servicio de la Deuda: Una obligación financiera activa derivada de un préstamo
+           bancario de 15,000.00 soles, el cual fue invertido en la adquisición de la
+           maquinaria industrial. La puntualidad de estos pagos exige un flujo de caja
+           mensual mínimo y constante.
+
+2.2 Caso de Uso de Negocio "As-Is" (Estado Actual):
+
+El proceso crítico seleccionado para este análisis es la Gestión de Órdenes de Producción y
+Control de Entregas. A continuación, se describe la secuencia operativa actual, la cual se
+ejecuta de forma analógica utilizando un cuaderno físico como único soporte de información,
+alineada con los Casos de Uso de Negocio (CUN) modelados:
+
+
+
+
+Figura 1. Diagrama de Casos de Uso de Negocio - Estado Actual (As-Is).
+
+A. Flujo de Trabajo Actual (Secuencia de Pasos)
+
+   •   Fase de Recepción (Asociada a CUN 1: Recepción de Pedidos y Diseño)
+           1. Recepción y Cotización: El cliente solicita un servicio en el taller o por
+               canales digitales. El administrador evalúa visualmente el logotipo, estima un
+               precio y pacta una fecha de entrega de forma empírica.
+           2. Registro Analógico: Los datos del pedido (nombre, celular, descripción de la
+               prenda, precio, adelanto y saldo) se anotan a mano y de forma cronológica en
+               un cuaderno de apuntes.
+           3. Diseño Digital: El administrador se sienta en la laptop para digitalizar el
+               diseño y generar el archivo de puntadas (.EMB/.DST).
+   •   Fase de Producción (Asociada a CUN 2: Programación y Bordado)
+           4. Procesamiento y Ejecución: El administrador calibra los hilos en la
+               bordadora y pone en marcha la producción. El estado de avance de la orden
+               (en cola, en máquina o terminado) no se registra en ningún documento; se
+               controla únicamente mediante la memoria del operador.
+   •   Fase de Entrega (Asociada a CUN 3: Entrega de Prendas y Cobro)
+           5. Despacho y Liquidación: Al retorno del cliente al local en el C.C.
+               ACOMERSUR, el administrador localiza manualmente las prendas, verifica el
+               saldo pendiente revisando las hojas del cuaderno, procesa el cobro y tacha la
+               anotación para cerrar el flujo.
+   •   Fase Logística de Soporte (Asociada a CUN 4: Compra de Insumos)
+           6. Abastecimiento: De forma paralela y para dar continuidad a las operaciones,
+               el administrador gestiona la adquisición de hilos, agujas y pellón con el
+               Proveedor de Insumos, asegurando que la maquinaria no se detenga por falta
+               de recursos críticos.
+
+B. Ineficiencias Operativas e Impacto en el Negocio
+
+La dependencia de este sistema manual en un entorno administrado por una sola persona
+afecta directamente el cumplimiento de los objetivos de negocio (Asegurar Ingresos y
+Optimizar Tiempos de Máquina):
+
+   •   Ausencia de Datos de Rendimiento (Afecta directamente a BG1: Optimizar Tiempos
+       de Máquina): Aunque las promesas al cliente son acertadas, al no registrarse los
+       minutos exactos invertidos por cada tipo de puntada, no se cuenta con datos históricos
+       para optimizar la producción frente a retrasos imprevistos. Las jornadas de trabajo
+       terminan extendiéndose de forma drástica, impulsadas principalmente por la
+       necesidad de maximizar el volumen de producción diaria para asegurar la cobertura de
+       los costos fijos del taller.
+•   Vulnerabilidad Financiera en el Flujo de Caja (Afecta directamente a BG2: Asegurar
+    Ingresos): El control de las cuentas por cobrar (adelantos y saldos) confiado
+    exclusivamente a los apuntes del cuaderno genera un riesgo crítico de pérdida de
+    dinero por omisiones accidentales de registro, especialmente durante las horas de alta
+    afluencia de clientes en el centro comercial. Cualquier descuido en este control afecta
+    la liquidez inmediata necesaria para los compromisos bancarios y comerciales del
+    mes.
+•   Riesgo de Pérdida Centralizada de Información: El cuaderno físico representa un
+    punto único de falla. Su deterioro por el uso constante en el taller o su extravío
+    provocaría la pérdida absoluta del historial de clientes, los saldos pendientes por
+    cobrar y los parámetros de los diseños ya estructurados.
+3 PROPUESTA DEL PROYECTO DE TI: SISTEMA DE GESTIÓN DE ÓRDENES Y
+                                      TIEMPOS (SGOT)
+
+3.1 Objetivos del proyecto:
+
+     3.1.1 Descripción de la Solución Propuesta
+
+     El Sistema de Gestión de Órdenes y Tiempos (SGOT) es una solución tecnológica a la
+     medida desarrollada bajo el lenguaje de programación C# y respaldada por un sistema
+     de gestión de bases de datos relacionales en SQL Server. El sistema está diseñado
+     específicamente para migrar la operación de Clivera Bordados desde el registro
+     analógico tradicional hacia un entorno digital centralizado.
+
+     El software sustituirá por completo el uso del sistema manual actual mediante módulos
+     integrados de control de clientes, registro de especificaciones de diseño, asignación de
+     estados de producción en tiempo real (En cola, En máquina, Terminado) y un módulo
+     de caja para el control estricto de adelantos y saldos pendientes. Al operar de manera
+     centralizada en la estación de trabajo del taller, el SGOT actuará como un asistente
+     operativo digital para el administrador, optimizando la toma de decisiones y
+     protegiendo la información del negocio.
+
+     3.1.2 Objetivo General
+
+     Desarrollar e implementar el Sistema de Gestión de Órdenes y Tiempos (SGOT)
+     mediante una arquitectura robusta en C# y SQL Server, con la finalidad de automatizar
+     el flujo comercial, operativo y financiero de Clivera Bordados.
+
+     3.1.3 Objetivos Específicos
+
+     Para garantizar el cumplimiento del objetivo general y mitigar de forma directa las
+     ineficiencias críticas identificadas en el estado actual, se establecen los siguientes
+     objetivos específicos:
+
+         •   OE1 (Financiero): Asegurar el registro digital del 100% de las transacciones
+             comerciales (cuentas por cobrar, adelantos y saldos) para eliminar el riesgo de
+             omisión de datos
+         •   OE2 (Operativo): Implementar un módulo de control de estados de órdenes de
+             producción que permita visualizar en tiempo real la carga de trabajo de la
+                 máquina bordadora, evitando la saturación mental del operador único.
+         •       OE3 (Gestión del Tiempo): Desarrollar un registro de métricas de tiempos
+                 estimados y reales por cada matriz de diseño (.EMB/.DST), proporcionando
+                 datos históricos que sirvan de base para mitigar los retrasos diarios y evitar la
+                 extensión desmedida de las jornadas laborales del administrador.
+         •       OE4 (Seguridad de la Información): Centralizar la base de datos en SQL
+                 Server para mitigar el riesgo de pérdida o deterioro físico inherente a los
+                 registros analógico, garantizando la persistencia, integridad y disponibilidad del
+                 historial de clientes y diseños del taller.
+
+3.2 Alcance del proyecto (Producto Mínimo Viable - MVP):
+
+El alcance del proyecto se delimita bajo el enfoque de Producto Mínimo Viable (MVP),
+priorizando las funcionalidades esenciales para generar valor en etapas tempranas del
+proyecto (Poppendieck & Poppendieck, 2003).
+
+Este MVP se materializa técnicamente a través de los siguientes cuatro módulos integrados en
+C# bajo una arquitectura en capas y persistencia en SQL Server:
+
+       3.2.1 Módulo de Seguridad y Control de Accesos
+
+       Este módulo gestionará el ingreso seguro al sistema y restringirá las funciones según
+       el perfil del usuario operativo del taller:
+
+             •    Perfil Administrador/Operador: Acceso total e irrestricto al sistema,
+                  incluyendo la visualización de reportes financieros, edición de tarifas base por
+                  millar de puntadas, y eliminación o corrección de registros de caja.
+             •    Perfil Operador: Acceso exclusivo a funciones operativas como el registro de
+                  nuevos clientes, creación de órdenes de producción, actualización de estados
+                  de bordado y registro de cobros por liquidación. Se le restringe el acceso a los
+                  reportes de ganancias y configuraciones del sistema.
+             •    Funcionalidades: Pantalla de autenticación (Login), encriptación de
+                  contraseñas y cierre de sesión automático por inactividad para proteger la
+                  laptop en el centro comercial.
+
+       3.2.2 Módulo de Gestión Comercial
+
+       Diseñado para sustituir por completo las tres primeras líneas de los registros
+analógicos:
+
+    •   Registro único de Clientes: Base de datos con nombres, apellidos, teléfono
+        celular y DNI/RUC.
+    •   Formulario de Órdenes de Trabajo: Captura digital de los datos del pedido:
+        descripción de las prendas, cantidad, precio total pactado, adelanto económico
+        depositado y cálculo automático del saldo pendiente.
+    •   Ficha Técnica del Diseño: Registro de información que se crea relevante
+        (descripción del diseño), metadata de la matriz textil asociada a la orden
+        (nombre del archivo .EMB o .DST, cantidad estimada de puntadas) además de
+        añadir un algoritmo que calcule el tiempo estimado de bordado de acuerdo a la
+        cantidad de puntadas y a la cantidad de puntadas por minuto en las que trabaja
+        la bordadora.
+
+3.2.3 Módulo de Monitoreo de Producción
+
+Este módulo servirá como un tablero de control visual que elimina la dependencia de
+la memoria del operador para el seguimiento de la máquina bordadora:
+
+    •   Tablero de Control (Dashboard): Interfaz gráfica donde se listarán las
+        órdenes activas organizadas cronológicamente por su fecha de compromiso.
+    •   Control de Estados: Actualización con un solo clic del estado físico de cada
+        pedido a través de tres fases estrictas: En Cola, En Máquina (Producción
+        activa) y Terminado (Listo para despacho).
+    •   Historial de Tiempos: Registro del momento exacto (fecha y hora) en que
+        una orden cambia de estado, acumulando datos reales para optimizar la toma
+        de decisiones operativas futuras.
+
+3.2.4 Módulo de Caja y Liquidación Comercial
+
+Sustituye la fase de tachado manual en el sistema actual y asegura la integridad del
+dinero del taller:
+
+    •   Liquidación de Saldos: Pantalla de cobro final que muestra de forma clara el
+        monto pendiente antes de entregar las prendas. El sistema emitirá un estado de
+        "Orden Cerrada" solo cuando el saldo sea igual a cero.
+    •   Control de Flujo de Caja Diario: Registro automatizado de ingresos
+               (clasificados por adelantos y saldos) con especificación del método de pago
+               (Efectivo o Transferencia Digital/Yape).
+           •   Alertas de Compromisos Fijos: Un micro-reporte visual de progreso que
+               muestra los ingresos acumulados del mes frente a las metas de cobertura
+               obligatorias.
+
+Exclusiones Explícitas (Fuera de Alcance)
+
+Con el objetivo de delimitar con precisión las fronteras del proyecto y garantizar su viabilidad
+técnica y operativa dentro del periodo cronológico establecido, se deja constancia de que el
+SGOT no incluirá los siguientes componentes:
+
+   •   Sincronización en la Nube y Acceso Remoto Externo: Debido a que el sistema está
+       diseñado bajo una arquitectura de servidor web local para eliminar costos de hosting,
+       el software estará restringido estrictamente al entorno de red privada del taller (Zona
+       Wi-Fi del celular). No incluirá replicación de datos en tiempo real en la nube, por lo
+       que no se podrá acceder a la información fuera del rango de la red local del
+       establecimiento.
+   •   Conciliación Automatizada con Pasarelas de Pago o API de Billeteras Digitales:
+       El Módulo de Caja registrará de forma manual si el pago fue realizado mediante
+       "Efectivo" o "Transferencia/Yape" para el control del flujo de caja. Sin embargo, el
+       sistema no contará con integración directa mediante API o Webhooks con entidades
+       bancarias ni aplicativos móviles (Yape/Plin) para verificar las transacciones de forma
+       automática.
+   •   Gestión Automatizada de Inventarios (Kardex de Insumos y Prendas): Aunque el
+       CUN 4 describe el proceso operativo de abastecimiento de hilos, agujas y pellón, el
+       sistema no realizará el control automatizado de existencias, cálculo de stock mínimo,
+       ni alertas de desabastecimiento físico en tiempo real. El software se limita a la gestión
+       del flujo de órdenes y control de recaudación, delegando el conteo físico de insumos
+       al administrador.
+   •   Integración directa con el Hardware Industrial: El sistema no realizará lectura
+       automatizada de datos, sensores ni conexión directa mediante controladores (drivers)
+       al equipo de producción. El control de estados dependerá estrictamente de la
+       actualización manual del operador.
+   •   Facturación Electrónica Automatizada (SUNAT): El software no contará con un
+       módulo de comunicación con las API de la SUNAT. El control financiero se
+       gestionará mediante comprobantes, recibos y reportes de caja internos de uso
+       exclusivo para el taller.
+   •   Módulo de Diseño o Digitalización de Matrices: El sistema no automatizará la
+       conversión de imágenes bidimensionales (.PNG/.JPG) a vectores de puntadas. Dicho
+       proceso operativo se seguirá ejecutando de forma externa en el software especializado
+       de diseño instalado en la estación de trabajo.
+
+3.3 Arquitectura Tecnológica y Conectividad:
+
+Para garantizar la viabilidad del proyecto sin generar costos adicionales que afecten la
+liquidez de Clivera Bordados, la solución se ha diseñado bajo una arquitectura de software
+eficiente y un modelo de despliegue local de alta disponibilidad interna.
+
+       3.3.1 Sustento del Stack Tecnológico
+
+       La elección de las herramientas de software responde a criterios estrictos de
+       rendimiento, costo de licenciamiento cero y compatibilidad con la infraestructura de
+       hardware existente (la laptop de diseño del taller):
+
+           •   Lenguaje y Framework (C# y ASP.NET Core): Se utilizará ASP.NET Core
+               para el desarrollo de la aplicación web local. Este framework destaca por su
+               alto rendimiento, bajo consumo de memoria RAM y su arquitectura modular.
+               Al ejecutarse como un servidor web ligero en la misma laptop donde se
+               realizan las matrices textiles, permite una navegación fluida entre los
+               formularios de órdenes y producción sin ralentizar las actividades de diseño de
+               formatos .EMB o .DST.
+           •   Gestor de Base de Datos (SQL Server Express): Se optó por la versión Express
+               de SQL Server debido a que es una solución empresarial completamente
+               gratuita que soporta bases de datos de hasta 10 GB. Para el volumen de
+               transacciones de Clivera (registros de texto de clientes, estados de órdenes y
+               montos de caja), esta capacidad es virtualmente ilimitada. SQL Server Express
+               implementa propiedades ACID que contribuyen a preservar la integridad de
+               los datos almacenados (Elmasri & Navathe, 2016).
+3.3.2 Modelo de Conectividad: Red Local a Costo Cero (Zona Wi-Fi)
+
+Uno de los mayores desafíos de las microempresas es el costo de infraestructura de
+red. Para resolverlo sin invertir en cableado estructurado, routers comerciales o
+costosos servicios de hosting en la nube, el sistema operará bajo un modelo de
+Servidor Web Local Distribuido aprovechando la tecnología de la Zona Wi-Fi
+(Hotspot) del teléfono celular:
+
+
+
+
+        Laptop                                                            Dispositivo de
+                                         Red Wi-Fi
+       (Servidor                                                              Apoyo
+                                           Móvil
+         Local)                                                            (Operador)
+
+
+
+Figura 2. Diagrama de Conectividad Local mediante Zona Wi-Fi Móvil.
+
+   •    El Servidor Local: La laptop del taller funcionará como el nodo central de la
+        red. Albergará tanto la base de datos SQL Server Express como el servidor
+        web interno de ASP.NET Core (Kestrel). El administrador interactuará
+        directamente con el sistema de forma local a través de la dirección de bucle
+        invertido (localhost).
+   •    La Red Inalámbrica: Cuando sea necesaria la intervención del operador de
+        apoyo para agilizar el registro de datos o la entrega de prendas, se activará la
+        "Zona Wi-Fi" del teléfono celular en el taller. Ambos equipos se conectarán a
+        esta red inalámbrica privada.
+   •    Acceso Remoto Interno: El dispositivo del operador podrá acceder a la
+        aplicación web del servidor ingresando la dirección IP local asignada a la
+        laptop principal (por ejemplo, http://192.168.1.X:5000).
+
+Este enfoque de conectividad local garantiza que el flujo de datos no consuma el
+paquete de datos de internet del celular (ya que el tráfico es estrictamente interno entre
+los dispositivos), logrando interconexión en tiempo real y con cero inversión en
+hardware de redes.
+3.4 Cronograma de Ejecución y Presupuesto del Proyecto
+
+Para viabilizar la implementación del sistema SGOT sin alterar la delicada estructura
+financiera de Clivera Bordados (la cual cuenta con una deuda bancaria activa), el proyecto se
+ha estructurado bajo un modelo de desarrollo unipersonal e in-house, optimizando los activos
+tecnológicos preexistentes.
+
+       3.4.1 Metodología de Estimación de Esfuerzo (Horas-Hombre)
+
+       La planificación temporal del proyecto no se mide en días calendario pasivos, sino en
+       horas de ingeniería aplicadas de forma directa. Se ha determinado un ciclo de
+       desarrollo total de 6 semanas, con una asignación parcial de 20 horas semanales de
+       ingeniería (aprovechando las ventanas de baja afluencia comercial en el taller),
+       consolidando un esfuerzo neto de 120 Horas-Hombre (HH) de trabajo técnico.
+
+       Para calcular el valor de la inversión intelectual del proyecto, se establece una tasa de
+       costo de ingeniería base de S/. 15.00 por hora. Esta tarifa base se fundamenta en la
+       remuneración técnica promedio del mercado laboral peruano para un desarrollador de
+       software junior o un practicante preprofesional de ingeniería de sistemas. Esta
+       valorización es conservadora y se ajusta a la realidad de una microempresa, ya que
+       refleja el costo de oportunidad del capital intelectual aplicado (conocimientos
+       especializados en el framework .NET 8 y bases de datos relacionales) sin los costos
+       indirectos o sobrecargos que implicaría la contratación de una consultora externa de
+       software. De esta forma, el presupuesto evidencia un esfuerzo económico realista y
+       auditable desde la perspectiva de la dirección de proyectos.
+
+                 𝐼𝑛𝑣𝑒𝑟𝑠𝑖ó𝑛 𝑑𝑒 𝐼𝑛𝑔𝑒𝑛𝑖𝑒𝑟í𝑎 = 120𝐻𝐻 × 𝑆/.15.00 = 𝑆/.1800.00
+
+       3.4.2 Tabla de Cronograma de Actividades (WBS/EDT por Semanas)
+
+       El desarrollo secuencial y la inyección de controles preventivos para mitigar los
+       riesgos identificados se ejecutarán en sprints semanales de entrega funcional,
+       estructurados en la siguiente matriz de trabajo:
+
+              Fase /
+                                                                   Esfuerzo   Hito / Entregable
+Semana      Componente         Actividades Técnicas Detalladas
+                                                                    (HH)          Principal
+              MVP
+                           Levantamiento de reglas de negocio
+                           del taller. Diseño de la arquitectura           Esquema de base
+         Ingeniería de      de datos relacional en SQL Server                  de datos
+1      Requerimientos y      Express. Creación de tablas base      20 HH     relacional y
+       Modelado Lógico     (Clientes, Diseños, Órdenes, Pagos)              diccionario de
+                            e indexación de llaves primarias y             datos aprobado.
+                                         foráneas.
+                              Configuración del servidor web
+                                                                               Control de
+                              Kestrel con ASP.NET Core 8 e
+                                                                               accesos y
+         Módulo de               implementación de Entity
+                                                                              formularios
+        Seguridad y         Framework Core. Desarrollo de la
+2                                                                  20 HH     operativos de
+      Gestión Comercial     capa de seguridad (Login) y de las
+                                                                            captura de datos
+         (Mod. 1 y 2)      interfaces (UI) y controladores para
+                                                                                locales
+                             el registro de Clientes, Diseños y
+                                                                              funcionales.
+                                    Órdenes de Trabajo.
+                           Desarrollo del tablero de control de
+                                                                               Tablero de
+                              estados (En Cola, En Máquina,
+                                                                            estados y motor
+         Módulo de         Terminado). Programación lógica en
+                                                                             algorítmico de
+        Monitoreo de        C# del algoritmo matemático que
+3                                                                  20 HH       cálculo de
+      Producción (Mod.       procesa las puntadas y calcula la
+                                                                                tiempos
+         3 - Núcleo)        cola de producción, inyectando el
+                                                                              integrados y
+                            buffer dinámico ante imprevistos
+                                                                               validados.
+                                         técnicos.
+                          Desarrollo de la interfaz de caja para
+                                                                            Liquidación de
+                            liquidación de saldos y reporte de
+       Módulo de Caja,                                                     saldos operativa,
+                          discrepancias temporales (cierre pos-
+        Liquidación y                                                      módulo de cierre
+4                          tarea). Implementación de bloques       20 HH
+           Pruebas                                                         funcional y suite
+                           de control de excepciones try-catch
+          (Mod. 4)                                                            de pruebas
+                              y pruebas de carga orientadas a
+                                                                              ejecutada.
+                                  verificar la estabilidad.
+                             Apertura de puertos de escucha
+                                                                             Servidor local
+                             (5000/5001) en el Firewall de
+       Red LAN Local,                                                       accesible desde
+                            Windows de la laptop servidora.
+         Seguridad y                                                         terminales de
+5                           Pruebas de conexión inalámbrica        20 HH
+         Persistencia                                                      apoyo y script de
+                                móvil mediante Hotspot.
+           Lógica                                                             backup .bak
+                          Codificación del BackgroundService
+                                                                                activo.
+                          diario para respaldos automatizados.
+                           Despliegue en producción bajo el                       Acta de
+                           esquema dual obligatorio de doble                  conformidad
+       Marcha Blanca,     entrada (cuaderno físico y SGOT en                      técnica,
+6      Optimización de    paralelo) para validar saldos. Mapeo     20 HH      capacitación
+        UX y Cierre       y programación de atajos de teclado                  concluida y
+                          para reducir la digitación a menos de                 sistema en
+                                      45 segundos.                         producción activa.
+
+    3.4.3 Presupuesto Analítico de Inversión vs. Desembolso Financiero
+
+    El siguiente cuadro detalla la estructura económica de la propuesta, diferenciando el
+    valor real del software de los costos operativos de infraestructura:
+    Rubro /                                          Tipo de         Valor de
+                         Descripción del                                           Desembolso de
+  Componente                                        Licencia /      Inversión
+                            Recurso                                                  Caja Real
+    Técnico                                          Estado         Comercial
+                         Laptop de diseño
+  Hardware de         preexistente en el taller
+                                                  Activo Propio       S/. 0.00        S/. 0.00
+Servidor / Cliente     (Intel Core i5 / 16GB
+                               RAM).
+                         ASP.NET Core 8
+   Entorno de
+                         Runtime (Kestrel          Open Source        S/. 0.00        S/. 0.00
+  Servidor Web
+                           integrado).
+
+Motor de Base de      Microsoft SQL Server
+                                                     Gratuito         S/. 0.00        S/. 0.00
+     Datos              Express Edition.
+
+                      Red Wi-Fi inalámbrica
+Infraestructura de      privada mediante               Plan
+                                                                      S/. 0.00        S/. 0.00
+    Red LAN             Hotspot Móvil del          preexistente
+                            operador.
+                      120 Horas-Hombre de
+ Mano de Obra /
+                      codificación, pruebas y     Capital Interno   S/. 1,800.00      S/. 0.00
+   Ingeniería
+                         despliegue local.
+               TOTALES DEL PROYECTO                                 S/. 1,800.00      S/. 0.00
+
+       3.4.4 Justificación Financiera del Esquema "Costo Cero"
+
+       El análisis económico de esta propuesta metodológica revela una dualidad de control
+       vital para la toma de decisiones gerenciales. El costo total de la inversión en desarrollo
+       de software asciende a S/. 1,800.00; sin embargo, debido a que el desarrollo es
+       asumido internamente por el área técnica de la propia organización (capital intelectual
+       propio), el desembolso financiero real en el flujo de caja del taller es de S/. 0.00,
+       cumpliendo de esta forma con las severas restricciones de liquidez del negocio creadas
+       por la deuda bancaria vigente.
+
+       Esta estrategia elimina el riesgo de asfixia financiera para la MYPE Clivera Bordados,
+       permitiendo que el 100% de los ingresos de caja del taller sigan cubriendo
+       prioritariamente la amortización del crédito industrial de la máquina bordadora y el
+       arrendamiento físico del local, mientras que, en paralelo, la empresa adquiere un
+       activo digital valorizado en S/. 1,800.00 que incrementará su capacidad de producción
+       y predictibilidad operativa desde su primer día de despliegue total.
+           4 IDENTIFICACION Y ANÁLISIS DE RIESGOS DEL PROYECTO
+
+La identificación y evaluación de riesgos constituye una práctica fundamental en la gestión de
+proyectos de tecnología (Project Management Institute, 2021). A continuación, se analizan
+los riesgos clasificados según los estándares metodológicos de la gestión de proyectos de
+software, alineados con la realidad financiera y técnica del taller:
+
+4.1 Riesgos Financieros:
+
+Este bloque evalúa las amenazas asociadas a los presupuestos de tiempo de desarrollo,
+requerimientos de hardware y el peligro de afectar colateralmente el flujo de caja necesario
+para las obligaciones fijas del negocio.
+
+   4.1.1 Riesgo F1: Degradación de Rendimiento del Hardware por Concurrencia de
+            Servicios
+
+       •    Descripción: La estación de trabajo principal del taller cumple simultáneamente
+            funciones de diseño de matrices de bordado, comunicación administrativa y
+            alojamiento local del SGOT. Durante la operación diaria, el equipo ejecutará de
+            forma concurrente el software de digitalización de diseños, aplicaciones de
+            comunicación, el servidor web ASP.NET Core (Kestrel) y el motor de base de
+            datos SQL Server Express. Aunque el hardware disponible cuenta con recursos
+            suficientes para la carga operativa prevista, la ejecución simultánea de múltiples
+            aplicaciones podría ocasionar una disminución temporal del rendimiento general
+            del equipo, afectando los tiempos de respuesta de algunas operaciones.
+       •    Impacto: Una degradación significativa del rendimiento podría generar lentitud
+            en las tareas de diseño, retrasos en el procesamiento de solicitudes del SGOT o
+            tiempos de respuesta más elevados durante períodos de mayor actividad. Esto
+            podría afectar la eficiencia operativa del taller y ocasionar demoras en la gestión
+            de órdenes de producción.
+       •    Mitigación: Implementar prácticas de administración eficiente de recursos,
+            incluyendo la optimización de consultas en SQL Server Express, el monitoreo
+            periódico del consumo de memoria y procesador, y la configuración de parámetros
+            de uso de recursos en los servicios del sistema. Estas medidas buscan preservar la
+            estabilidad del equipo anfitrión durante la ejecución concurrente del SGOT y las
+            herramientas de diseño utilizadas por la empresa.
+4.1.2 Riesgo F2: Costo de Oportunidad por Retraso en el Cronograma de Desarrollo
+       (Tiempo vs. Dinero)
+
+   •   Descripción: El desarrollo y despliegue del SGOT se ejecuta bajo un modelo
+       unipersonal, lo que concentra todas las fases de análisis, diseño, codificación y
+       pruebas en un único recurso técnico. Existe el riesgo de que la ocurrencia de
+       contingencias externas o la saturación de actividades del desarrollador provoquen
+       un desfase en el cronograma de entregas establecido.
+   •   Impacto: Cada semana de retraso en la entrega del software es una semana más
+       donde la empresa sigue operando "a ciegas" con el cuaderno físico. Esto prolonga
+       de forma innecesaria la vulnerabilidad financiera ante posibles pérdidas de dinero
+       por errores en los saldos apuntados a mano, retrasando la optimización del
+       negocio.
+   •   Mitigación: Aplicar estrictamente el enfoque de Producto Mínimo Viable (MVP)
+       ya definido en el alcance, congelando cualquier funcionalidad estética o
+       secundaria. Programar en "sprints" semanales enfocados primero en el núcleo del
+       negocio: el módulo de registro de órdenes y el de caja.
+
+4.1.3 Riesgo F3: Desestabilización del Flujo de Caja por Fallos Críticos post-
+       Despliegue
+
+   •   Descripción: El riesgo de liberar una versión inicial con "bugs" (errores de
+       código) no detectados en el módulo de cobros o liquidación de saldos durante un
+       día de alta afluencia de público en el lugar de trabajo.
+   •   Impacto: Si el sistema calcula mal un saldo pendiente o no registra correctamente
+       un adelanto recibido por Yape/Efectivo, se generará un desajuste contable
+       inmediato. Al ser un negocio unipersonal que depende de la liquidez diaria para
+       cubrir los costos fijos críticos, cualquier descuido o pérdida de dinero real impacta
+       directamente en la capacidad de pago del mes.
+   •   Mitigación: Implementar una estrategia de despliegue en paralelo (Double-Entry)
+       durante las primeras dos semanas. El administrador registrará los pedidos
+       simultáneamente en el cuaderno físico y en el nuevo sistema informático. El
+       software solo se considerará como sistema único cuando ambos registros
+       coincidan al 100% al cierre de caja de cada jornada.
+4.2 Riesgos Estratégicos:
+
+Este bloque evalúa las amenazas asociadas a la gestión del cambio en las operaciones diarias
+del taller, la alta dependencia tecnológica de la infraestructura móvil adoptada y la tasa de
+adopción del sistema por parte del personal operativo.
+
+4.2.1 Riesgo E1: Fricción Operativa por Capacidad de Soporte Técnico Limitada
+
+   •   Descripción: Al tratarse de un proyecto de desarrollo unipersonal, el soporte técnico,
+       la resolución de fallos y el mantenimiento del software dependen exclusivamente de
+       un único recurso de TI. Por otro lado, el administrador del taller debe actuar
+       simultáneamente como operador principal, procesando los diseños en la laptop y
+       calibrando la bordadora en paralelo.
+   •   Impacto: Si se presenta un comportamiento inesperado en el software durante las
+       horas de flujo intensivo de clientes en el taller, la imposibilidad de brindar soporte
+       técnico inmediato en el sitio puede generar frustración en el administrador. Esto
+       incrementa el riesgo de un abandono estratégico del sistema para regresar al cuaderno
+       físico con el fin de no ralentizar las ventas del día.
+   •   Mitigación: Implementar un esquema de interfaz de usuario ultra-simplificado con
+       controles de manejo de excepciones estrictos (try-catch) en C# para evitar caídas del
+       sistema. Asimismo, establecer un periodo de "marcha blanca" controlado durante los
+       fines de semana (momentos de apoyo presencial del operador secundario) para
+       resolver dudas operativas en tiempo real.
+
+4.2.2 Riesgo E2: Vulnerabilidad Estratégica por Dependencia Total de la Red
+       Inalámbrica Móvil
+
+   •   Descripción: Para lograr una conectividad a costo cero, el modelo arquitectónico del
+       proyecto depende enteramente de la "Zona Wi-Fi" (Hotspot) del teléfono celular del
+       taller para enlazar el dispositivo del operador de apoyo con la laptop principal.
+   •   Impacto: El canal de comunicación inalámbrico queda expuesto a interrupciones
+       externas directas: si el teléfono celular se queda sin batería, se retira
+       momentáneamente del local para una gestión externa o recibe una llamada de larga
+       duración que interrumpa la transmisión de datos, la red local se romperá
+       instantáneamente. Esto impedirá que el operador de apoyo acceda al servidor web
+       local para registrar pedidos o consultar saldos, deteniendo el flujo comercial.
+   •   Mitigación: Configurar una dirección IP estática en la laptop servidor y documentar
+       un protocolo de contingencia inmediata. En caso de falla del Hotspot principal, el
+       teléfono del operador secundario actuará como módem de respaldo, configurado
+       exactamente con el mismo nombre de red (SSID) y contraseña para asegurar una
+       reconexión automática de los equipos sin alterar el código de la aplicación.
+
+4.2.3 Riesgo E3: Resistencia al Cambio frente a la Disciplina de Digitación Digital
+
+   •   Descripción: El administrador actual posee una gran experiencia empírica y un buen
+       ojo operativo para calcular los tiempos y cumplir con las fechas de entrega utilizando
+       el cuaderno de apuntes. La transición hacia el SGOT exige reemplazar este hábito
+       manual por una disciplina obligatoria de digitación de datos en cada fase de la orden
+       (Recepción, Producción y Caja).
+   •   Impacto: Ante situaciones de alta presión comercial o acumulación de clientes, el
+       administrador podría percibir el software como una barrera burocrática lenta en
+       comparación con la velocidad de un trazo rápido en el papel. Si el proceso de registro
+       digital se percibe como un obstáculo para la velocidad de atención, se generará
+       resistencia al cambio, comprometiendo la captura del 100% de los ingresos necesarios
+       para asegurar el pago de la deuda asociada a la maquinaria.
+   •   Mitigación: Diseñar la interfaz de usuario (UX) en C# optimizada para operar
+       exclusivamente con el teclado mediante el uso de atajos (Tab index ordenados y
+       comandos Enter para guardar), eliminando la necesidad de usar el mouse. El
+       formulario de captura del Producto Mínimo Viable (MVP) se limitará a cinco campos
+       esenciales para garantizar que el registro digital tome menos de 45 segundos,
+       compitiendo directamente con la velocidad del cuaderno analógico.
+
+4.3 Riesgos de Desempeño:
+
+Este bloque analiza las amenazas que afectan directamente la calidad de los datos
+recolectados, la definición de los indicadores clave de rendimiento (KPIs) y el peligro de
+introducir falsas expectativas en el flujo de producción del taller.
+
+   4.3.1 Riesgo D1: Inconsistencia en la Recaudación por Procesamiento Manual de
+           Métodos de Pago Diversos
+
+       •   Descripción: En el entorno comercial de los centros comerciales, los clientes
+           liquidan sus saldos utilizando efectivo o transferencias digitales instantáneas
+       (Yape/Plin). Al no contar con una API de conciliación automática (definida fuera
+       de alcance), la clasificación del método de pago dependerá por completo de la
+       selección manual del operador en la pantalla de caja.
+   •   Impacto: Si el operador selecciona "Efectivo" por error en una transacción que se
+       realizó mediante "Yape", el reporte de caja diario arrojará un descuadre de dinero
+       físico. Esto generará desconfianza en los reportes de rendimiento financiero del
+       sistema, dificultando la verificación exacta del dinero disponible para cubrir las
+       cuotas del banco y el alquiler.
+   •   Mitigación: Implementar en el Módulo de Caja un paso de confirmación
+       obligatoria mediante una ventana emergente (Pop-up) que muestre en texto grande
+       y legible el método de pago seleccionado y el monto, exigiendo una doble
+       validación antes de consolidar el almacenamiento en la base de datos de SQL
+       Server.
+
+4.3.2 Riesgo D2: Contaminación de Métricas de Tiempo por Omisión de Cierre de
+       Estados de Producción
+
+   •   Descripción: El sistema calculará de forma automatizada las métricas de tiempo
+       transcurrido desde que una orden pasa al estado "En Máquina" hasta que se marca
+       como "Terminado". Sin embargo, la actualización del estado depende de que el
+       operador interactúe con el sistema en el momento exacto en que la bordadora
+       finaliza la prenda.
+   •   Impacto: Si el administrador finaliza físicamente el bordado pero, debido a la
+       carga de trabajo, olvida presionar el botón de "Terminado" en el software hasta el
+       día siguiente, el sistema registrará falsamente que el diseño tomó 24 horas en
+       producirse. Esta introducción de "datos basura" destruirá la confiabilidad del
+       historial de tiempos, haciendo imposible optimizar las colas de producción futuras.
+   •   Mitigación: Desarrollar un servicio de alerta visual parpadeante dentro del panel
+       de control de C# que identifique las órdenes que llevan inusualmente más de 120
+       minutos en estado "En Máquina", notificando activamente al operador para que
+       valide si la producción sigue activa o si la tarea ya concluyó físicamente en el
+       taller.
+4.3.3 Riesgo D3: Errores de Estimación por Carga Inicial de Datos de Puntadas
+       Incorrectas "al ojo"
+
+   •   Descripción: El cálculo del tiempo estimado de producción se basa en la cantidad
+       de puntadas que posee la matriz del diseño (.EMB/.DST). Si al crear una nueva
+       orden el usuario ingresa la cantidad de puntadas de forma errónea o aproximada
+       por apuro, la base de datos almacenará información falsa.
+   •   Impacto: El sistema generará líneas de producción con métricas erróneas y falsas
+       expectativas de entrega para el cliente. Esto puede llevar a programar más pedidos
+       de los que la máquina de producción puede procesar en un día, provocando
+       retrasos operativos y forzando la extensión desmedida de las jornadas de trabajo
+       para cumplir con los compromisos pactados.
+   •   Mitigación: Configurar el formulario de órdenes en C# para que el campo
+       "Cantidad de Puntadas" requiera obligatoriamente un valor numérico mayor a cero
+       y habilitar un campo de tipo adjunto de texto donde se pueda copiar el nombre
+       exacto del archivo de diseño, forzando al operador a revisar la ficha técnica real de
+       la matriz antes de guardar la orden.
+
+4.3.4 Riesgo D4: Pérdida de Integridad y Disponibilidad de Datos Históricos por
+       Ausencia de Respaldos Automatizados.
+
+   •   Descripción: El sistema centralizará y almacenará de forma local todas las
+       métricas de órdenes, registros de pagos e historiales de producción mediante una
+       instancia de SQL Server Express Edition. Sin embargo, la persistencia y
+       disponibilidad permanente de esta información dependen exclusivamente del
+       correcto funcionamiento físico y lógico de un único equipo (la laptop principal del
+       taller).
+   •   Impacto: Si la laptop del taller sufre un fallo catastrófico de hardware (como
+       sectores defectuosos en el almacenamiento), una infección por malware o una
+       corrupción crítica del sistema operativo, la ausencia de un mecanismo de respaldo
+       externo provocará la destrucción permanente de la base de datos operativa. Esto
+       anulará de inmediato la base de datos requerida por el algoritmo para calcular el
+       buffer y la cola predictiva, forzando al taller a regresar al registro manual en
+       cuadernos y destruyendo la continuidad del proyecto.
+   •   Mitigación: Diseñar e implementar un script de automatización que genere
+       diariamente copias de seguridad de la base de datos (archivos .BAK) y configurar
+       una rutina de extracción o almacenamiento en un volumen físico externo
+       secundario, garantizando la restauración rápida e íntegra de la información ante
+       contingencias catastróficas sin alterar la arquitectura de despliegue local planteada.
+
+4.4 Riesgos Externos:
+
+4.4.1 Riesgo X1: Paralización Crítica por Falla Mecánica o Eléctrica en la
+       Maquinaria Industrial (Dependencia de Hardware Externo)
+
+   •   Descripción: El SGOT gestiona digitalmente el flujo de información, pero la
+       ejecución física del negocio depende exclusivamente de la operatividad de la
+       máquina industrial. Al ser un entorno con un único equipo de producción, no
+       existe redundancia de hardware en el taller.
+   •   Impacto: Ante un desperfecto mecánico en los cabezales, rotura de agujas
+       mayores, o una falla eléctrica en los motores de la bordadora, la producción se
+       detendrá por completo sin importar la eficiencia del software implementado. Las
+       órdenes guardadas en SQL Server se acumularán en estado "En Cola", congelando
+       los ingresos del negocio y poniendo en riesgo directo el flujo de caja destinado a
+       cubrir los costos fijos
+   •   Mitigación: Diseñar un reporte de contingencia en el sistema denominado
+       "Órdenes en Alerta de Retraso", el cual permita al administrador identificar
+       rápidamente los números telefónicos de los clientes afectados por el imprevisto
+       técnico para gestionar reprogramaciones de forma proactiva, minimizando el
+       impacto reputacional del taller en el centro comercial.
+
+4.4.2 Riesgo X2: Interrupción de Operaciones por Desabastecimiento de la Cadena
+       de Suministro
+
+   •   Descripción: El proceso de soporte logístico (CUN 4: Compra de Insumos)
+       abastece los hilos de colores, agujas y pellón necesarios antes de iniciar la
+       producción en la máquina. Existe el riesgo externo de desabastecimiento por parte
+       del Proveedor de Insumos o retrasos en la entrega de materiales específicos debido
+       a factores logísticos ajenos a la MYPE.
+   •   Impacto: La falta de un color de hilo específico o de pellón adecuado detendrá la
+       transición de las órdenes del estado "En Cola" al estado "En Máquina". El
+            software mostrará una paralización operativa que extenderá los tiempos de entrega
+            pactados, afectando la satisfacción del cliente y la predictibilidad financiera del
+            mes.
+        •   Mitigación: Añadir en el formulario de creación de órdenes del SGOT un campo
+            de verificación rápida (Checklist digital) denominado "Materiales en Stock: [Sí /
+            No]". Si el operador marca "No", el sistema bloqueará automáticamente la
+            asignación de una fecha de entrega cercana y emitirá una alerta visual para que el
+            administrador priorice la compra de dicho insumo con proveedores alternativos
+            del entorno comercial.
+
+4.5 Matriz de Impacto de Riesgos en las Restricciones del Proyecto
+
+Asumiendo la materialización efectiva de las amenazas catalogadas para el Sistema de
+Gestión de Órdenes y Tiempos (SGOT), se realiza la distribución del impacto hacia la
+restricción principal del proyecto afectada.
+
+            Restricción       Nivel de
+                                                Valor     Sustentación de la Elección del Impacto
+ Código      Principal        Impacto
+                                               Numérico              en la Restricción
+             Afectada         (Escala)
+
+                                                          La degradación temporal del rendimiento
+                                                          del equipo podría retrasar entre un 10% y
+   F1        Tiempo.           Alto.             0.40.
+                                                          un 20% la generación de matrices textiles
+                                                                requeridas para la producción.
+
+
+                                                              Al ser un desarrollo unipersonal,
+                                                          cualquier retraso desplaza el cronograma
+   F2        Tiempo.         Moderado.           0.20.     entre un 5% y 10%, extendiendo el uso
+                                                             del cuaderno físico y la operación a
+                                                                            ciegas.
+
+
+
+                                                          Un bug en el cálculo de saldos generaría
+                                                            un desajuste contable que elevaría el
+   F3         Costo.           Alto.             0.40.      costo operativo entre un 20% y 40%,
+                                                          poniendo en riesgo inmediato la liquidez
+                                                                   para la cuota del banco.
+                                    Los fallos inesperados sin soporte en sitio
+                                    degradan la calidad percibida del sistema,
+E1   Calidad.   Moderado.   0.20.         requiriendo la aprobación del
+                                      patrocinador para aplicar un cambio o
+                                    reducción en el flujo de trabajo operativo.
+
+
+
+                                    La caída o interrupción del Hotspot móvil
+                                        incomunica al operador de apoyo,
+E2   Tiempo.      Alto.     0.40.        retrasando el tiempo de atención
+                                    comercial y registro entre un 10% y 20%
+                                                  en horas pico.
+
+
+
+                                    La evasión del registro digital por preferir
+                                          el trazo rápido del papel afecta
+E3   Alcance.   Moderado.   0.20.       directamente áreas secundarias del
+                                    alcance del producto (como el historial de
+                                           métricas y auditoría de caja).
+
+
+
+
+                                      Un error manual al clasificar un pago
+                                    como Efectivo en vez de Yape genera un
+                                      descuadre contable menor al 10% del
+D1    Costo.      Bajo.     0.10.
+                                    presupuesto diario, afectando la veracidad
+                                    de los reportes pero sin pérdida física del
+                                                     dinero.
+
+
+
+
+                                       Olvidar cerrar los estados introduce
+                                    "datos basura" de 24 horas, reduciendo la
+                                     calidad y confiabilidad de los reportes
+D2   Calidad.   Moderado.   0.20.
+                                     estadísticos, lo que exige una limpieza
+                                      manual de registros aprobada por el
+                                                  administrador.
+
+
+
+
+                                       Introducir metadata errónea genera
+                                         proyecciones falsas de entrega,
+D3   Tiempo.      Alto.     0.40.     provocando un retraso acumulado del
+                                     10% al 20% en las colas de producción
+                                           planificadas de la máquina.
+                                                                   La corrupción o pérdida de la base de
+                                                                 datos local por fallos físicos de hardware
+                                                                   destruye por completo el historial de
+   D4          Calidad.             Alto.            0.40.           métricas acumuladas, anulando la
+                                                                 confiabilidad y calidad del entregable al
+                                                                 dejar al algoritmo sin datos para procesar
+                                                                             la cola predictiva.
+
+
+
+                                                                 Una avería mayor en la bordadora detiene
+                                                                    por completo la manufactura física,
+                                                                 provocando un retraso superior al 20% en
+   X1          Tiempo.        Muy Alto.              0.80.
+                                                                   las entregas del proyecto y dejando el
+                                                                  elemento final efectivamente inservible
+                                                                              temporalmente.
+
+
+
+
+                                                                 La falta de insumos específicos (hilos de
+                                                                   color o pellón) imposibilita iniciar el
+   X2          Tiempo.        Moderado.              0.20.
+                                                                 bordado de órdenes en cola, extendiendo
+                                                                 los plazos de entrega entre un 5% y 10%.
+
+
+
+
+4.6 Análisis Estadístico y Promedio de Criticidad por Restricción
+
+Para determinar con precisión científica qué dimensión del proyecto se encuentra bajo un
+mayor nivel de vulnerabilidad, se realiza una agregación matemática de los impactos
+individuales aprobados. Mediante el cálculo del promedio aritmético por cada restricción de
+la triple restricción ampliada (PMBOK), aislamos el peso específico de las amenazas sobre el
+tiempo, costo, calidad y alcance, obteniendo además el Índice de Criticidad Global del
+Proyecto:
+
+
+                                                                         Promedio de
+                   Códigos de                                                                  Nivel de
+ Restricción                            Sumatoria       Cantidad          Criticidad
+                    Riesgos                                                                   Severidad
+  Evaluada                             de Impactos      de Riesgos        (Impacto
+                   Asociados                                                                  Promedio
+                                                                           Medio)
+
+                  F1, F2, E2, D3,
+  Tiempo                                    2.40             6               0.400               Alto
+                      X1, X2
+   Costo            F3, D1            0.50            2             0.250           Moderado
+
+  Calidad        E1, D2, D4           0.80            3             0.267           Moderado
+
+  Alcance             E3              0.20            1             0.200           Moderado
+
+ ÍNDICE           Todos los                                                        Moderado -
+                                      3.90            12            0.325
+ GLOBAL           anteriores                                                         Alto
+
+Fórmula de la Métrica Base:
+
+                                              ∑ 𝑉𝑎𝑙𝑜𝑟 𝑁𝑢𝑚é𝑟𝑖𝑐𝑜 𝑑𝑒𝑙 𝐼𝑚𝑝𝑎𝑐𝑡𝑜
+              Promedio de Criticidad =
+                                             𝐶𝑎𝑛𝑡𝑖𝑑𝑎𝑑 𝑑𝑒 𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠 𝐴𝑠𝑜𝑐𝑖𝑎𝑑𝑜𝑠
+
+                                                        3.90
+                        Índice de Criticidad Global =          = 0.325
+                                                          12
+
+4.7 Interpretación Metodológica del Perfil de Riesgo del Proyecto
+
+El análisis cuantitativo de los promedios de criticidad revela una radiografía clara sobre las
+prioridades de control que el director del proyecto y administrador de Clivera Bordados debe
+asumir:
+
+   1. La Dominancia Crítica del Tiempo (0.400 - Alto): El tiempo no es solo la
+       restricción que acumula la mayor cantidad de eventos de riesgo (6 de un total de 12),
+       sino la que ostenta el promedio de impacto más severo. Esto se justifica directamente
+       por la naturaleza híbrida del proyecto: por un lado, el desarrollo del software SGOT es
+       unipersonal (lo que genera un cuello de botella de horas de ingeniería libres), y por
+       otro, la operación comercial del taller depende de un único activo crítico secuencial: la
+       máquina bordadora. Cualquier alteración en el software (como metadata incorrecta en
+       D3 o degradación de la laptop en F1) o en el entorno físico (X1, X2) se traslada
+       inmediatamente como un retraso neto en la cola de producción, destruyendo la
+       predictibilidad de cara al cliente.
+   2. La Sensibilidad Intermedia del Costo (0.250 - Moderado): Aunque
+       cuantitativamente se ubica en un nivel moderado, cualitativamente posee un carácter
+       punitivo alto. El proyecto se ejecuta bajo una política estricta de presupuesto cero ($0)
+       para licencias y desarrollo, por lo que las desviaciones financieras no impactan un
+       fondo de reserva del proyecto, sino directamente el flujo de caja diario del negocio.
+       Un promedio de 0.250 refleja que si bien fallas menores como el procesamiento de
+   cobros de Yape/Efectivo (D1) son absorbibles, un bug crítico en el cálculo de saldos
+   post-despliegue (F3) golpea directamente la liquidez necesaria para cubrir la cuota de
+   amortización de las deudas mensuales.
+3. Estabilidad Controlada en la Línea Base del Alcance (0.200 - Moderado-Bajo):
+   Esta restricción presenta el comportamiento más noble y predecible del proyecto. Al
+   haber blindado el desarrollo bajo la metodología de un Producto Mínimo Viable
+   (MVP) estrictamente acotado a cuatro componentes modulares (Clientes, Órdenes,
+   Calculador con Buffer y Cierre), el alcance se vuelve invulnerable a la clásica
+   "corrupción de alcance" (scope creep). Eventos como la resistencia del usuario final o
+   la fatiga por el uso del sistema (E3) tienen un impacto contenido, dado que a lo sumo
+   podrían forzar el recorte o postergación de reportería estadística secundaria o
+   interfaces estéticas, sin comprometer jamás el núcleo transaccional del software.
+4. Vulnerabilidad Latente en la Calidad Operativa y Desempeño (0.267 -
+   Moderado): A diferencia del alcance, la calidad y el desempeño técnico han
+   experimentado una elevación en su perfil de riesgo crítico tras la evaluación de la
+   persistencia lógica. Si bien fallos mecánicos o de digitación (D2) o
+   microinterrupciones de red (E1) representan riesgos manejables mediante protocolos
+   de limpieza manual o reprocesamiento de datos sin inutilizar la infraestructura, la
+   aparición del riesgo D4 (Ausencia de respaldos automatizados) introduce una
+   amenaza severa de degradación funcional. Un índice de 0.267 alerta que la calidad del
+   sistema no puede depender de la infalibilidad del hardware preexistente (la laptop de
+   diseño del taller); exige que la arquitectura del software actúe como un escudo activo
+   para garantizar la integridad transaccional y la disponibilidad absoluta del histórico de
+   producción de Clivera Bordados.
+5. Evaluación del Índice Global (0.325 - Moderado-Alto): El cálculo del Índice
+   Global del proyecto arroja un valor cuantitativo de 0.325, situándolo formalmente
+   dentro del rango Moderado-Alto de la escala de evaluación del riesgo. Esta
+   calificación sintetiza la exposición acumulada de la solución frente a sus restricciones
+   físicas y operativas.
+   •   Interpretación Técnica: Un índice de 0.325 indica que, aunque el sistema es
+       viable bajo el esquema de costo cero, posee una alta sensibilidad a fallas debido a
+       la fragilidad de su infraestructura (dependencia del hotspot móvil) y la
+       vulnerabilidad ante eventos externos (paralización de la bordadora industrial).
+        •   Implicancia Operativa: Este resultado determina que el proyecto no puede
+            gestionarse de forma pasiva. Exige la implementación obligatoria de controles
+            preventivos en el código del MVP (como alertas visuales automáticas y validación
+            estricta de puntadas) para mitigar el riesgo de datos erróneos y proteger la
+            predictibilidad de la producción.
+
+4.8 Plan de Acción y Estrategias de Respuesta a los Riesgos (Enfoque PMBOK)
+
+De acuerdo con las directrices de la guía del PMBOK para la gestión de amenazas, se diseñan
+contramedidas específicas para los riesgos de mayor peso o representatividad del sistema,
+traduciendo la teoría de riesgos en lógica de programación en C# y acciones en el taller:
+
+
+
+                                         Plan de mitigación
+
+
+
+
+    Transiciones en BD y               Hotspot secundario y             Buffer de Algoritmo del
+   Validaciones en BackEnd             Políticas de Respaldo                    SGOT
+
+
+
+Figura 3. Pilares del Plan de Acción y Mitigación de Riesgos del Proyecto.
+
+A. Código F3: Desestabilización del Flujo de Caja por Fallos Críticos post-Despliegue
+
+    •   Estrategia PMBOK: Mitigar (Reducir la probabilidad de ocurrencia de errores de
+        consistencia transaccional).
+    •   Acción Técnica de Ingeniería: Implementar el patrón Unit of Work y aislamiento de
+        transacciones mediante bloques “using var transaction = await
+        _context.Database.BeginTransactionAsync()” en los controladores de C# ASP.NET
+        Core encargados del módulo de cobros. Esto asegura que si la conexión local falla al
+        registrar un pago fraccionado (adelanto/saldo), el sistema realice un Rollback
+        automático, impidiendo la persistencia de datos contables corruptos en la base de
+        datos SQL Server Express.
+
+B. Código X1: Paralización Crítica por Falla Mecánica o Eléctrica en la Maquinaria Industrial
+
+    •   Estrategia PMBOK: Aceptar Activamente / Mitigar Impacto (Establecer una reserva
+        de contingencia procedimental).
+   •    Acción Técnica/Operativa: Modificar las especificaciones de diseño del algoritmo
+        calculador de la cola de producción en el módulo 3 del MVP. El código en C# no
+        calculará los tiempos de entrega basados en la capacidad óptima teórica de la
+        bordadora, sino que inyectará por software un factor de penalización técnica (Buffer
+        de Imprevistos) parametrizable del 15% al 20% sobre cada orden cargada. Ante una
+        falla de agujas o corte eléctrico, el sistema recalculará pasivamente las prioridades sin
+        romper el compromiso temporal global con el cliente.
+
+C. Código E2: Vulnerabilidad Estratégica por Dependencia Total de la Red Inalámbrica
+Móvil
+
+   •    Estrategia PMBOK: Mitigar (Reducir el impacto ante la caída del canal de
+        comunicación).
+   •    Acción Técnica de Ingeniería:
+        1. Configurar en el mostrador del taller un script automático de persistencia de
+            perfiles de red inalámbrica para conmutar inmediatamente a un Hotspot
+            secundario preconfigurado (celular del operador de apoyo) en caso de corte del
+            emisor principal.
+        2. Implementar a nivel de Frontend políticas de almacenamiento temporal local en
+            memoria (SessionStorage del navegador web) para que los datos de las órdenes en
+            digitación no se pierdan si la red local LAN sufre una microinterrupción de
+            conectividad con el servidor Kestrel.
+
+D. Código D3: Errores de Estimación por Carga Inicial de Datos de Puntadas "al ojo"
+
+   •    Estrategia PMBOK: Evitar (Eliminar la fuente del riesgo mediante restricciones
+        estrictas).
+   •    Acción Técnica de Ingeniería: Incorporar en la interfaz de usuario de registro de
+        órdenes una máscara de validación estricta a nivel de backend mediante Data
+        Annotations en C# “([Required], [Range(1, 500000, ErrorMessage = "Cantidad de
+        puntadas fuera de rango industrial")])”. Además, el backend forzará la vinculación
+        obligatoria de un archivo de matriz de diseño (.DST o .EMB) previamente cargado en
+        el repositorio local del sistema, erradicando por completo la posibilidad de que el
+        operador digite estimaciones empíricas o subjetivas.
+E. Código D4: Pérdida de Integridad y Disponibilidad de Datos Históricos por Ausencia de
+Respaldos Automatizados
+
+   •   Estrategia PMBOK: Mitigar (Reducir la probabilidad y el impacto de la pérdida
+       definitiva de datos mediante redundancia lógica programada).
+   •   Acción Técnica de Ingeniería: Diseñar e incorporar en el backend de la solución un
+       servicio en segundo plano estructurado en C# ASP.NET Core mediante la herencia de
+       la clase abstracta BackgroundService (IHostedService). Este servicio ejecutará de
+       manera automatizada y transparente para el usuario una rutina diaria (al corte de caja
+       nocturno) que invocará un comando de respaldo transaccional directo hacia SQL
+       Server Express (BACKUP DATABASE [SGOT] TO DISK =...). El archivo resultante
+       (.bak) se almacenará con nomenclatura cronológica parametrizada en un directorio
+       local específico. Complementariamente, el protocolo operativo del taller dictamina
+       que el administrador copiará semanalmente dichos archivos hacia una unidad de
+       almacenamiento físico externo (USB/Pendrive flash), garantizando un RPO (Objetivo
+       de Punto de Recuperación) máximo de 24 horas y la resiliencia absoluta del historial
+       del negocio ante un fallo total del disco duro de la laptop de diseño.
+
+4.9 Gobernanza y Seguimiento de Riesgos mediante los Dominios de Desempeño del
+       PMBOK 7
+
+Con el propósito de asegurar un seguimiento continuo de los riesgos identificados, estos se
+relacionan con los ocho Dominios de Desempeño del PMBOK 7. Asimismo, se establecen
+prácticas de control e indicadores clave (KPIs/KRIs) que permiten monitorear la efectividad
+de las acciones de respuesta implementadas.
+
+  Dominio de
+                    Riesgos Principales      Prácticas de Gestión de       Indicador Clave de
+  Desempeño
+                        Asociados              Riesgos Aplicadas           Riesgo (KPI / KRI)
+  (PMBOK 7)
+                                                                         • Tiempo de Digitación:
+                                               • Optimización de la      Segundos requeridos para
+                                              experiencia de usuario        registrar una orden
+                     E3: Resistencia al
+                                            (UX) mediante el diseño de     estándar (Meta: < 45
+ 1. Dominio de           cambio del
+                                                  flujos rápidos.               segundos).
+  Interesados       administrador ante la
+ (Stakeholders)    presión de atención en
+                                              • Inclusión de atajos de   • Tasa de Adopción: %
+                         mostrador.
+                                              teclado para mitigar la    de pedidos registrados en
+                                                  fricción de uso.         software vs. cuaderno
+                                                                          (Meta: 100% al cierre).
+ 2. Dominio del    E1: Fricción operativa    • Establecimiento de una    • Tiempo de Respuesta
+ Equipo (Team)        por soporte técnico     ventana de mantenimiento            (MTTR): Horas
+                    limitado ante fallos en       técnico preventivo          requeridas para corregir
+                          producción.          programado los fines de       una excepción crítica en
+                                                       semana.               caliente (Meta: < 4 horas
+                                                                                 en fin de semana).
+                                               • Construcción de código
+                                               modular autodescriptivo.
+                                                                             • Integridad de Inputs:
+                        D3: Registro          • Arquitectura de software
+ 3. Dominio del                                                                 Cantidad de órdenes
+                        incorrecto o              con tipado fuerte y
+   Enfoque de                                                                guardadas en la base de
+                    aproximado ("al ojo")     validaciones restrictivas a
+  Desarrollo y                                                                  datos sin una matriz
+                      de la cantidad de         nivel de servidor (Data
+ Ciclo de Vida                                                                  (.dst/.emb) asociada
+                          puntadas.              Annotations en C#).
+                                                                                      (Meta: 0).
+
+                                                 • Técnicas de Scope-
+                                                                                 • Variación del
+                         F2: Costo de            Boxing para congelar
+                                                                               Cronograma (SV):
+4. Dominio de la       oportunidad por        requerimientos secundarios
+                                                                             Horas o días de retraso en
+  Planificación          desfase en el
+                                                                                  los entregables
+   (Planning)        cronograma debido a      • Planificación del esfuerzo
+                                                                             comprometidos por sprint
+                    desarrollo unipersonal.     en sprints cerrados de 20
+                                                                                  (Meta: 0 días).
+                                                           HH.
+
+                                              • Gestión eficiente de los
+                                              recursos computacionales           • Utilización de
+                     F1: Degradación del
+                                                 del equipo anfitrión.        Recursos del Sistema:
+                       rendimiento del
+                                                                              Consumo de memoria
+                        hardware por
+                                              • Monitoreo periódico del       RAM y CPU durante la
+ 5. Dominio del        concurrencia de
+                                                consumo de memoria y         operación normal (Meta:
+  Trabajo del             servicios.
+                                                 procesador durante la               ≤ 80%).
+Proyecto (Project
+                                              operación concurrente del
+     Work)          E2: Interrupción de la
+                                              SGOT y las herramientas        • Conmutación de Red:
+                        red LAN por
+                                                      de diseño.             Segundos para activar el
+                      desconexión del
+                                                                                Hotspot de respaldo
+                           Hotspot.
+                                               • Redundancia física de       (Meta: < 120 segundos).
+                                                    conectividad.
+
+
+                                               • Control de calidad del
+6. Dominio de la       F3: Errores en el                                     • Tasa de Bugs Críticos:
+                                                 software mediante el
+     Entrega           cálculo de saldos                                         Fallos lógicos en
+                                                despliegue en paralelo
+    (Delivery)      (bugs) pos-despliegue.                                     producción (Meta: 0).
+                                                   (Double-Entry).
+
+
+                                                                              • Descuadre de Caja:
+                                                 • Implementación de
+                    D1: Error manual en la                                     Diferencia económica
+                                              ventanas emergentes (Pop-
+                      clasificación del                                        entre los reportes del
+                                                ups) de confirmación
+                      método de pago.                                        sistema y el efectivo real
+7. Dominio de la                                     obligatoria.
+                                                                                  (Meta: S/. 0.00).
+    Medición
+                       D2: Omisión del
+ (Measurement)                                    • Alertas visuales
+                     cambio de estado de                                       • Contaminación de
+                                               dinámicas (parpadeos en
+                        producción a                                          Métricas: Órdenes que
+                                                   UI) para órdenes
+                        "Terminado".                                            superan las 2 horas
+                                               congeladas en el tiempo.
+                                                                              activas sin justificación
+                                                                            técnica en el taller (Meta:
+                                                                                        0).
+
+                     X1: Falla mecánica,      • Inyección de márgenes de             • Órdenes
+                     eléctrica o rotura de        contingencia (buffers          Reprogramadas:
+                    agujas en la bordadora.        matemáticos) en el        Capacidad del software
+                                                   algoritmo de colas.         para alertar retrasos y
+                                                                               emitir nuevas fechas
+                            X2:
+8. Dominio de la                                                             fiables de cara al cliente
+                    Desabastecimiento de          • Protocolo de pre-
+ Incertidumbre                                                                (Meta: 100% de éxito).
+                    insumos críticos en el    verificación de materiales.
+  (Uncertainty)                                                                  • Efectividad del
+                           taller.
+                                                                            Respaldo: % de archivos
+                                                • Automatización de la           .bak generados y
+                    D4: Pérdida de datos       persistencia de seguridad     verificados diariamente
+                    históricos por falta de     (BackgroundService en           en almacenamiento
+                          respaldos.                      C#).              local/nube (Meta: 100%).
+Del análisis realizado se observa que los dominios de Trabajo del Proyecto, Entrega e
+Incertidumbre concentran los riesgos con mayor impacto potencial sobre la continuidad
+operativa del SGOT. En consecuencia, las acciones de mitigación priorizan la disponibilidad
+de la infraestructura, la integridad de los datos y la continuidad de la producción del taller.
+
+4.10 Análisis de Riesgos Tecnológicos y Seguridad de la Información mediante
+      MAGERIT v3
+
+Con la finalidad de complementar el análisis de riesgos desarrollado bajo el enfoque
+PMBOK, se incorpora la metodología MAGERIT v3 (Metodología de Análisis y Gestión de
+Riesgos de los Sistemas de Información), la cual permite evaluar los riesgos desde la
+perspectiva de los activos tecnológicos que soportan el funcionamiento del Sistema de
+Gestión de Órdenes y Tiempos (SGOT).
+
+Mientras que PMBOK se enfoca en el impacto de los riesgos sobre los objetivos del proyecto,
+tales como el tiempo, costo, alcance y calidad, MAGERIT permite identificar cómo las
+amenazas afectan directamente a los activos de información, software, infraestructura
+tecnológica y recursos humanos involucrados en la operación diaria del sistema. De esta
+manera, ambos enfoques se complementan para proporcionar una visión integral del riesgo
+tanto a nivel de gestión como de operación tecnológica.
+
+       4.10.1 Identificación de Activos Críticos
+
+       Siguiendo las directrices de MAGERIT, se identificaron los activos esenciales que
+       intervienen en la prestación del servicio y en la generación de valor para la empresa
+       Clivera Bordados.
+Código                              Activo                                 Categoría
+
+ACT-01          Base de datos e información comercial del SGOT            Información
+
+ACT-02           Sistema SGOT desarrollado en ASP.NET Core                  Software
+
+
+ACT-03                    SQL Server Express Edition                Software de Base de Datos
+
+
+ACT-04 Laptop utilizada como servidor local y estación de trabajo          Hardware
+
+
+ACT-05           Red inalámbrica local mediante Hotspot Wi-Fi           Comunicaciones
+
+
+ACT-06               Administrador y operador del sistema                   Personal
+
+
+
+         La criticidad de estos activos radica en que permiten almacenar, procesar y consultar
+         la información relacionada con clientes, órdenes de trabajo, pagos y métricas
+         operativas del taller.
+
+         4.10.2 Relación de Dependencia entre Activos
+
+         MAGERIT establece que los activos no funcionan de forma aislada, sino que
+         mantienen relaciones de dependencia que pueden propagar los efectos de una amenaza
+         a lo largo de toda la infraestructura tecnológica.
+
+         En el caso del SGOT, el activo principal corresponde a la información comercial
+         almacenada en la base de datos (ACT-01), la cual depende directamente del correcto
+         funcionamiento de la aplicación SGOT (ACT-02) y del gestor de base de datos SQL
+         Server (ACT-03). A su vez, estos componentes requieren la disponibilidad
+         permanente de la laptop utilizada como servidor local (ACT-04) y de la red
+         inalámbrica de comunicación (ACT-05). Finalmente, la operación completa del
+         sistema depende de la interacción adecuada del administrador y operador responsable
+         de registrar las transacciones diarias (ACT-06).
+
+         Esta estructura de dependencias evidencia que una falla en los activos de
+         infraestructura puede afectar indirectamente la disponibilidad y confiabilidad de la
+         información almacenada, comprometiendo la continuidad operativa del negocio.
+       4.10.3 Evaluación de Riesgos sobre las Dimensiones de Seguridad de la
+                 Información
+
+       MAGERIT evalúa el impacto de las amenazas sobre las dimensiones fundamentales
+       de la seguridad de la información: Disponibilidad (D), Integridad (I) y
+       Confidencialidad (C).
+
+       La siguiente tabla presenta la relación entre los riesgos más representativos
+       identificados en el proyecto y las dimensiones de seguridad afectadas.
+
+                        Activo
+                                                                                Nivel de
+      Riesgo           Principal   Disponibilidad Integridad Confidencialidad
+                                                                                Impacto
+                       Afectado
+
+ D4 – Pérdida de
+datos históricos por
+                        ACT-01          Alto           Alto            Bajo     Muy Alto
+    ausencia de
+     respaldos
+
+F1 – Degradación
+del rendimiento del
+  hardware por          ACT-04          Alto          Medio            Bajo       Alto
+ concurrencia de
+     servicios
+
+   D3 – Registro
+   incorrecto de
+                        ACT-01          Bajo           Alto            Bajo       Alto
+   información
+     operativa
+
+E2 – Interrupción
+     de la red          ACT-05          Alto           Bajo            Bajo      Medio
+ inalámbrica local
+
+ D1 – Error en el
+registro de métodos     ACT-01          Bajo          Medio            Bajo      Medio
+      de pago
+Los resultados muestran que las dimensiones más expuestas corresponden a la
+disponibilidad e integridad de la información, debido a la dependencia del sistema
+respecto de una infraestructura local de bajo costo y a la necesidad de mantener
+registros precisos para la gestión financiera y operativa del taller.
+
+4.10.4 Salvaguardas Tecnológicas Asociadas
+
+Con el objetivo de reducir la exposición de los activos identificados, se establecieron
+diversas salvaguardas técnicas y operativas alineadas con los principios de
+MAGERIT.
+
+Entre las principales medidas implementadas destacan:
+
+   •   Generación periódica de copias de seguridad de la base de datos para preservar
+       la disponibilidad e integridad de la información.
+   •   Validaciones automáticas de datos para reducir errores de registro durante la
+       operación diaria.
+   •   Limitación y monitoreo del consumo de recursos del sistema para evitar
+       degradaciones de rendimiento.
+   •   Mecanismos de recuperación ante interrupciones temporales de conectividad.
+   •   Procedimientos de verificación y confirmación para operaciones financieras
+       críticas.
+
+Estas salvaguardas permiten disminuir la probabilidad de materialización de las
+amenazas identificadas y fortalecer la resiliencia tecnológica del sistema.
+
+4.10.5 Integración del Enfoque PMBOK y MAGERIT
+
+La aplicación conjunta de PMBOK y MAGERIT proporciona una visión
+complementaria del riesgo dentro del proyecto.
+
+Por una parte, PMBOK permite gestionar los riesgos asociados al cumplimiento de los
+objetivos del proyecto, evaluando su impacto sobre el tiempo, costo, alcance y
+calidad. Por otra parte, MAGERIT permite analizar cómo dichos riesgos afectan a los
+activos tecnológicos que sustentan la operación del SGOT y la continuidad del
+negocio.
+
+La integración de ambos enfoques fortalece la propuesta al incorporar controles tanto
+de gestión como de seguridad tecnológica, contribuyendo a la confiabilidad de la
+solución y a la protección de la información crítica utilizada por Clivera Bordados.
+                  5 DESARROLLO E IMPLEMENTACIÓN DEL SGOT
+
+5.1 Metodología de Desarrollo e Implementación
+
+Para la construcción del Sistema de Gestión de Órdenes y Tiempos (SGOT) se adoptó un
+enfoque de desarrollo incremental basado en los principios de Lean Software Development,
+complementado con el uso de Kanban como herramienta de gestión visual del trabajo. La
+selección de este enfoque responde a las características particulares del proyecto, desarrollado
+por un único integrante y sujeto a un horizonte de ejecución de seis semanas, condiciones que
+requieren una metodología flexible, orientada a resultados y con una mínima carga
+administrativa.
+
+Lean Software Development se emplea como marco conceptual para maximizar el valor
+entregado al usuario final y minimizar actividades que no aporten beneficios directos a la
+operación del taller. En este contexto, el desarrollo se centra exclusivamente en las
+funcionalidades esenciales del Producto Mínimo Viable (MVP), evitando la incorporación de
+características secundarias que puedan incrementar la complejidad del sistema o afectar el
+cumplimiento del cronograma establecido.
+
+Asimismo, el principio de calidad desde el inicio se incorpora mediante la implementación
+temprana de mecanismos de validación, respaldo y control identificados durante el análisis de
+riesgos realizado con PMBOK y MAGERIT. De esta manera, la confiabilidad del sistema no
+se considera una actividad posterior al desarrollo, sino un componente integrado desde las
+primeras etapas de construcción.
+
+Por su parte, Kanban se utiliza como mecanismo de seguimiento y control del avance de las
+actividades de implementación. Para ello, las tareas se organizan en un tablero visual
+compuesto por cuatro estados: Por Hacer, En Desarrollo, En Pruebas y Finalizado. Este
+esquema permite monitorear continuamente el flujo de trabajo, identificar posibles cuellos de
+botella y mantener la trazabilidad de las funcionalidades desarrolladas.
+
+Debido a la naturaleza unipersonal del proyecto, se establece un límite de trabajo en progreso
+(Work In Progress – WIP) igual a uno, permitiendo que únicamente una funcionalidad
+principal sea desarrollada de manera simultánea. Esta restricción reduce la pérdida de
+productividad asociada al cambio constante de contexto y favorece la finalización efectiva de
+cada módulo antes de iniciar el siguiente.
+Bajo este enfoque, el desarrollo del SGOT se organiza en iteraciones semanales orientadas a
+la entrega progresiva de componentes funcionales, permitiendo validar continuamente los
+resultados obtenidos y realizar ajustes oportunos sin comprometer los objetivos del proyecto.
+
+
+Iteración           Objetivo Principal                       Entregable Esperado
+
+
+Semana        Diseño de arquitectura y base de        Arquitectura física, lógica y modelo
+    1                      datos                            relacional implementado
+
+
+Semana           Desarrollo del Módulo de           Control de accesos, gestión de clientes y
+    2         Seguridad y Gestión Comercial              registro de órdenes operativas
+
+
+Semana           Desarrollo del Módulo de          Tablero de estados y algoritmo de colas de
+    3            Monitoreo de Producción                     producción funcional
+
+
+Semana        Desarrollo del Módulo de Caja y       Interfaz de gestión de pagos, liquidación
+    4                   Liquidación                     de saldos y cierre de operaciones
+
+
+Semana        Implementación de controles de       Validaciones, respaldos y mecanismos de
+    5                      riesgo                            continuidad operativa
+
+
+Semana           Pruebas, ajustes finales y        Sistema validado y preparado para marcha
+    6                    despliegue                                  blanca
+
+
+
+La combinación de principios Lean y prácticas Kanban proporciona una estrategia de
+desarrollo coherente con las restricciones de tiempo, recursos y alcance del proyecto,
+favoreciendo la entrega de una solución funcional, confiable y alineada con las necesidades
+operativas de Clivera Bordados.
+
+5.2 Arquitectura del Sistema
+
+La arquitectura propuesta para el Sistema de Gestión de Órdenes y Tiempos (SGOT) ha sido
+diseñada para satisfacer las necesidades operativas de la microempresa Clivera Bordados,
+considerando las restricciones de infraestructura tecnológica, presupuesto y conectividad
+identificadas durante el análisis del proyecto. Para ello, se adopta una arquitectura cliente-
+servidor local que permite centralizar el procesamiento de la información y garantizar la
+disponibilidad de los servicios sin depender de plataformas externas o servicios en la nube.
+
+La arquitectura se describe desde dos perspectivas complementarias: la arquitectura física,
+que define la infraestructura tecnológica necesaria para la operación del sistema, y la
+arquitectura lógica, que establece la organización interna de los componentes de software y
+sus responsabilidades funcionales.
+
+       5.2.1 Arquitectura Física
+
+       La arquitectura física del SGOT se basa en un esquema cliente-servidor local
+       compuesto por un nodo central encargado del procesamiento y almacenamiento de la
+       información, así como por diversos dispositivos cliente que acceden al sistema a
+       través de una red inalámbrica local.
+
+       Nodo Servidor Central
+
+       El servidor del sistema se implementará sobre la estación de trabajo principal
+       disponible en el taller, equipada con un procesador Intel Core i5, 16 GB de memoria
+       RAM y almacenamiento SSD. Este equipo alojará simultáneamente la aplicación web
+       desarrollada en ASP.NET Core 8 y la instancia local de SQL Server Express
+       encargada de la persistencia de datos.
+
+       La aplicación será ejecutada mediante el servidor web Kestrel en modo
+       autohospedado, permitiendo atender solicitudes provenientes de los dispositivos
+       conectados a la red local. Asimismo, la arquitectura contempla la configuración de
+       políticas de seguridad básicas en el sistema operativo para restringir el acceso
+       únicamente a los dispositivos autorizados dentro de la red interna.
+
+       Infraestructura de Red Local
+
+       La comunicación entre los componentes del sistema se realizará mediante una red de
+       área local inalámbrica (LAN) generada por un punto de acceso Wi-Fi ubicado en el
+       área de atención del taller. Esta red actuará exclusivamente como medio de transporte
+       para el intercambio de información entre el servidor y los dispositivos clientes.
+
+       Debido a que las operaciones principales del SGOT se ejecutan localmente, el
+funcionamiento del sistema no dependerá de una conexión permanente a Internet,
+reduciendo la exposición a interrupciones de servicios externos y minimizando los
+costos de operación.
+
+Como medida de continuidad operativa asociada al riesgo E2 identificado durante el
+análisis de riesgos, la arquitectura contempla la disponibilidad de un punto de acceso
+alternativo que permita restablecer la conectividad local en caso de falla del
+dispositivo principal.
+
+Dispositivos Cliente
+
+Los usuarios accederán al sistema mediante dispositivos móviles, tablets o
+computadoras portátiles equipadas con un navegador web moderno. La interacción
+con el SGOT se realizará a través de una interfaz web responsiva, eliminando la
+necesidad de instalar software adicional en los equipos de consulta.
+
+
+
+
+Figura 4. Arquitectura Física del SGOT
+
+5.2.2 Arquitectura Lógica
+
+Desde el punto de vista del software, el SGOT adopta una arquitectura en capas
+implementada     sobre    ASP.NET        Core   8,   favoreciendo   la   separación   de
+responsabilidades, la mantenibilidad del código y la incorporación de controles de
+riesgo definidos durante el análisis realizado con PMBOK y MAGERIT.
+
+La solución se estructura en tres capas principales.
+
+Capa de Presentación
+
+La capa de presentación constituye el punto de interacción entre el usuario y el
+sistema. Se implementará mediante vistas web desarrolladas con Razor Pages,
+HTML5, CSS3 y Bootstrap, permitiendo una experiencia de uso adaptable a diferentes
+tamaños de pantalla.
+
+Con el propósito de reducir el impacto de interrupciones temporales de conectividad
+local, esta capa incorporará mecanismos de almacenamiento temporal de formularios
+utilizando las capacidades del navegador, permitiendo recuperar información digitada
+antes de su envío definitivo al servidor.
+
+Capa de Lógica de Negocio
+
+La capa de lógica de negocio concentra las reglas operativas del taller y coordina el
+procesamiento de las transacciones del sistema. En ella se implementarán los procesos
+relacionados con la gestión de clientes, diseños, órdenes de producción, pagos y
+cálculo de tiempos estimados.
+
+Asimismo, esta capa alojará los mecanismos de mitigación asociados a los riesgos
+identificados durante el proyecto, incluyendo validaciones de integridad de datos,
+algoritmos de estimación de tiempos de producción y servicios automatizados para la
+generación periódica de respaldos de información.
+
+Capa de Acceso a Datos
+
+La capa de acceso a datos será responsable de la comunicación entre la aplicación y la
+base de datos relacional. Para ello se utilizará Entity Framework Core como
+herramienta de mapeo objeto-relacional (ORM), facilitando la persistencia y
+recuperación de información de manera segura y estructurada.
+
+Las entidades del sistema incorporarán restricciones y validaciones orientadas a
+preservar la integridad de los datos almacenados, reduciendo la probabilidad de
+errores operativos y fortaleciendo la confiabilidad de la información utilizada en la
+       gestión diaria del taller.
+
+       La combinación de estas capas permite construir una arquitectura modular, escalable y
+       alineada con los objetivos funcionales y de seguridad establecidos para el SGOT,
+       facilitando tanto su mantenimiento futuro como la incorporación progresiva de nuevas
+       funcionalidades.
+
+
+
+
+Figura 05. Arquitectura Lógica del SGOT
+
+5.3 Diseño y Modelado de la Base de Datos
+
+      5.3.1 Modelo Entidad – Relación (MER)
+
+      El Modelo Entidad-Relación (MER) del Sistema de Gestión de Órdenes y Tiempos
+      (SGOT) ha sido diseñado para representar de manera estructurada los procesos
+      operativos, comerciales y financieros de la microempresa de bordados objeto de
+      estudio. Su propósito es contribuir a la integridad de la información, facilitar la
+      trazabilidad de las órdenes de trabajo y proporcionar una base sólida para el monitoreo
+      de la producción y la gestión de los pagos. El modelo adopta un enfoque
+      eminentemente algorítmico, delegando la secuenciación y el cálculo de la cola de
+      producción en tiempo real a la lógica del software, protegiendo así la ligereza y
+      eficiencia del almacenamiento de datos.
+Figura 06. Modelo Entidad – Relación (MER) del SGOT
+
+   Descripción de Entidades y Atributos
+
+       •   Entidad Rol: Representa los niveles de acceso definidos dentro de la plataforma.
+           Su función es establecer los privilegios asociados a cada tipo de usuario,
+           permitiendo diferenciar las responsabilidades administrativas de las operativas.
+           Esta entidad está compuesta por los atributos IdRol como clave primaria y
+           NombreRol como descriptor del perfil correspondiente.
+       •   Entidad Usuario: Representa al personal autorizado para interactuar con el
+           sistema, incluyendo al propietario del negocio y al personal de apoyo eventual.
+           Sus atributos son IdUsuario como clave primaria, Nombre, Correo y
+           PasswordHash. Esta entidad se vincula conceptualmente con la entidad Rol para
+           heredar la configuración de seguridad.
+       •   Entidad Cliente: Almacena la información de las personas naturales o jurídicas
+           que solicitan los servicios de bordado. Está conformada por los atributos IdCliente
+           como clave primaria, NombreCompleto, Telefono y DocumentoIdentidad. Este
+           último atributo se gestiona de manera opcional en el sistema con el fin de agilizar
+           los procesos de atención comercial rápida en el taller.
+       •   Entidad TipoPrenda: Representa la categoría de prenda (como gorras, polos,
+    camisas o casacas) sobre la cual se realizará el servicio de bordado. Su
+    incorporación permite normalizar la información, evitar inconsistencias en el
+    registro de datos y facilitar futuras consultas estadísticas. Está compuesta por los
+    atributos IdTipoPrenda como clave primaria, NombrePrenda y Descripcion.
+•   Entidad Diseño: Representa la matriz digital utilizada por la máquina bordadora
+    para ejecutar el trabajo solicitado. Esta entidad contiene los parámetros técnicos
+    fundamentales para la estimación de tiempos de producción. Sus atributos son
+    IdDiseño como clave primaria, NombreDiseño, NumeroPuntadas y RutaArchivo.
+•   Entidad Orden: Constituye la entidad central del sistema, ya que registra cada
+    requerimiento realizado por los clientes. En ella convergen los aspectos
+    comerciales y operativos del proceso productivo. Está conformada por los
+    atributos IdOrden como clave primaria, DescripcionOrden, Cantidad,
+    FechaIngreso, FechaEntregaPrometida, precioOrden, EstadoOrden (En Cola, En
+    Máquina, Terminado). Bajo el enfoque de arquitectura adoptado, los parámetros
+    de posición en la cola y los tiempos restantes de máquina no se almacenan de
+    forma rígida en la base de datos, sino que son calculados dinámicamente en
+    memoria por el controlador del sistema al evaluar el estado de las órdenes activas,
+    su prioridad y su densidad de puntadas.
+•   Entidad CuentaPorCobrar: Representa el control financiero general asociado a
+    cada orden. Su finalidad es consolidar el estado económico de la transacción,
+    registrando los montos pendientes y el avance de los pagos efectuados por el
+    cliente. Está compuesta por los atributos IdCuenta como clave primaria,
+    MontoAdelantadoAcumulado, MontoSaldoPendiente y EstadoPago (Pendiente,
+    Parcial, Liquidado).
+•   Entidad Pago: Registra cada movimiento monetario real realizado por el cliente
+    como parte del proceso de cancelación de una cuenta por cobrar. Esta entidad
+    permite almacenar múltiples transacciones asociadas a una misma orden,
+    facilitando el manejo flexible de adelantos, transferencias electrónicas y
+    liquidaciones parciales. Está conformada por los atributos IdPago como clave
+    primaria, MontoPagado, FechaPago y MetodoPago.
+•   Entidad CierreOperativo: Representa el conjunto de métricas generadas al
+    finalizar una orden de producción. Su propósito es proporcionar información
+    histórica para evaluar el desempeño operativo del taller y comparar los tiempos
+       estimados por el sistema con los tiempos realmente ejecutados. Está integrada por
+       los atributos IdCierre como clave primaria, FechaCierreReal,
+       TiempoEstimadoProduccion (obtenido del cálculo algorítmico al iniciar la tarea),
+       TiempoRealProduccion (cronometrado en el taller), MinutosRetrasoReal,
+       PorcentajeDesviacion (atributo derivado que mide el margen de error del
+       algoritmo) y Observaciones para registrar las incidencias logísticas o mecánicas.
+
+Declaración de Relaciones y Cardinalidad
+
+Las interacciones y flujos de información entre los componentes del sistema se definen
+mediante las siguientes reglas de negocio conceptuales:
+
+   •   Rol - Usuario (1 : N): Un rol puede estar asociado a múltiples usuarios, mientras
+       que cada usuario pertenece a un único rol.
+   •   Cliente - Orden de Pedido (1 : N): Un cliente puede generar múltiples órdenes a
+       lo largo del tiempo, pero cada orden pertenece en exclusividad a un único cliente.
+   •   Tipo de Prenda - Orden (1 : N): Un tipo de prenda específico puede estar
+       presente en múltiples órdenes de trabajo, mientras que una orden define una sola
+       categoría de prenda para su ejecución.
+   •   Diseño – Orden (1 : N): Un diseño o matriz puede ser reutilizado en diversos
+       órdenes del histórico, pero cada orden solicita la producción de un único diseño
+       específico.
+   •   Usuario - Orden (1 : N): Cada orden es registrada y auditada por un usuario
+       específico del sistema, mientras que un usuario puede realizar la captura de
+       múltiples pedidos.
+   •   Orden de Pedido - Cuenta por Cobrar (1 : 1): Cada orden posee una única
+       cuenta por cobrar asociada de forma unívoca para centralizar su estado financiero,
+       y dicha cuenta le corresponde únicamente a esa orden.
+   •   Cuenta por Cobrar - Pago (1 : N): Una cuenta por cobrar puede registrar
+       múltiples pagos realizados por el cliente a lo largo de su ciclo de facturación, pero
+       cada pago se aplica obligatoriamente a una sola cuenta.
+   •   Orden de Pedido - Cierre Operativo (1 : 1): Una orden genera un único registro
+       de cierre operativo al concluir definitivamente su proceso en las máquinas
+       bordadoras para fines de auditoría analítica.
+
+La estructura propuesta permite cubrir los requerimientos funcionales definidos para el
+   SGOT, permitiendo una adecuada separación de responsabilidades entre las áreas de
+   seguridad, gestión comercial, control financiero y monitoreo de producción. Además,
+   proporciona una base de datos conceptualmente normalizada y escalable, capaz de
+   soportar futuras ampliaciones del sistema sin requerir modificaciones significativas en su
+   estructura fundamental.
+
+5.3.2 Modelo Lógico
+
+       El paso del modelo conceptual al modelo relacional se realiza aplicando las reglas de
+       normalización hasta la Tercera Forma Normal (3FN). En esta fase, las entidades se
+       traducen en tablas lógicas independientes del Sistema Gestor de Bases de Datos
+       (SGBD) final. Se definen explícitamente las llaves primarias (PK), las llaves foráneas
+       (FK) para garantizar la integridad referencial, la obligatoriedad de los campos y los
+       tipos de datos genéricos o abstractos.
+
+
+
+
+Figura 07. Modelo Lógico del SGOT
+
+   La incorporación de tablas maestras o catálogos permite una alta escalabilidad,
+   reduciendo la redundancia de datos y evitando anomalías en la inserción o actualización
+   de registros. A continuación, se detalla la estructura lógica de cada tabla del sistema:
+• Tabla: Rol
+      o id_rol (Entero, PK) NOT NULL: Identificador único del rol.
+      o nombre_rol (Texto) NOT NULL: Descripción del nivel de acceso (Ej:
+          'Administrador', 'Operador').
+• Tabla: Usuario
+      o id_usuario (Entero, PK) NOT NULL: Identificador único del personal.
+      o nombre_usuario (Texto) NOT NULL: Nombre completo del usuario.
+      o correo_usuario (Texto) NOT NULL: Correo electrónico para el inicio de
+          sesión.
+      o password_usuario (Texto) NOT NULL: Contraseña encriptada para
+          garantizar la seguridad del acceso.
+      o id_rol (Entero, FK) NOT NULL: Vinculación referencial con la tabla Rol.
+• Tabla: Cliente
+      o id_cliente (Entero, PK) NOT NULL: Identificador único del cliente.
+      o nombre_cliente (Texto) NOT NULL: Nombres y apellidos o razón social.
+      o telefono_cliente (Texto) NOT NULL: Número telefónico de contacto
+          celular.
+      o dni_cliente (Texto) NULL: Documento Nacional de Identidad del cliente
+          (campo opcional para agilizar la atención).
+• Tabla: TipoPrenda
+      o id_tipoprenda (Entero, PK) NOT NULL: Identificador único de la categoría
+          de la prenda.
+      o nombre_tipoprenda (Texto) NOT NULL: Denominación de la prenda (Ej:
+          'Polo', 'Gorra').
+      o descripcion_tipoprenda (Texto) NULL: Detalle complementario u
+          observaciones de la prenda.
+• Tabla: Diseño
+      o id_diseño (Entero, PK) NOT NULL: Identificador único de la matriz digital
+          de bordado.
+      o nombre_diseño (Texto) NOT NULL: Nombre identificativo del patrón o
+          logotipo.
+      o puntadas_diseño (Entero) NOT NULL: Cantidad física de puntadas (variable
+          clave para el cálculo algorítmico de tiempos).
+      o ruta_diseño (Texto) NOT NULL: Dirección de almacenamiento local o en la
+         nube del archivo técnico original.
+• Tabla: EstadoOrden (Catálogo)
+      o id_estado_orden (Entero, PK) NOT NULL: Identificador único del estado.
+      o nombre_estado_orden (Texto) NOT NULL: Denominación de la condición
+         operativa (Ej: 'En Cola', 'En Máquina', 'Terminado').
+• Tabla: MetodoPago (Catálogo)
+      o id_metodo_pago (Entero, PK) NOT NULL: Identificador único del método
+         de pago.
+      o nombre_metodo_pago (Texto) NOT NULL: Canal transaccional habilitado
+         (Ej: 'Efectivo', 'Yape', ‘Plin’, 'Transferencia').
+• Tabla: Orden
+      o id_orden (Entero, PK) NOT NULL: Identificador único de la orden de
+         producción.
+      o precio_orden (Decimal) NOT NULL: Valor económico total acordado por el
+         servicio de bordado.
+      o descripcion_orden (Texto) NULL: Especificaciones particulares o notas del
+         requerimiento.
+      o cantidad_orden (Entero) NOT NULL: Volumen total de prendas a procesar
+         en el pedido.
+      o fecha_ingreso_orden (Fecha/Hora) NOT NULL: Registro cronológico de
+         entrada del pedido al taller.
+      o fecha_acordada_orden (Fecha/Hora) NOT NULL: Plazo límite pactado con
+         el cliente (variable utilizada por el algoritmo para calcular urgencia).
+      o id_cliente (Entero, FK) NOT NULL: Vinculación referencial con la tabla
+         Cliente.
+      o id_tipoprenda (Entero, FK) NOT NULL: Vinculación referencial con la
+         tabla TipoPrenda.
+      o id_diseño (Entero, FK) NOT NULL: Vinculación referencial con la tabla
+         Diseño.
+      o id_usuario (Entero, FK) NOT NULL: Vinculación referencial con el Usuario
+         que audita el registro.
+      o id_estado_orden (Entero, FK) NOT NULL: Vinculación referencial con la
+         tabla EstadoOrden.
+• Tabla: CuentaPorCobrar
+      o id_cuenta (Entero, PK) NOT NULL: Identificador único del registro
+         financiero.
+      o monto_acumulado_adelantado_cuenta (Decimal) NOT NULL: Sumatoria de
+         todos los abonos monetarios recibidos a la fecha.
+      o monto_saldo_pendiente_cuenta (Decimal) NOT NULL: Saldo restante por
+         liquidar para liberar el pedido.
+      o estado_pago (Texto) NOT NULL: Situación actual de la cuenta ('Pendiente',
+         'Parcial', 'Liquidado').
+      o id_orden (Entero, FK, UNIQUE) NOT NULL: Vinculación unívoca (1:1)
+         con la tabla Orden.
+• Tabla: Pago
+      o id_pago (Entero, PK) NOT NULL: Identificador único de la transacción
+         monetaria.
+      o monto_pagado_pago (Decimal) NOT NULL: Importe entregado en la
+         operación física.
+      o fecha_pago (Fecha/Hora) NOT NULL: Registro cronológico de la
+         operación.
+      o id_cuenta (Entero, FK) NOT NULL: Vinculación referencial (1:N) con la
+         tabla CuentaPorCobrar.
+      o id_metodo_pago (Entero, FK) NOT NULL: Vinculación referencial con la
+         tabla MetodoPago.
+• Tabla: CierreOperativo
+      o id_cierre (Entero, PK) NOT NULL: Identificador único de la métrica
+         histórica.
+      o id_orden (Entero, FK, UNIQUE) NOT NULL: Vinculación unívoca (1:1)
+         con la tabla Orden.
+      o fecha_real_cierre (Fecha/Hora) NOT NULL: Marca de tiempo exacta en que
+         la orden finaliza operativamente.
+      o minutos_retraso_cierre (Entero) NOT NULL: Desfase neto de tiempo frente
+         a la promesa inicial de entrega.
+      o tiempo_real_produccion_cierre (Entero) NOT NULL: Minutos reales
+                   cronometrados en el entorno físico de las máquinas.
+               o tiempo_estimado_produccion_cierre (Entero) NOT NULL: Minutos
+                   proyectados por el sistema de cálculo al iniciar el proceso.
+               o porcentaje_desviacion_cierre (Decimal) NOT NULL: Métrica que evalúa el
+                   error de proyección del algoritmo.
+               o observaciones (Texto) NULL: Apuntes cualitativos sobre incidencias
+                   técnicas durante la jornada.
+
+5.3.3 Modelo Físico del SGOT
+
+El modelo físico del Sistema de Gestión de Órdenes y Tiempos (SGOT) representa la
+implementación concreta de la estructura de datos sobre el sistema gestor de bases de datos
+Microsoft SQL Server Express. Su propósito es materializar el modelo relacional previamente
+definido, estableciendo las tablas, atributos, tipos de datos, claves primarias, claves foráneas y
+restricciones de integridad necesarias para garantizar el almacenamiento consistente de la
+información operativa del taller.
+
+La implementación física fue diseñada siguiendo criterios de normalización, integridad
+referencial y eficiencia de acceso a los datos, permitiendo mantener la consistencia entre los
+procesos comerciales, productivos y financieros gestionados por el sistema. Para ello, se
+utilizaron claves primarias autoincrementales mediante la propiedad IDENTITY, facilitando
+la generación automática de identificadores únicos para cada registro.
+
+Asimismo, se definieron restricciones NOT NULL en los atributos considerados obligatorios
+para la operación del negocio, garantizando que la información crítica requerida por cada
+proceso sea registrada de forma completa. Del mismo modo, las relaciones entre entidades
+fueron implementadas mediante claves foráneas, asegurando la integridad referencial entre
+clientes, órdenes de trabajo, diseños, pagos y demás componentes del sistema.
+
+La estructura física está conformada por las siguientes tablas:
+
+   • Rol: Encargada de almacenar los perfiles de acceso disponibles dentro del sistema.
+   • Usuario: Destinada al registro de los usuarios autorizados para operar la plataforma.
+   • Cliente: Utilizada para almacenar la información de los clientes del taller.
+   • TipoPrenda: que contiene el catálogo de prendas sobre las cuales se realizan los
+       trabajos de bordado.
+   • Diseño: Destinada al almacenamiento de la información técnica de los archivos de
+       bordado.
+   • EstadoOrden: Utilizada para administrar los diferentes estados operativos de las
+       órdenes de trabajo.
+   • OrdenPedido: Entidad central que registra los requerimientos realizados por los
+       clientes.
+   • CuentaPorCobrar: Encargada del seguimiento financiero de los montos pendientes
+       asociados a cada orden.
+   • MetodoPago: Que almacena los distintos medios de pago aceptados por el negocio.
+   • Pago: destinada al registro individual de cada transacción monetaria realizada por los
+       clientes.
+   • CierreOperativo: utilizada para registrar los indicadores de desempeño obtenidos al
+       finalizar cada orden de trabajo.
+
+La implementación física también contempla atributos orientados al control operativo del
+taller, tales como las fechas de ingreso y entrega de las órdenes, el número de puntadas de los
+diseños, los tiempos estimados y reales de producción, así como los indicadores de desviación
+utilizados para evaluar el cumplimiento de los plazos establecidos.
+
+La Figura 08 presenta el modelo físico implementado para el SGOT en Microsoft SQL Server
+Express.
+
+
+
+
+Figura 08. Modelo físico de la base de datos del SGOT
+5.3.4 Diccionario de Datos
+
+El presente diccionario de datos documenta la implementación física de las entidades
+que conforman la base de datos del Sistema de Gestión de Órdenes y Tiempos
+(SGOT). A diferencia del modelo relacional, cuyo propósito es describir la estructura
+lógica y funcional de la información, este apartado se enfoca en justificar las
+decisiones técnicas adoptadas durante la construcción física de la base de datos en
+Microsoft SQL Server Express Edition.
+
+La selección de tipos de datos, longitudes de almacenamiento, restricciones de
+nulabilidad y mecanismos de integridad referencial fue realizada considerando
+simultáneamente tres criterios: las características reales de operación del taller de
+bordados, las necesidades funcionales del sistema y los principios de optimización
+promovidos por Lean Software Development.
+
+De esta manera, cada atributo fue dimensionado de acuerdo con los requerimientos
+reales del negocio, evitando tanto el sobredimensionamiento de recursos como la
+imposición de restricciones que puedan afectar la fluidez operativa del proceso de
+atención al cliente.
+
+Tabla Rol
+
+La entidad Rol define los niveles de acceso disponibles dentro del sistema y permite
+aplicar controles básicos de seguridad sobre las funcionalidades accesibles para cada
+usuario.
+
+ Columna      Tipo SQL Server           Restricción
+
+   id_rol              INT        PK, IDENTITY, NOT NULL
+
+nombre_rol     VARCHAR(50)              NOT NULL
+
+
+
+
+Justificación de implementación
+
+   •   id_rol: Se implementó mediante la propiedad IDENTITY para generar
+       identificadores únicos de forma automática y simplificar la administración de
+       permisos.
+   •   nombre_rol: Se seleccionó VARCHAR(50) debido a que los nombres de
+       roles son cadenas cortas y controladas por el sistema. Esta longitud permite
+       futuras ampliaciones sin generar desperdicio significativo de almacenamiento.
+
+Tabla TipoPrenda
+
+La entidad TipoPrenda almacena las categorías de prendas procesadas por el taller,
+permitiendo estandarizar la clasificación de los pedidos.
+
+       Columna           Tipo SQL Server             Restricción
+
+    id_tipoprenda               INT          PK, IDENTITY, NOT NULL
+
+ nombre_tipoprenda        VARCHAR(50)                NOT NULL
+
+descripcion_tipoprenda    VARCHAR(255)                  NULL
+
+
+
+Justificación de implementación
+
+   •   nombre_tipoprenda: Se definió como VARCHAR(50) debido a que las
+       categorías utilizadas por el taller poseen nombres cortos y estandarizados.
+   •   descripcion_tipoprenda: Se configuró como NULL debido a que no todas las
+       categorías requieren observaciones adicionales. Esto permite mantener
+       flexibilidad sin obligar al operador a ingresar información innecesaria.
+
+Tabla EstadoOrden
+
+La entidad EstadoOrden funciona como catálogo de referencia para controlar el
+avance operativo de las órdenes de producción.
+
+Columna                         Tipo SQL Server                    Restricción
+
+id_estado_orden                 INT                                PK, IDENTITY, NOT NULL
+
+nombre_estado_orden             VARCHAR(30)                        NOT NULL
+
+
+
+Justificación de implementación
+
+   •   nombre_estado_orden: Se seleccionó VARCHAR(30) debido a que los
+       estados operativos son valores cortos y predefinidos como "En Cola", "En
+       Máquina", "Terminado" y "Entregado".
+       La separación de los estados en una tabla independiente evita inconsistencias
+       derivadas de errores de digitación y facilita futuras modificaciones del flujo
+       operativo.
+
+Tabla MetodoPago
+
+La entidad MetodoPago centraliza los medios de pago aceptados por el taller.
+
+Columna                         Tipo SQL Server                  Restricción
+
+id_metodo_pago                  INT                              PK, IDENTITY, NOT NULL
+
+nombre_metodo_pago              VARCHAR(50)                      NOT NULL
+
+
+
+Justificación de implementación
+
+   •   nombre_metodo_pago: Se implementó como VARCHAR(50) para
+       almacenar métodos como Efectivo, Yape, Plin o Transferencia Bancaria,
+       permitiendo futuras incorporaciones sin modificar la estructura física.
+       La utilización de una tabla catálogo evita registrar múltiples variantes textuales
+       para un mismo método de pago y mejora la consistencia de los reportes
+       financieros.
+
+Tabla Cliente
+
+La entidad Cliente almacena la información básica necesaria para identificar a las
+personas o empresas que solicitan servicios de bordado.
+
+   Columna         Tipo SQL Server           Restricción
+
+   id_cliente           INT           PK, IDENTITY, NOT NULL
+
+nombre_cliente      VARCHAR(150)             NOT NULL
+
+telefono_cliente      CHAR(9)                NOT NULL
+
+  dni_cliente         CHAR(8)                   NULL
+Justificación de implementación
+
+   •    id_cliente: Se implementó mediante la propiedad IDENTITY para generar
+        identificadores secuenciales automáticos, evitando errores de digitación y
+        simplificando las relaciones con otras entidades.
+   •    nombre_cliente: Se seleccionó VARCHAR(150) para permitir el
+        almacenamiento tanto de nombres completos como de razones sociales
+        extensas sin consumir espacio innecesario.
+   •    telefono_cliente: Se definió como CHAR(9) debido a que los números de
+        telefonía móvil utilizados en Perú poseen exactamente nueve dígitos. Al
+        tratarse de una longitud fija, el uso de CHAR resulta más apropiado que
+        VARCHAR.
+   •    dni_cliente: Se implementó como CHAR(8) debido a que el Documento
+        Nacional de Identidad peruano está compuesto por ocho dígitos. Se configuró
+        como NULL porque el taller frecuentemente atiende pedidos pequeños o
+        clientes ocasionales donde solicitar el documento podría ralentizar
+        innecesariamente el proceso de atención.
+
+Tabla Usuario
+
+La entidad Usuario administra las credenciales de acceso y permite controlar el
+ingreso al sistema.
+
+    Columna           Tipo SQL Server           Restricción
+
+   id_usuario              INT          PK, IDENTITY, NOT NULL
+
+nombre_usuario        VARCHAR(100)              NOT NULL
+
+ correo_usuario       VARCHAR(100)         NOT NULL, UNIQUE
+
+password_usuario      VARCHAR(255)              NOT NULL
+
+       id_rol              INT                FK, NOT NULL
+
+
+
+Justificación de implementación
+   •   correo_usuario: Se configuró con la restricción UNIQUE para impedir la
+       duplicación de credenciales y garantizar la identificación individual de cada
+       usuario.
+   •   password_usuario: Se definió con una longitud amplia para almacenar hashes
+       generados por mecanismos modernos de cifrado como BCrypt, evitando
+       almacenar contraseñas en texto plano.
+   •   id_rol: La clave foránea garantiza que todo usuario posea un perfil válido
+       previamente registrado en el sistema.
+
+Tabla Diseño
+
+La entidad Diseño almacena los archivos digitales que contienen la matriz de bordado
+utilizada por la maquinaria.
+
+   Columna         Tipo SQL Server             Restricción
+
+   id_diseño             INT          PK, IDENTITY, NOT NULL
+
+nombre_diseño      VARCHAR(255)                NOT NULL
+
+puntadas_diseño          INT                   NOT NULL
+
+  ruta_diseño      VARCHAR(255)                NOT NULL
+
+
+
+Justificación de implementación
+
+   •   puntadas_diseño: Se implementó como INT debido a que representa una
+       cantidad física entera de puntadas. Este atributo constituye la principal variable
+       de entrada para el algoritmo de estimación de tiempos de producción.
+   •   ruta_diseño: Permite almacenar la ubicación física o lógica del archivo
+       original sin necesidad de guardar archivos binarios dentro de la base de datos,
+       reduciendo significativamente el consumo de almacenamiento.
+
+Tabla Orden
+
+La entidad Orden constituye el núcleo transaccional del SGOT y concentra la
+información principal asociada a cada trabajo de bordado solicitado por los clientes.
+       Columna             Tipo SQL Server            Restricción
+
+       id_orden                 INT          PK, IDENTITY, NOT NULL
+
+    precio_orden           DECIMAL(7,2)               NOT NULL
+
+  descripcion_orden        VARCHAR(255)                 NULL
+
+   cantidad_orden               INT                   NOT NULL
+
+fecha_ingreso_orden          DATETIME                 NOT NULL
+
+fecha_acordada_orden         DATETIME                 NOT NULL
+
+       id_cliente               INT                FK, NOT NULL
+
+    id_tipoprenda               INT                FK, NOT NULL
+
+       id_diseño                INT                FK, NOT NULL
+
+       id_usuario               INT                FK, NOT NULL
+
+  id_estado_orden               INT                FK, NOT NULL
+
+
+
+Justificación de implementación
+
+   •    precio_orden: Se implementó mediante DECIMAL(7,2) para garantizar
+        exactitud y coherencia financiera con la realidad del negocio y evitar errores
+        de redondeo propios de los tipos de punto flotante.
+   •    descripcion_orden: Se configuró como NULL debido a que no todos los
+        pedidos requieren especificaciones adicionales. Esto agiliza el registro de
+        órdenes simples.
+   •    cantidad_orden: Se definió como INT porque las prendas se contabilizan en
+        unidades completas y no existen cantidades fraccionarias dentro del proceso
+        productivo.
+   •    fecha_ingreso_orden: Se definió como DATETIME porque permite registrar
+        con precisión el momento exacto en que el pedido ingresa al sistema, siendo
+        fundamental para la trazabilidad operativa.
+   •    fecha_acordada_orden: Se definió como DATETIME porque constituye la
+       referencia principal utilizada por el algoritmo para determinar prioridades y
+       medir retrasos.
+       Las claves foráneas garantizan que toda orden se encuentre asociada a un
+       cliente, un diseño, un tipo de prenda, un usuario responsable y un estado
+       operativo válido.
+
+Tabla CuentaPorCobrar
+
+La entidad CuentaPorCobrar concentra el estado financiero asociado a cada orden de
+producción.
+
+               Columna                  Tipo SQL Server            Restricción
+
+               id_cuenta                      INT          PK, IDENTITY, NOT NULL
+
+monto_acumulado_adelantado_cuenta        DECIMAL(7,2)              NOT NULL
+
+   monto_saldo_pendiente_cuenta          DECIMAL(7,2)              NOT NULL
+
+              estado_pago                VARCHAR(20)               NOT NULL
+
+               id_orden                       INT           FK, UNIQUE, NOT NULL
+
+
+
+Justificación de implementación
+
+Los campos monetarios utilizan DECIMAL(7,2) para garantizar exactitud en
+operaciones financieras.
+
+   •   estado_pago: Permite representar situaciones como Pendiente, Parcial o
+       Liquidado sin necesidad de cálculos complejos en tiempo real.
+   •   id_orden: Se definió como UNIQUE para garantizar una relación uno a uno
+       entre cada orden y su cuenta por cobrar, evitando registros financieros
+       duplicados.
+
+Tabla Pago
+
+La entidad Pago registra cada movimiento monetario efectuado por los clientes.
+       Columna            Tipo SQL Server            Restricción
+
+       id_pago                 INT          PK, IDENTITY, NOT NULL
+
+monto_pagado_pago         DECIMAL(7,2)               NOT NULL
+
+    fecha_pago              DATETIME                 NOT NULL
+
+       id_cuenta               INT                FK, NOT NULL
+
+  id_metodo_pago               INT                FK, NOT NULL
+
+
+
+Justificación de implementación
+
+   •    monto_pagado_pago: Se implementó mediante DECIMAL(7,2) para
+        preservar la precisión de los importes registrados.
+   •    fecha_pago: Se definió como DATETIME porque permite realizar auditorías
+        cronológicas de caja y conciliaciones financieras.
+   •    id_cuenta: Mantiene la relación uno a muchos entre una cuenta por cobrar y
+        los distintos pagos parciales realizados por el cliente.
+   •    id_metodo_pago: Facilita el análisis posterior de los medios de pago más
+        utilizados por el negocio.
+
+Tabla CierreOperativo
+
+La entidad CierreOperativo almacena métricas históricas obtenidas al finalizar cada
+orden de producción, permitiendo evaluar la precisión de las estimaciones y el
+desempeño operativo del taller.
+
+              Columna                   Tipo SQL Server            Restricción
+
+              id_cierre                        INT           PK, IDENTITY, NOT NULL
+
+              id_orden                         INT            FK, UNIQUE, NOT NULL
+
+          fecha_real_cierre                 DATETIME               NOT NULL
+
+       minutos_retraso_cierre                  INT                 NOT NULL
+  tiempo_real_produccion_cierre              INT                  NOT NULL
+
+tiempo_estimado_produccion_cierre            INT                  NOT NULL
+
+   porcentaje_desviacion_cierre        DECIMAL(6,2)               NOT NULL
+
+          observaciones               VARCHAR(255)                  NULL
+
+
+
+Justificación de implementación
+
+Los tiempos operativos se almacenan como valores enteros expresados en minutos
+para simplificar los cálculos y minimizar el consumo de recursos.
+
+   •   porcentaje_desviacion_cierre: Se implementó mediante DECIMAL(6,2)
+       para representar con precisión las diferencias entre las estimaciones y los
+       resultados reales.
+   •   observaciones: Se configuró como NULL debido a que las incidencias
+       operativas no ocurren en todos los pedidos.
+   •   id_orden: Se definió como UNIQUE para garantizar una única evaluación
+       histórica por cada orden finalizada, preservando la consistencia de los
+       indicadores de desempeño.
+                     6 CONCLUSIONES Y RECOMENDACIONES
+
+6.1 Conclusiones
+
+   •   Conclusión 1: Viabilidad de la solución propuesta El análisis realizado demuestra que
+       la implementación del Sistema de Gestión de Órdenes y Tiempos (SGOT) constituye
+       una alternativa técnicamente viable para la realidad operativa de Clivera Bordados. La
+       propuesta aprovecha eficientemente la infraestructura tecnológica existente (laptop de
+       diseño y hotspot móvil) y minimiza a cero los costos de adquisición de licencias
+       mediante el uso de .NET 8 y SQL Server Express, permitiendo incorporar
+       herramientas de gestión digital sin generar una carga económica o comprometer la
+       liquidez del negocio frente a su deuda bancaria activa.
+   •   Conclusión 2: Fortalecimiento del control de la información y de los procesos
+       comerciales La evaluación del estado actual permitió identificar que la dependencia
+       absoluta de registros manuales en cuadernos representa una fuente crítica de
+       vulnerabilidad operativa y financiera. La centralización digital de la información a
+       través de formularios con tipado fuerte y validaciones integradas contribuye a mejorar
+       drásticamente el control de clientes, órdenes de trabajo y transacciones comerciales,
+       erradicando los errores asociados al manejo empírico de datos.
+   •   Conclusión 3: Mejora en la gestión operativa y en la toma de decisiones La propuesta
+       facilita la obtención de información en tiempo real relacionada con el avance de los
+       pedidos y los tiempos de máquina, proporcionando una base objetiva (algoritmo
+       calculador con buffer de imprevistos) para la planificación del taller. La
+       disponibilidad de estos datos favorece una gestión eficiente de la capacidad del taller,
+       dotando a la administración de predictibilidad para equilibrar la demanda con las
+       obligaciones fijas de la MYPE.
+   •   Conclusión 4: Importancia de la gestión de riesgos en proyectos de TI para
+       microempresas El análisis cuantitativo evidencia que el éxito de un proyecto de
+       software en una microempresa no depende exclusivamente de la codificación, sino de
+       blindar el sistema contra fallos de desempeño técnico, operativos y financieros. La
+       introducción de controles preventivos de ingeniería (como la limitación de memoria
+       RAM para el motor de datos o la automatización de respaldos) demuestra que la
+       identificación temprana de riesgos permite construir soluciones digitales resilientes
+       que garantizan la continuidad del negocio ante fallos de hardware o infraestructura.
+6.2 Recomendaciones
+
+   •   Ejecución de un Periodo de Marcha Blanca en Paralelo: Se recomienda
+       encarecidamente implementar el SGOT bajo un esquema de registro dual (doble
+       entrada) durante las primeras dos semanas de despliegue en la empresa de bordados
+       Clivera. El administrador deberá registrar cada orden de pedido tanto en el cuaderno
+       físico actual como en el nuevo sistema informático. Esta práctica permitirá validar la
+       consistencia de los cálculos de saldos y adelantos en SQL Server frente al método
+       tradicional antes de realizar la migración definitiva, mitigando el riesgo de pérdida
+       financiera por fallos de código iniciales.
+   •   Protocolo de Copias de Seguridad (Backups) Locales: Debido a que la base de
+       datos de SQL Server Express operará de forma estrictamente local en la laptop de
+       diseño del taller para evitar costos de hosting, el sistema queda expuesto a riesgos de
+       pérdida por fallos de hardware o sustracción física del equipo. Se recomienda
+       programar un script automatizado de respaldo que exporte diariamente el archivo de la
+       base de datos (.BAK) hacia un dispositivo de almacenamiento externo (unidad USB) o
+       a un servicio de almacenamiento gratuito en la nube al cierre de la jornada comercial.
+   •   Formalización del Protocolo de Red de Contingencia: Para asegurar la alta
+       disponibilidad de la aplicación web local a través de la Zona Wi-Fi móvil, se
+       recomienda preconfigurar el nombre de red (SSID) y la contraseña del Hotspot tanto
+       en el dispositivo celular del administrador como en el del operador de apoyo de
+       manera idéntica. Esto garantizará que, ante cualquier interrupción o salida del terminal
+       principal del establecimiento en el centro comercial, el segundo dispositivo pueda
+       activar su zona portátil y restablecer la conectividad de la red interna de forma
+       transparente y sin necesidad de modificar el código fuente en C#.
+   •   Capacitación Breve en Buenas Prácticas de Digitación: Se sugiere establecer una
+       guía rápida de usuario para el ingreso de datos en el módulo de clientes y órdenes,
+       enfatizando la importancia de verificar la ficha técnica de la matriz (.EMB/.DST)
+       antes de registrar la cantidad de puntadas. Alimentar el sistema con datos numéricos
+       exactos desde el inicio de la operación garantizará la fiabilidad del historial de
+       tiempos y permitirá que el software genere proyecciones de producción reales para el
+       taller.
+   •   Planificación de Escalabilidad Arquitectural Futura: Una vez completado el
+       retorno de inversión y cubiertas las obligaciones financieras actuales de la maquinaria
+industrial, se recomienda evaluar la migración de la base de datos local hacia un
+entorno de nube (como Azure o AWS). Esto permitirá expandir el alcance del sistema
+para soportar de manera nativa la incorporación de una segunda máquina bordadora o
+permitir la consulta de reportes financieros de forma remota fuera del establecimiento
+comercial.
+                                    7 BIBLIOGRAFIA
+
+Elmasri, R., & Navathe, S. B. (2016). Fundamentos de sistemas de bases de datos (7.ª ed.).
+
+       Pearson Educación.
+
+
+Freeman, A. (2024). Pro ASP.NET Core 8 (10th ed.). Apress.
+
+
+International Organization for Standardization. (2018). ISO 31000:2018 Risk management —
+
+       Guidelines. ISO.
+
+
+Larman, C. (2003). Agile and iterative development: A manager’s guide. Addison-Wesley.
+
+
+Microsoft. (2025). SQL Server documentation. Microsoft Learn.
+
+
+Microsoft. (2026). Arquitectura de aplicaciones web modernas con ASP.NET Core y
+
+       herramientas de Azure. Microsoft Learn.
+
+
+Poppendieck, M., & Poppendieck, T. (2003). Lean software development: An agile toolkit.
+
+       Addison-Wesley.
+
+
+Project Management Institute. (2021). A guide to the project management body of knowledge
+
+       (PMBOK® Guide) (7th ed.). Project Management Institute.
+
+
+Pressman, R. S., & Maxim, B. R. (2020). Software engineering: A practitioner's approach
+
+       (9th ed.). McGraw-Hill Education.
+
+
+Sommerville, I. (2011). Ingeniería de software (9.ª ed.). Pearson Educación.
+                                           8 ANEXOS
+
+8.1 ANEXO A
+
+MATRIZ CONSOLIDADA DE GESTIÓN DE RIESGOS DE TI
+
+A continuación, se presenta el cuadro sintético de control que resume el análisis cualitativo de
+riesgos desarrollado en la Sección 4 del informe, diseñado para el monitoreo rápido de la
+salud del proyecto durante su ejecución:
+
+                           Descripción del                            Estrategia de Mitigación
+Código    Categoría                               Impacto Crítico
+                               Riesgo                                        Inmediata
+
+                                                                      Implementar prácticas de
+                            Degradación del
+                                                                       administración eficiente
+                           rendimiento de la        Retraso en la
+                                                                       de recursos, incluyendo
+                          estación de trabajo     digitalización de
+                                                                      monitoreo del consumo de
+                             por ejecución            matrices y
+                                                                        memoria y procesador,
+  F1      Financiero        concurrente de         disminución de
+                                                                      optimización de consultas
+                            herramientas de         la capacidad
+                                                                      en SQL Server Express y
+                         diseño, aplicaciones       operativa del
+                                                                      configuración preventiva
+                           administrativas y            taller.
+                                                                       de parámetros de uso de
+                         servicios del SGOT.
+                                                                              recursos.
+
+                                                  Prolongación del
+                        Costo de oportunidad
+                                                  uso del cuaderno Congelar requerimientos
+                          por desfase en el
+                                                       físico y    secundarios y priorizar el
+  F2      Financiero    cronograma debido a
+                                                   vulnerabilidad núcleo del MVP en sprints
+                             desarrollo
+                                                     ante datos          semanales.
+                            unipersonal.
+                                                      erróneos.
+
+                                                     Desajuste
+                                                     contable e
+                        Errores en el cálculo                         Ejecutar una estrategia de
+                                                   impacto en la
+                           de saldos (bugs)                             despliegue en paralelo
+  F3      Financiero                               liquidez para
+                         post-despliegue en                            (doble registro) durante
+                                                  cubrir alquiler y
+                        días de alta afluencia.                             dos semanas.
+                                                     deudas de
+                                                      capital.
+
+                                                     Abandono
+                                                   prematuro del
+                          Fricción operativa                           Implementar bloques try-
+                                                    sistema para
+                         por soporte técnico                            catch estrictos en C# y
+  E1      Estratégico                                retornar al
+                         limitado ante fallos                         realizar pruebas intensivas
+                                                       método
+                           en producción.                                  en fin de semana.
+                                                      analógico
+                                                       manual.
+                                              Pérdida de
+                   Interrupción de la red      acceso al
+                                                                     Preconfigurar las
+                          local por          servidor web
+                                                                    credenciales de red
+E2   Estratégico      desconexión del          desde los
+                                                                idénticas en un dispositivo
+                     Hotspot móvil del      dispositivos de
+                                                                    móvil de respaldo.
+                            taller.            apoyo del
+                                               operador.
+
+                                              Omisión del        Optimizar el UX en C#
+                   Resistencia al cambio
+                                             registro digital      mediante atajos de
+                     del administrador
+E3   Estratégico                            de transacciones     teclado, reduciendo el
+                     ante la presión de
+                                              y pérdida de       llenado a menos de 45
+                    atención al cliente.
+                                              trazabilidad.            segundos.
+
+                                            Descuadre de la
+                    Error manual en la        caja física y      Programar una ventana
+                     clasificación del      desconfianza en      emergente (Pop-up) de
+D1   Desempeño
+                     método de pago           los reportes      confirmación obligatoria
+                   (Efectivo vs. Yape).     financieros del        previa al guardado.
+                                                sistema.
+
+                                             Contaminación
+                   Omisión del cambio
+                                             del historial de      Desarrollar alertas
+                   de estado físico de
+                                                 métricas      visuales parpadeantes para
+D2   Desempeño        producción a
+                                               temporales e     órdenes con más de 120
+                    "Terminado" en el
+                                            imposibilidad de        minutos activas.
+                        software.
+                                             planificar colas.
+
+                                             Generación de
+                                                  falsas
+                   Registro incorrecto o                         Validar el campo como
+                                            expectativas de
+                     aproximado de la                           estrictamente numérico y
+D3   Desempeño                                  entrega y
+                   cantidad de puntadas                            forzar el registro del
+                                            sobrecarga de la
+                      en los pedidos.                             nombre de la matriz.
+                                              maquinaria
+                                               industrial.
+
+                                            Desaparición del
+                                                                   Programar un
+               Pérdida de integridad           histórico de
+                                                             “BackgroundService” en
+                y disponibilidad de         órdenes, quiebre
+                                                                 C# para ejecutar
+D4   Desempeño datos históricos por            operativo y
+                                                             comandos automáticos de
+               ausencia de respaldos            pérdida de
+                                                             BACKUP diarios hacia un
+                  automatizados.             trazabilidad de
+                                                                disco local y USB.
+                                            deudas y saldos.
+
+                                             Paralización         Diseñar un reporte de
+                      Falla mecánica,          total de la        alertas de retraso para
+                    eléctrica o rotura de
+X1    Externo                                 producción                 gestionar
+                   agujas en la máquina         física y            reprogramaciones
+                         bordadora.          acumulación        preventivas con el cliente.
+                                               crítica de
+                                               órdenes en cola.
+
+                                                                        Verificación de
+                                                  Retrasos en
+                        Desabastecimiento                              disponibilidad de
+  X2       Externo                               producción y
+                        de insumos críticos                           materiales antes de
+                                                   entregas
+                                                                      programar órdenes
+
+
+
+8.2 ANEXO B
+
+LINEAMIENTOS TÉCNICOS PARA EL DESPLIEGUE TOTAL
+
+El sistema requerirá que la estación de trabajo principal posea instalado el Runtime de .NET
+Core 8.0 (o superior) y la instancia activa de SQL Server Express Edition. La configuración
+de seguridad del Firewall de Windows de la máquina servidora deberá tener habilitado el
+puerto de escucha seleccionado (por defecto, puerto 5000 o 5001) para permitir las peticiones
+entrantes desde los navegadores web de los dispositivos de apoyo conectados a la subred
+inalámbrica privada generada por el terminal móvil.
+

@@ -1,0 +1,77 @@
+# 6. Tablero Kanban
+
+[← Índice](../../README.md)
+
+## 6.1 Herramienta
+
+**GitHub Projects** (tablero del propio repositorio).
+
+- Cada tarjeta es un **Issue** de GitHub.
+- Cada sprint es una **Iteración** (campo *Iteration* de 1 semana).
+- Al abrir un PR se escribe `Closes #N` y la tarjeta pasa sola a Finalizado al hacer merge.
+
+## 6.2 Columnas
+
+Son los cuatro estados del informe (5.1).
+
+| Columna | Qué contiene | Límite WIP |
+|---|---|---|
+| **Por Hacer** | Tareas de la semana, detalladas y pendientes | — |
+| **En Desarrollo** | Lo que se trabaja ahora | **1** |
+| **En Pruebas** | PR abierto o funcionalidad en verificación | **2** |
+| **Finalizado** | Cumple la [definición de terminado](sprints.md#54-definición-de-terminado-dod) | — |
+
+El límite WIP solo se muestra en rojo en GitHub; no se impone solo. Si **En Pruebas** llega a 2, se cierra eso antes de empezar algo nuevo.
+
+## 6.2.1 Configuración de GitHub Projects (una sola vez, tarjeta S1-02)
+
+1. Crear el proyecto: perfil → *Projects* → *New project* → plantilla **Kanban**.
+2. Vincularlo al repositorio (*Projects → Link a project*).
+3. Renombrar las opciones del campo `Status` a: Por Hacer, En Desarrollo, En Pruebas, Finalizado.
+4. Límites WIP: menú **⋯** de la columna → *Set limit*.
+5. Campos: `Sprint` (*Iteration*, 1 semana), `Estimación` (*Number*, horas), `Prioridad` (*Single select*: Núcleo, Si alcanza).
+6. Etiquetas del repo: `codigo`, `pruebas`, `docs`, `configuracion`, `riesgo`.
+7. Automatizaciones (*Workflows*): *Item closed → Finalizado*, *Pull request merged → Finalizado*, *Auto-add to project*.
+8. Cargar tarjetas: **+ Add item** → título con ID → **⋯ → Convert to issue**.
+
+> Si la interfaz no coincide (GitHub la cambia seguido), comparar con una captura antes de improvisar.
+
+## 6.3 Cómo se define una tarea
+
+```
+Objetivo del sprint  →  Historias  →  Tareas (tarjetas)
+"módulo de caja"        "cobros seguros"   "S4-02 Transacciones con rollback en cobros"
+```
+
+1. **Título = verbo + resultado.**
+2. **Tamaño: 1 a 4 h.** Cabe en una sesión; si es más grande, se divide.
+3. **Criterio de aceptación verificable:** una frase que diga cómo saber que está terminada.
+4. **Dependencias explícitas** (`Blocked by`) en la tarjeta que espera.
+5. **Si toca una regla o control:** enlazar su ID de [reglas.md](../reglas.md).
+
+### Plantilla de tarjeta (descripción del Issue)
+
+```
+**ID:** S1-04
+**Tipo:** codigo · pruebas · docs · configuracion · riesgo
+**Estimación:** 2 h
+**Reglas relacionadas:** R23
+**Criterio de aceptación:**
+**Depende de:**
+**Notas:**
+```
+
+## 7. Sprint 1 — tareas
+
+Entregable: modelo de dominio en C# con migración inicial y diccionario de datos aprobados. Total: 20 HH. *(Desglose propuesto; ajustar en el planning.)*
+
+| ID | Tarea | Tipo | HH | Criterio de aceptación | Depende de |
+|---|---|---|---|---|---|
+| S1-01 | Levantar y validar las reglas de negocio del taller | docs | 3 | Reglas R01–R24 revisadas contra el informe y el taller; dudas anotadas como Qn | — |
+| S1-02 | Crear repositorio, estructura de carpetas y tablero | configuracion | 2 | Repo con la estructura del README; tablero con 4 columnas y las 8 tarjetas cargadas | — |
+| S1-03 | Resolver preguntas abiertas que afectan el modelo | docs | 2 | Q3, Q8 y Q9 resueltas y registradas como Dnn | S1-01 |
+| S1-04 | Crear entidades catálogo y sembrar sus valores (Rol, TipoPrenda, EstadoOrden, MetodoPago, EstadoPago) | codigo | 2 | Entidades y configuraciones EF Core creadas; la migración siembra los valores iniciales con `HasData` | S1-02, S1-03 |
+| S1-05 | Crear entidades núcleo (Cliente, Diseño, Usuario, OrdenPedido) | codigo | 3 | Entidades creadas con Data Annotations y configuración; la migración las crea con sus longitudes y precisión | S1-04 |
+| S1-06 | Crear entidades financieras y de cierre (CuentaPorCobrar, Pago, CierreOperativo, HistorialEstadoOrden) | codigo | 3 | Entidades creadas; relaciones 1:1 y 1:N configuradas; migración aplicada | S1-05 |
+| S1-07 | Definir claves, índices y restricciones en EF Core | codigo | 2 | PK, FK, UNIQUE, longitudes y precisión configuradas; insertar un registro huérfano falla | S1-06 |
+| S1-08 | Cerrar diccionario de datos y revisión del modelo | docs | 3 | Diccionario actualizado desde las entidades; modelo revisado contra el informe (referencia funcional); capítulo de la semana 1 | S1-07 |

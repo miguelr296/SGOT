@@ -1,0 +1,20 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# Editores
+.vscode/
+.idea/
+
+# Datos y secretos: nunca al repositorio
+*.bak
+*.mdf
+*.ldf
+appsettings.Local.json
+appsettings.Production.json
+
+# Solo local (OpenCode)
+.opencode/
