@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-13
 - **Decisión:** [D12](../docs/decisiones.md) (resuelve Q1)
-- **Estado:** Aprobada · **Actualizada por:** [D15](../docs/decisiones.md) (2026-12-14)
+- **Estado:** Aprobada · **Actualizada por:** [D15](../docs/decisiones.md) (2026-12-14) y [D27](../docs/decisiones.md) (2026-12-15)
 
 ## Qué dice el informe
 

@@ -2,6 +2,8 @@
 
 Proyecto de desarrollo del **SGOT** (Sistema de Gestión de Órdenes y Tiempos) para Clivera Bordados. Un desarrollador. Todo en español salvo el código: documentación, commits, bitácora y términos del dominio en español; el código (proyectos, clases, entidades, pruebas y comentarios) en inglés (D25).
 
+> ⚠️ **El capítulo 5 del informe está obsoleto desde 5.3.1 (D11).** Describe el esquema físico (MER, tablas, diccionario) que ya no se implementa: no se copian de ahí nombres de tablas ni de columnas, y no se cita como respaldo de una regla ni de un diseño. Solo se menciona en `correcciones/Cnn` para documentar **qué dice el informe** frente a la decisión vigente. Los respaldos válidos son las secciones 3.x y 4.x, o una decisión `Dnn`.
+
 ## Estado actual
 
 - **Aún no hay código.** Existen la documentación en `docs/`, `BITACORA.md` y el informe de origen en `docs/referencia/PROYECTO_SGOT.pdf` (texto en `.txt`). No existen solución .NET, dependencias, CI, linter ni comandos de build/test. No inventes comandos.
@@ -26,7 +28,7 @@ Aplicación web **local** que reemplaza el cuaderno físico del taller. Cuatro m
 - Formulario de orden: operable solo con teclado para maximizar la velocidad de navegación; sin tope de campos (la toma real de pedido es de 3 a 5 min). Los campos y su orden están en D21.
 - Contraseñas con hash (BCrypt), nunca en texto plano. Dinero en `DECIMAL(7,2)`, nunca `float`.
 - Todo cobro se guarda en una transacción con rollback. Una orden se cierra solo cuando está Entregada y su saldo es 0 (D12).
-- Estados de la orden (En Cola, En Máquina, Terminado, Entregado) y métodos de pago son catálogos (tablas), no texto libre. El estado del dinero va en el `enum EstadoPago` (D15), no en una tabla catálogo.
+- Estados de la orden (En Cola, En Máquina, Terminado, Entregado) y métodos de pago (Efectivo, Transferencia/Yape) son `enum` (D27), no tablas ni texto libre. El estado del dinero va en el `enum PaymentStatus` (D15), no en una tabla catálogo.
 - La cola de producción y los tiempos restantes se calculan en memoria; no se guardan.
 - Respaldo `.bak` diario automático (`BackgroundService`). Los `.bak` no van al repositorio.
 - Pruebas: cada regla de `docs/reglas.md` tiene al menos una prueba. xUnit con `Assert` nativo y dobles escritos a mano (D26).

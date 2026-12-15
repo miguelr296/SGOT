@@ -24,7 +24,7 @@ Heredadas del proceso del proyecto de referencia; revisar en la primera retro y 
 - El "siguiente paso exacto" de la última entrada de la bitácora puede quedar obsoleto si el PR se fusiona antes de cerrar la sesión. Contrastar con `git log`; si no coincide, agregar una línea "Corrección (fecha: ...)".
 - Cuando una decisión mueve una tarea de semana, actualizar los tres lugares: `sprints.md`, `cronograma.md` y la tabla de `kanban.md`.
 - Los enlaces de dependencia se crean en la tarjeta que espera ("Blocked by"). Una tarjeta de cierre no debe bloquear a otras.
-- El capítulo 5 del informe (desde 5.3.1) describe un esquema que ya no se implementa (D11). No citarlo como respaldo de una regla ni de un diseño: usar 3.x/4.x o una decisión Dnn. La corrección Cnn que formaliza la obsolescencia está pendiente.
+- El capítulo 5 del informe (desde 5.3.1) describe un esquema que ya no se implementa (D11). No citarlo como respaldo de una regla ni de un diseño: usar 3.x/4.x o una decisión Dnn. La corrección Cnn que formaliza la obsolescencia está pendiente. Aviso permanente al inicio de `AGENTS.md`.
 - El encabezado de `decisiones.md` ("Siguiente: Dnn") se desincroniza del registro real (llegó a decir D14 con D22 escritas): para saber el siguiente número, mirar el último Dnn del archivo, no el encabezado.
 - S1-02 creó el repositorio, las carpetas y el tablero, pero no la solución .NET: no existe `.sln` ni `.csproj` hasta S1-04. No asumir que hay proyecto para compilar o migrar.
 

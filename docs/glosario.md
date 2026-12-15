@@ -20,7 +20,8 @@ Siglas y términos del proyecto, explicados para quien no conoce el taller ni la
 | **Ponchado** | Proceso de convertir un logo en una matriz de puntadas. Se hace en un software externo (fuera de alcance). |
 | **Pellón** | Material de refuerzo bajo la tela para bordar. Si falta, la orden no puede entrar a máquina (X2). |
 | **Orden** | Pedido de un cliente: prendas, diseño, precio, adelanto y fecha acordada. |
-| **Estado de la orden** | Situación de la orden en el taller: En Cola, En Máquina, Terminado o Entregado (D12). |
+| **Estado de la orden** | Situación de la orden en el taller: En Cola, En Máquina, Terminado o Entregado. Es un `enum` de C#, no una tabla catálogo (D12, D27). |
+| **Método de pago** | Efectivo o Transferencia/Yape. Es un `enum` de C#, no una tabla catálogo (D16, D27). |
 | **Estado de pago** | Situación del dinero de la orden: Pendiente, Parcial o Liquidado. Es un `enum` de C#, no una tabla catálogo (D15). |
 | **Historial de estados** | Registro de cada cambio de estado con fecha, hora y usuario (D13). |
 | **Adelanto** | Pago parcial al hacer el pedido. |
