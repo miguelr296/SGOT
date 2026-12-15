@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-13
 - **Decisión:** [D12](../docs/decisiones.md) (resuelve Q1)
-- **Estado:** Aprobada
+- **Estado:** Aprobada · **Actualizada por:** [D15](../docs/decisiones.md) (2026-12-14)
 
 ## Qué dice el informe
 
@@ -11,7 +11,7 @@ La sección 3.2.3 y el modelo lógico 5.3.1 describen tres estados: En Cola, En 
 ## Qué se decide
 
 - `EstadoOrden` tiene cuatro valores: **En Cola, En Máquina, Terminado, Entregado**.
-- El estado del dinero va en un catálogo aparte, `EstadoPago`: **Pendiente, Parcial, Liquidado**.
+- El estado del dinero va en el `enum EstadoPago`: **Pendiente, Parcial, Liquidado**. Ya no es tabla catálogo: **D15** sustituyó esa parte de la decisión.
 - Una orden está **cerrada** cuando está Entregada y su `EstadoPago` es Liquidado (saldo 0).
 
 ## Por qué

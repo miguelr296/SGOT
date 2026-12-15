@@ -31,7 +31,7 @@ El informe `docs/referencia/PROYECTO_SGOT.pdf` define objetivos (OE1–OE4), alc
 
 1. Integridad del dinero: saldos y pagos correctos (OE1, riesgo F3).
 2. Datos que no se pierden: respaldo automático (OE4, riesgo D4).
-3. Registro tan rápido como el cuaderno: menos de 45 s por orden (riesgo E3).
+3. Registro tan rápido como el cuaderno: la toma real de pedido es de 3 a 5 min, sin tope de campos (riesgo E3, C005).
 4. Tiempos confiables para estimar entregas (OE3, riesgos D2 y D3).
 
 ## 1.6 Cómo se demuestra el valor
