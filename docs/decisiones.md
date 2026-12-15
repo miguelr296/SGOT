@@ -2,7 +2,7 @@
 
 [← Índice](../README.md)
 
-Formato: fecha · decisión · alternativas consideradas · por qué. Siguiente: **D14**.
+Formato: fecha · decisión · alternativas consideradas · por qué. Siguiente: **D25**.
 
 D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. Desde D11 se registran las decisiones del desarrollo.
 
@@ -136,10 +136,27 @@ D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. 
 **Decisión:**
 - `MinutosEstimados`: entero entre 15 y 600, lo fija el operador al crear la orden. Es el tiempo **total** del pedido: ponchado, ajustes de hilo, corte de pellón, corte de material, prensado en bastidores y bordado. No se redondea.
 - `MinutosCalculados`: suma de las líneas que tienen matriz (puntadas ÷ puntadas por minuto) × (1 + buffer). Se guarda como referencia y **nunca** sobrescribe el estimado.
-- Aviso asimétrico: fuerte si el calculado supera al estimado (no cabe en el total: puntadas mal cargadas o estimación optimista); suave si el calculado es menor al 25 % del estimado. El 25 % es un parámetro de configuración (Q3) que se recalibra en la semana 6 con datos reales.
+- Aviso asimétrico: fuerte si el calculado supera al estimado (no cabe en el total: puntadas mal cargadas o estimación optimista); suave si el calculado es menor al 25 % del estimado. El 25 % es un parámetro de configuración (D23) que se recalibra en la semana 6 con datos reales.
 - Se guardan `IdUsuarioEstimador` y `EstimadoEn`. Si se corrige el estimado se sobrescribe el valor y queda el último autor; un historial completo de estimaciones no entra al MVP.
 **Alternativas:** solo empírico, sin cálculo; solo calculado (la orden espera la matriz); redondeo a 5 min.
 **Por qué:** el método empírico es el que funciona en el taller y cubre etapas que el algoritmo no ve. El cálculo sirve de control de datos y de línea base para comparar estimado contra real más adelante, sin agregar funciones al MVP.
+
+## D23 — Parámetros del negocio en una tabla de configuración
+**Fecha:** 2026-12-14 · **Fuente:** decisión del desarrollador (resuelve Q3)
+**Decisión:**
+- Los parámetros que usan las reglas viven en la entidad `ParametroNegocio`: `IdParametro` (PK), `Clave` (varchar(40), UNIQUE), `Valor` (`DECIMAL(7,2)`, **nullable**), `Unidad` (varchar(12): `min`, `%`, `S/`, `puntadas/min`) y `Descripcion` (varchar(200)).
+- Una fila por parámetro, con clave fija; no es un almacén clave-valor libre. Se siembran con `HasData`: `PuntadasPorMinuto`, `BufferImprevistos`, `UmbralAlertaMaquina` (120, del informe), `InactividadSesion`, `TarifaPorMillar`, `MetaMensualIngresos` y `UmbralContrasteTiempo` (25, de D22).
+- `Valor = NULL` significa "sin calibrar": el cálculo que lo necesita no se ejecuta y la pantalla indica qué parámetro falta. Nunca se usa un valor por defecto escondido en el código (R28).
+- Solo el rol Administrador edita el valor (R17). El cambio aplica sin reiniciar el servidor.
+- Los valores que el informe sí fija se siembran; los que dependen del taller quedan en `NULL` hasta que se midan o se acuerden.
+**Alternativas:** `appsettings.json` (solo editable en el servidor y exige reinicio); constantes en C#; tabla con `Valor` obligatorio y cero por defecto.
+**Por qué:** el taller recalibra puntadas por minuto, buffer y tarifas con la operación real. Si esos valores exigen editar un archivo y reiniciar, se quedan congelados o se cambian a mano sin rastro de quién ni cuándo. `NULL` distingue "no lo sabemos" de "vale cero", que en un divisor o en una tarifa produce resultados falsos.
+
+## D24 — `CuentaPorCobrar` se relaciona 1:1 con la orden mediante `IdOrden` obligatorio y único
+**Fecha:** 2026-12-14 · **Fuente:** decisión del desarrollador (cierra Q9)
+**Decisión:** `CuentaPorCobrar.IdOrden` es FK obligatoria y UNIQUE hacia `OrdenPedido`. Una orden tiene exactamente una cuenta por cobrar y una cuenta pertenece a una sola orden; no se admite cuenta sin orden ni dos cuentas para la misma orden (la restricción UNIQUE lo impide).
+**Alternativas:** cuenta compartida entre varias órdenes; cuenta opcional que aparece con el primer pago; relación 1:N.
+**Por qué:** el saldo y el cierre se consolidan por orden (D12, R24), así que una cuenta compartida o suelta rompe el cálculo. Q9 nació de la Figura 08 (5.3.3) y del diccionario (5.3.4), que D11 declaró obsoletos como esquema: no queda ninguna sección vigente que contradiga esta decisión, por eso no se abre un `Cnn`. La relación conceptual 1:1 solo figuraba en 5.3.1, también obsoleta; la unicidad se sostiene en D12 y R24, no en el informe.
 
 ---
 
@@ -149,10 +166,8 @@ Detectadas al leer el informe. Cada una indica cuándo debe resolverse.
 
 | ID | Pregunta | Dónde se contradice o falta | Resolver en |
 |---|---|---|---|
-| Q3 | ¿Dónde viven los parámetros del negocio (puntadas/min, buffer, umbral de 120 min, inactividad, tarifa, meta mensual)? Propuesta: tabla de configuración o `appsettings.json`, nunca fijos en el código | No tienen tabla ni campo en el modelo | S1-03 |
 | Q4 | ¿Con qué frecuencia se copia el `.bak` a la unidad externa? | 4.8 E dice semanal (RPO 24 h solo si el disco sobrevive); 6.2 dice diario | S5-05 |
 | Q5 | ¿La doble entrada dura 1 o 2 semanas? | 4.1.3 y 6.2 piden 2; el WBS (3.4.2) deja solo la semana 6 | antes de S6-04 |
 | Q6 | ¿Punto de acceso Wi-Fi o hotspot del celular? ¿Qué IP estática funciona si el celular de respaldo asigna otra subred? | 3.3.2 vs. 5.2.1 y Figura 4; 4.2.2 | S5-03 |
 | Q7 | ¿Framework de pruebas y convención de nombres? | El informe no lo define | S2-01 |
-| Q9 | ¿`IdOrden` en `CuentaPorCobrar` es obligatorio y único? (la parte de `EstadoPago` quedó resuelta: es `enum`, D15) | La Figura 8 contradecía el diccionario (5.3.4); con Code First los tipos se deciden en C# | S1-03 |
-**Resueltas:** Q1 → D12 (cuatro estados). Q2 → D13 (entidad de historial). Q8 → D21 (varias líneas por orden). Q9 (parcial) → D15 (`EstadoPago` como `enum`). Q10 → D16 (dos métodos de pago). Q11 → D17 y luego D21 (pantalla de orden). Q12 → D18 (matriz opcional). Q13 → D19 (tipo de cliente y documento). Q14 → D20 (medición manual de RAM/CPU). Q15 → D22 (estimado manual por orden).
+**Resueltas:** Q1 → D12 (cuatro estados). Q2 → D13 (entidad de historial). Q3 → D23 (parámetros en tabla de configuración). Q8 → D21 (varias líneas por orden). Q9 → D15 (`EstadoPago` como `enum`) y D24 (`IdOrden` obligatorio y único). Q10 → D16 (dos métodos de pago). Q11 → D17 y luego D21 (pantalla de orden). Q12 → D18 (matriz opcional). Q13 → D19 (tipo de cliente y documento). Q14 → D20 (medición manual de RAM/CPU). Q15 → D22 (estimado manual por orden).

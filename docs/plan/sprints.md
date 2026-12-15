@@ -10,7 +10,7 @@
 
 | Sprint | Objetivo | Cierra con |
 |---|---|---|
-| 1 | Modelo de dominio y diccionario | Migración inicial aplicada |
+| 1 | Modelo de dominio y diccionario del modelo | Migración inicial aplicada |
 | 2 | Seguridad y gestión comercial | Login y formularios operativos |
 | 3 | Monitoreo de producción | Tablero y algoritmo de tiempos |
 | 4 ⚑ | Caja, liquidación y pruebas | Punto de control: flujo completo |
@@ -21,7 +21,7 @@
 
 ## 5.2 Contenido de cada sprint
 
-### Sprint 1 — Modelo de dominio y diccionario
+### Sprint 1 — Modelo de dominio y diccionario del modelo
 Detalle de tareas: [tablero Kanban](kanban.md#7-sprint-1--tareas).
 
 ### Sprint 2 — Seguridad y gestión comercial

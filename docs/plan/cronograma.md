@@ -8,7 +8,7 @@ Basado en la tabla WBS del informe (3.4.2). Cada semana es un sprint (ver [Sprin
 
 | Sem. | Componente | Actividades principales | HH | Entregable |
 |---|---|---|---|---|
-| 1 | Requerimientos y modelado lógico | Reglas de negocio, modelo de dominio en C#, migración inicial, claves e índices, diccionario | 20 | Modelo de dominio, migración inicial y diccionario aprobados |
+| 1 | Requerimientos y modelado lógico | Reglas de negocio, modelo de dominio en C#, migración inicial, claves e índices, diccionario del modelo | 20 | Modelo de dominio, migración inicial y diccionario del modelo aprobados |
 | 2 | Seguridad y gestión comercial (Mod. 1 y 2) | Kestrel + ASP.NET Core 8 + EF Core, login, CRUD clientes, diseños y órdenes | 20 | Control de accesos y formularios operativos |
 | 3 | Monitoreo de producción (Mod. 3) | Tablero de estados, algoritmo de tiempos con buffer, historial | 20 | Tablero y motor de cálculo validados |
 | 4 ⚑ | Caja, liquidación y pruebas (Mod. 4) | Pagos, liquidación, cierre, transacciones, try-catch, pruebas de carga | 20 | Liquidación operativa y pruebas ejecutadas |

@@ -6,7 +6,7 @@
 
 ## 1. Objetivo de la semana
 
-Modelo de dominio en C# (Code First) y diccionario de datos aprobados (informe 3.4.2, semana 1): reglas de negocio levantadas, entidades y configuraciones de EF Core, migración inicial aplicada, claves e índices definidos.
+Modelo de dominio en C# (Code First) y diccionario del modelo aprobados (informe 3.4.2, semana 1): reglas de negocio levantadas, entidades y configuraciones de EF Core, migración inicial aplicada, claves e índices definidos.
 
 ## 2. Conceptos aprendidos
 
