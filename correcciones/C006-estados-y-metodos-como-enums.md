@@ -19,6 +19,6 @@ Las listas están cerradas por las reglas (D12, D16) y el taller no las edita de
 ## Dónde impacta
 
 - `docs/decisiones.md` D12, D13, D15 y D16 (notas de sustitución).
-- `correcciones/C002` y `C003` (actualizadas por D27).
+- `correcciones/C001` (la frase "estados y métodos de pago como catálogos" deja de valer) y `C002` y `C003` (actualizadas por D27).
 - `AGENTS.md` (restricciones de diseño) y la tarjeta S1-04 del tablero.
 - `docs/glosario.md` (estado de la orden y método de pago).

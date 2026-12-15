@@ -29,9 +29,10 @@ D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. 
 **Por qué:** un solo desarrollador y seis semanas; evita el cambio constante de contexto.
 
 ## D05 — Arquitectura en tres capas
-**Fecha:** heredada · **Fuente:** 5.2.2
+**Fecha:** heredada · **Fuente:** 5.2.2 · **Sustituida por:** D25 (cuatro proyectos y puertos)
 **Decisión:** presentación (Razor Pages, Bootstrap), lógica de negocio (controladores y servicios) y acceso a datos (EF Core).
 **Por qué:** separa responsabilidades y aloja los controles de riesgo en la capa de negocio.
+**Nota (2026-12-15):** D25 conserva la separación de responsabilidades pero fija cuatro proyectos y el sentido de las referencias; esta decisión no se cita como respaldo de la estructura.
 
 ## D06 — Cola y tiempos restantes se calculan, no se guardan
 **Fecha:** heredada · **Fuente:** 5.3.1
@@ -39,9 +40,10 @@ D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. 
 **Por qué:** mantiene ligera la base de datos y evita datos obsoletos.
 
 ## D07 — Estados y métodos de pago como tablas catálogo
-**Fecha:** heredada · **Fuente:** 5.3.2
+**Fecha:** heredada · **Fuente:** 5.3.2 · **Sustituida por:** D27 (enum)
 **Decisión:** `EstadoOrden` y `MetodoPago` son tablas; la orden las referencia por clave foránea.
 **Por qué:** evita errores de digitación y variantes de texto en los reportes.
+**Nota (2026-12-15):** D27 sustituye esta decisión: `OrderStatus` y `PaymentMethod` son `enum`, sin tablas ni FK. El motivo original se mantiene (evitar texto libre), pero lo resuelve el compilador.
 
 ## D08 — Despliegue en doble entrada
 **Fecha:** heredada · **Fuente:** 4.1.3, 3.4.2
@@ -162,7 +164,7 @@ D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. 
 **Por qué:** el saldo y el cierre se consolidan por orden (D12, R24), así que una cuenta compartida o suelta rompe el cálculo. Q9 nació de la Figura 08 (5.3.3) y del diccionario (5.3.4), que D11 declaró obsoletos como esquema: no queda ninguna sección vigente que contradiga esta decisión, por eso no se abre un `Cnn`. La relación conceptual 1:1 solo figuraba en 5.3.1, también obsoleta; la unicidad se sostiene en D12 y R24, no en el informe.
 
 ## D25 — Arquitectura hexagonal ligera, con objetivo de aprendizaje declarado
-**Fecha:** 2026-12-15 · **Fuente:** decisión del desarrollador
+**Fecha:** 2026-12-15 · **Fuente:** decisión del desarrollador · **Sustituye:** D05 (arquitectura en tres capas)
 **Revisión:** se revisa al cierre de la semana 4; cualquier cambio se registra como nueva Dnn con "Sustituye: D25".
 **Decisión:** cuatro proyectos: `src/Clivera.Domain` (reglas de dinero y tiempos, sin EF Core ni ASP.NET),
 `src/Clivera.Application` (casos de uso `RegisterPayment`, `ChangeOrderStatus`, `CloseOrder` y
@@ -202,7 +204,7 @@ casos de uso se agrega `tests/Clivera.Application.Tests`.
 contrato del puerto y obligan a que la interfaz sea pequeña.
 
 ## D27 — `OrderStatus` y `PaymentMethod` como enums, no tablas catálogo
-**Fecha:** 2026-12-15 · **Fuente:** decisión del desarrollador · **Corrección:** [C006](../correcciones/C006-estados-y-metodos-como-enums.md) · **Sustituye:** D12 y D16 en la parte de catálogo, D13 en la FK del estado y D15 en la frase que mantiene esas dos tablas
+**Fecha:** 2026-12-15 · **Fuente:** decisión del desarrollador · **Corrección:** [C006](../correcciones/C006-estados-y-metodos-como-enums.md) · **Sustituye:** D07, D12 y D16 en la parte de catálogo, D13 en la FK del estado y D15 en la frase que mantiene esas dos tablas
 **Decisión:** los estados de la orden y los métodos de pago se representan con enums de C#:
 - `OrderStatus`: `Queued` (En Cola), `InMachine` (En Máquina), `Finished` (Terminado), `Delivered` (Entregado). La secuencia de R08 se valida en el dominio, no con el Id.
 - `PaymentMethod`: `Cash` (Efectivo) y `DigitalTransfer` (Transferencia/Yape).

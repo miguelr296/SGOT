@@ -14,6 +14,8 @@ La sección 3.2.3 y el modelo lógico 5.3.1 describen tres estados: En Cola, En 
 - El estado del dinero va en el `enum EstadoPago`: **Pendiente, Parcial, Liquidado**. Ya no es tabla catálogo: **D15** sustituyó esa parte de la decisión.
 - Una orden está **cerrada** cuando está Entregada y su `EstadoPago` es Liquidado (saldo 0).
 
+**Nota (2026-12-15):** D27 convierte los cuatro estados en el `enum OrderStatus`; los valores y el orden no cambian.
+
 ## Por qué
 
 El tablero distingue "listo para despacho" (Terminado) de "entregado al cliente" (Entregado), y el dinero no se mezcla con la producción. Se conserva R02: no se cierra con saldo distinto de 0.
