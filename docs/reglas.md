@@ -54,13 +54,13 @@ Cada regla debe tener: categoría, condición, conclusión, origen, tipo de fuen
 | R25 | NEG | Todo ingreso se clasifica como adelanto o saldo en el flujo de caja diario | 3.2.4 | INFORME | 4 | 4 | — | Pendiente |
 | R26 | NEG | El micro-reporte muestra los ingresos acumulados del mes frente a la meta de cobertura | 3.2.4, D23 | INFORME | 4 | 4 | — | Pendiente |
 | R27 | OPE | El tiempo calculado (Σ líneas con matriz ÷ puntadas por minuto × (1 + buffer)) se compara con el estimado manual y nunca lo sobrescribe: aviso fuerte si lo supera, aviso suave si queda por debajo del 25 % del estimado | D22, D23 | SUPUESTO | 3 | 3 | — | Pendiente |
-| R28 | OPE | Ningún parámetro de negocio está fijo en el código: se lee de `ParametroNegocio` (D23); si el valor requerido es `NULL`, el cálculo no se ejecuta y se informa cuál falta | D23 | SUPUESTO | 1–4 | 1 | — | Pendiente |
+| R28 | OPE | Ningún parámetro de negocio está fijo en el código: se lee de `BusinessParameters` (D23); si el valor requerido es `NULL`, el cálculo no se ejecuta y se informa cuál falta | D23 | SUPUESTO | 1–4 | 1 | — | Pendiente |
 
 Siguiente: **R29**.
 
 ## Parámetros de negocio (sin valor en el informe)
 
-Estos valores los usan las reglas pero el informe no fija su valor. Viven en la tabla `ParametroNegocio` (D23): una fila por parámetro, `Valor` nullable, editable solo por el Administrador. `NULL` significa sin calibrar y el cálculo que lo necesita se detiene (R28). La columna Tipo indica de dónde sale el valor, no dónde se guarda:
+Estos valores los usan las reglas pero el informe no fija su valor. Viven en la tabla `BusinessParameters` (D23): una fila por parámetro, `Valor` nullable, editable solo por el Administrador. `NULL` significa sin calibrar y el cálculo que lo necesita se detiene (R28). La columna Tipo indica de dónde sale el valor, no dónde se guarda:
 
 | Parámetro | Usada por | Valor | Tipo |
 |---|---|---|---|
@@ -101,7 +101,7 @@ R01–R28 revisadas contra `docs/referencia/PROYECTO_SGOT.txt` y las decisiones 
 **Aclaraciones sin pregunta:**
 
 - R02 y R08: el cuarto estado "Entregado" y el cierre por entrega vienen de D12, no del informe (3.2.3 y 3.2.4 describen tres estados y cierre por saldo 0).
-- R06: el informe pide un buffer parametrizable del 15 %–20 % (4.8 B); el valor vigente se edita en `ParametroNegocio` (D23).
+- R06: el informe pide un buffer parametrizable del 15 %–20 % (4.8 B); el valor vigente se edita en `BusinessParameters` (D23).
 - R20: el informe se contradice (4.8 E semanal vs. 6.2 diario); ya está en Q4.
 
 **Huecos cerrados:** 3.2.4 pedía dos reglas que no existían; se agregaron como R25 (flujo de caja diario con ingresos clasificados por adelanto o saldo) y R26 (avance del mes frente a la meta de cobertura, dependiente del parámetro `MetaMensualIngresos` de D23). D23 agregó R28 para que la ubicación de los parámetros sea verificable, no una convención verbal.
