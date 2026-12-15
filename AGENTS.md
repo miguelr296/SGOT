@@ -6,7 +6,7 @@ Proyecto de desarrollo del **SGOT** (Sistema de Gestión de Órdenes y Tiempos) 
 
 ## Estado actual
 
-- **Hay código incipiente.** Solución `Clivera.sln` con los cuatro proyectos de D25 y el proyecto de pruebas de D26, todavía sin entidades ni migración. Documentación en `docs/`, `BITACORA.md` y el informe de origen en `docs/referencia/PROYECTO_SGOT.pdf` (texto en `.txt`). No hay CI ni linter. No inventes comandos.
+- **Hay código incipiente.** Solución `Clivera.sln` con los cuatro proyectos de D25 y el proyecto de pruebas de D26; entidades de catálogo (`Role`, `GarmentType`, `BusinessParameter`), enums de estado y pago, configuraciones Fluent API y migración `InitialCatalog` con la siembra de catálogos (2 roles, 5 prendas, 7 parámetros). Sin casos de uso ni pruebas todavía. Documentación en `docs/`, `BITACORA.md` y el informe de origen en `docs/referencia/PROYECTO_SGOT.pdf` (texto en `.txt`). No hay CI ni linter. No inventes comandos.
 - Fuente de verdad de lo que se construye: las decisiones del usuario registradas en `docs/decisiones.md` y `docs/plan/`. El informe es referencia histórica: si una decisión lo contradice, no se edita el informe; se documenta en `correcciones/` (formato `Cnn`).
 - Plan: 6 semanas, un sprint por semana, 20 HH por semana (120 HH). La semana actual está en `docs/contexto.md`.
 
