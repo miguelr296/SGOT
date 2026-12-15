@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-13
 - **Decisión:** [D12](../docs/decisiones.md) (resuelve Q1)
-- **Estado:** Aprobada · **Actualizada por:** [D15](../docs/decisiones.md) (2026-12-14)
+- **Estado:** Aprobada · **Actualizada por:** [D15](../docs/decisiones.md) (2026-12-14) y [D27](../docs/decisiones.md) (2026-12-15)
 
 ## Qué dice el informe
 
@@ -13,6 +13,8 @@ La sección 3.2.3 y el modelo lógico 5.3.1 describen tres estados: En Cola, En 
 - `EstadoOrden` tiene cuatro valores: **En Cola, En Máquina, Terminado, Entregado**.
 - El estado del dinero va en el `enum EstadoPago`: **Pendiente, Parcial, Liquidado**. Ya no es tabla catálogo: **D15** sustituyó esa parte de la decisión.
 - Una orden está **cerrada** cuando está Entregada y su `EstadoPago` es Liquidado (saldo 0).
+
+**Nota (2026-12-15):** D27 convierte los cuatro estados en el `enum OrderStatus`; los valores y el orden no cambian.
 
 ## Por qué
 

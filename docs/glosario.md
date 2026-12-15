@@ -20,7 +20,8 @@ Siglas y términos del proyecto, explicados para quien no conoce el taller ni la
 | **Ponchado** | Proceso de convertir un logo en una matriz de puntadas. Se hace en un software externo (fuera de alcance). |
 | **Pellón** | Material de refuerzo bajo la tela para bordar. Si falta, la orden no puede entrar a máquina (X2). |
 | **Orden** | Pedido de un cliente: prendas, diseño, precio, adelanto y fecha acordada. |
-| **Estado de la orden** | Situación de la orden en el taller: En Cola, En Máquina, Terminado o Entregado (D12). |
+| **Estado de la orden** | Situación de la orden en el taller: En Cola, En Máquina, Terminado o Entregado. Es un `enum` de C#, no una tabla catálogo (D12, D27). |
+| **Método de pago** | Efectivo o Transferencia/Yape. Es un `enum` de C#, no una tabla catálogo (D16, D27). |
 | **Estado de pago** | Situación del dinero de la orden: Pendiente, Parcial o Liquidado. Es un `enum` de C#, no una tabla catálogo (D15). |
 | **Historial de estados** | Registro de cada cambio de estado con fecha, hora y usuario (D13). |
 | **Adelanto** | Pago parcial al hacer el pedido. |
@@ -29,7 +30,7 @@ Siglas y términos del proyecto, explicados para quien no conoce el taller ni la
 | **Tamaño del bordado** | Ancho × alto del bordado en centímetros; condiciona el bastidor y el tiempo de montaje. |
 | **Tiempo estimado** | Minutos que el taller asigna a mano a una orden al tomarla; es el valor que ordena la cola (D22). |
 | **Contraste de tiempo** | Comparación entre el tiempo calculado con las puntadas y el estimado manual. No corrige el estimado: avisa fuerte si el calculado lo supera y suave si queda muy por debajo (R27). |
-| **Parámetro de negocio** | Valor que el taller ajusta sin tocar el código (puntadas por minuto, buffer, umbrales, tarifas). Se guarda en la tabla `ParametroNegocio` con su unidad; si está sin calibrar, el cálculo se detiene en vez de usar un valor inventado (D23, R28). |
+| **Parámetro de negocio** | Valor que el taller ajusta sin tocar el código (puntadas por minuto, buffer, umbrales, tarifas). Se guarda en la tabla `BusinessParameters` con su unidad; si está sin calibrar, el cálculo se detiene en vez de usar un valor inventado (D23, R28). |
 | **Tipo de cliente** | Persona natural o empresa. Define si el documento es DNI (8 dígitos) o RUC (11) (D19). |
 | **RUC** | Registro Único de Contribuyentes: 11 dígitos que identifican a una empresa. |
 
@@ -61,6 +62,15 @@ Siglas y términos del proyecto, explicados para quien no conoce el taller ni la
 | **SSID** | Nombre de una red Wi-Fi. |
 | **localhost / IP estática** | `localhost`: la propia laptop. IP estática: dirección de red fija. |
 | **Firewall** | Filtro de Windows que decide qué conexiones entran; hay que abrir los puertos 5000/5001. |
+| **Arquitectura hexagonal** | Organización del código con un núcleo (dominio y aplicación) y adaptadores externos (base de datos, web, reloj); el núcleo no conoce a los adaptadores (D25). |
+| **Dominio** | Proyecto `Clivera.Domain`: entidades y reglas de negocio puras, sin EF Core ni ASP.NET (D25). |
+| **Puerto** | Interfaz que la aplicación define para algo que no controla (guardar órdenes, saber la hora); se declara en `Clivera.Application` (D25). |
+| **Adaptador** | Clase de `Clivera.Infrastructure` o `Clivera.Web` que implementa un puerto: EF Core implementa `IOrders`, el reloj del sistema implementa `IClock` (D25). |
+| **Caso de uso** | Clase de `Clivera.Application` que orquesta una operación del taller: `RegisterPayment`, `ChangeOrderStatus`, `CloseOrder` (D25). |
+| **Agregado** | Conjunto de entidades que se cargan y guardan juntas; la orden con sus líneas y su cuenta por cobrar es un agregado (D25). |
+| **Fluent API** | Configuración de EF Core en clases C# (`IEntityTypeConfiguration<T>`) en lugar de atributos sobre la entidad; mantiene el dominio limpio (D25). |
+| **SOLID** | Cinco principios de diseño orientado a objetos (responsabilidad única, abierto/cerrado, sustitución de Liskov, segregación de interfaces e inversión de dependencias); aquí se aplican solo donde hay una frontera real (D25). |
+| **xUnit** | Framework de pruebas unitarias para .NET; se ejecuta con `dotnet test` (D26). |
 
 ## 3. Gestión del proyecto
 

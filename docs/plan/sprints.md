@@ -28,11 +28,11 @@ Detalle de tareas: [tablero Kanban](kanban.md#7-sprint-1--tareas).
 
 | Historia | HH |
 |---|---|
-| S2-01 Proyecto ASP.NET Core 8 con Kestrel y EF Core conectado a SQL Server Express | 3 |
+| S2-01 Conectar EF Core a SQL Server Express: cadena de conexión, DbContext, primera migración aplicada y base creada | 3 |
 | S2-02 Login, hash BCrypt y roles | 4 |
 | S2-03 Cierre de sesión por inactividad y restricción por perfil | 2 |
 | S2-04 CRUD de clientes | 2 |
-| S2-05 Registro de diseños con validación de puntadas (Data Annotations) | 3 |
+| S2-05 Registro de diseños con validación de puntadas (configuración Fluent API y validación en el dominio) | 3 |
 | S2-06 Formulario de órdenes (encabezado y líneas, total y saldo automáticos) | 4 |
 | S2-07 Pruebas de los módulos 1 y 2 | 2 |
 

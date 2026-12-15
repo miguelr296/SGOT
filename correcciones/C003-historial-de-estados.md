@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-13
 - **Decisión:** [D13](../docs/decisiones.md) (resuelve Q2)
-- **Estado:** Aprobada
+- **Estado:** Aprobada · **Actualizada por:** [D27](../docs/decisiones.md) (2026-12-15)
 
 ## Qué dice el informe
 
@@ -21,6 +21,8 @@ Se crea la entidad `HistorialEstadoOrden` con:
 | `IdUsuario` | Quién lo registró (FK a `Usuario`) |
 
 La migración inicial crea la tabla. Cada cambio de estado **inserta** una fila; no se sobrescribe la anterior.
+
+**Nota (2026-12-15):** D27 sustituye `IdEstado` (FK a `EstadoOrden`) por el valor del `enum OrderStatus`.
 
 ## Por qué
 

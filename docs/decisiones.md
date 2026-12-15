@@ -2,7 +2,7 @@
 
 [← Índice](../README.md)
 
-Formato: fecha · decisión · alternativas consideradas · por qué. Siguiente: **D25**.
+Formato: fecha · decisión · alternativas consideradas · por qué. Siguiente: **D28**.
 
 D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. Desde D11 se registran las decisiones del desarrollo.
 
@@ -29,9 +29,10 @@ D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. 
 **Por qué:** un solo desarrollador y seis semanas; evita el cambio constante de contexto.
 
 ## D05 — Arquitectura en tres capas
-**Fecha:** heredada · **Fuente:** 5.2.2
+**Fecha:** heredada · **Fuente:** 5.2.2 · **Sustituida por:** D25 (cuatro proyectos y puertos)
 **Decisión:** presentación (Razor Pages, Bootstrap), lógica de negocio (controladores y servicios) y acceso a datos (EF Core).
 **Por qué:** separa responsabilidades y aloja los controles de riesgo en la capa de negocio.
+**Nota (2026-12-15):** D25 conserva la separación de responsabilidades pero fija cuatro proyectos y el sentido de las referencias; esta decisión no se cita como respaldo de la estructura.
 
 ## D06 — Cola y tiempos restantes se calculan, no se guardan
 **Fecha:** heredada · **Fuente:** 5.3.1
@@ -39,9 +40,10 @@ D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. 
 **Por qué:** mantiene ligera la base de datos y evita datos obsoletos.
 
 ## D07 — Estados y métodos de pago como tablas catálogo
-**Fecha:** heredada · **Fuente:** 5.3.2
+**Fecha:** heredada · **Fuente:** 5.3.2 · **Sustituida por:** D27 (enum)
 **Decisión:** `EstadoOrden` y `MetodoPago` son tablas; la orden las referencia por clave foránea.
 **Por qué:** evita errores de digitación y variantes de texto en los reportes.
+**Nota (2026-12-15):** D27 sustituye esta decisión: `OrderStatus` y `PaymentMethod` son `enum`, sin tablas ni FK. El motivo original se mantiene (evitar texto libre), pero lo resuelve el compilador.
 
 ## D08 — Despliegue en doble entrada
 **Fecha:** heredada · **Fuente:** 4.1.3, 3.4.2
@@ -65,13 +67,13 @@ D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. 
 **Por qué:** una sola fuente de verdad, esquema versionado con el código, cambios reproducibles y pruebas más simples.
 
 ## D12 — Cuatro estados de orden y estado de pago separado
-**Fecha:** 2026-12-13 · **Fuente:** decisión del desarrollador (resuelve Q1) · **Corrección:** [C002](../correcciones/C002-cuatro-estados.md) · **Parcialmente sustituida por:** D15 (el estado del dinero pasa de catálogo a `enum`)
+**Fecha:** 2026-12-13 · **Fuente:** decisión del desarrollador (resuelve Q1) · **Corrección:** [C002](../correcciones/C002-cuatro-estados.md) · **Parcialmente sustituida por:** D15 (el estado del dinero pasa de catálogo a `enum`) y D27 (los estados de la orden también pasan a `enum`)
 **Decisión:** el catálogo `EstadoOrden` tiene cuatro valores: En Cola, En Máquina, Terminado y Entregado. El estado del dinero va en un estado aparte, `EstadoPago` —que D15 fija como `enum`, no como tabla catálogo—, con Pendiente, Parcial y Liquidado. Una orden está **cerrada** cuando está Entregada y su `EstadoPago` es Liquidado (saldo 0).
 **Alternativas:** tres estados (sin "Entregado"); usar el saldo como único criterio de cierre; guardar los estados como texto libre.
 **Por qué:** el tablero distingue "listo para despacho" de "entregado al cliente", y el dinero no se mezcla con la producción. Mantiene R02 (cierre con saldo 0) y agrega la condición de entrega.
 
 ## D13 — Historial de estados como entidad
-**Fecha:** 2026-12-13 · **Fuente:** decisión del desarrollador (resuelve Q2) · **Corrección:** [C003](../correcciones/C003-historial-de-estados.md)
+**Fecha:** 2026-12-13 · **Fuente:** decisión del desarrollador (resuelve Q2) · **Corrección:** [C003](../correcciones/C003-historial-de-estados.md) · **Parcialmente sustituida por:** D27 (el estado deja de ser FK)
 **Decisión:** se crea la entidad `HistorialEstadoOrden` con `IdOrden`, `IdEstado`, `FechaHora` e `IdUsuario`; la migración inicial la crea. Cada cambio de estado inserta una fila y no se sobrescribe.
 **Alternativas:** guardar solo la fecha del último cambio en `Orden`; una tabla de auditoría genérica.
 **Por qué:** R08, R09 (120 min en máquina) y `CierreOperativo` necesitan la secuencia completa con fecha y hora; el historial también permite reconstruir quién cambió qué.
@@ -83,17 +85,19 @@ D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. 
 **Por qué:** la plantilla de GitHub ya viene en inglés; renombrar obligaría a tocar opciones y automatizaciones. Los cuatro estados y su orden no cambian, solo la etiqueta visible.
 
 ## D15 — `EstadoPago` como enum, no tabla catálogo
-**Fecha:** 2026-12-14 · **Fuente:** decisión del desarrollador (resuelve la primera parte de Q9) · **Sustituye:** D12 solo en la parte de `EstadoPago`
+**Fecha:** 2026-12-14 · **Fuente:** decisión del desarrollador (resuelve la primera parte de Q9) · **Sustituye:** D12 solo en la parte de `EstadoPago` · **Parcialmente sustituida por:** D27 (estados y métodos como enum)
 **Decisión:** el estado del dinero se representa con el `enum EstadoPago` en C#: `Pendiente`, `Parcial` y `Liquidado`. No es tabla catálogo, no se siembra con `HasData` y `CuentaPorCobrar` no lleva FK hacia él. `Rol`, `TipoPrenda`, `EstadoOrden` y `MetodoPago` siguen siendo tablas catálogo.
 **Alternativas:** tabla catálogo `EstadoPago` con FK desde `CuentaPorCobrar` (lo que decía D12); texto libre.
 **Por qué:** los tres valores no cambian nunca y no los edita el usuario desde la aplicación; como enum el compilador impide valores inválidos, se evita una tabla y una FK que solo aportaban ceremonia. La regla de cierre (Entregado + saldo 0) no cambia.
 **Nota:** cómo se guarda en SQL Server (entero por defecto de EF Core o texto con `HasConversion<string>()`) se fija al configurar la entidad en S1-04.
+**Nota (2026-12-15):** D27 sustituye la frase final: `OrderStatus` y `PaymentMethod` pasan a `enum`; `Role` y `GarmentType` siguen como tablas catálogo. El almacenamiento queda en texto (D27).
 
 ## D16 — Dos métodos de pago: efectivo y transferencia/Yape
-**Fecha:** 2026-12-14 · **Fuente:** decisión del desarrollador (resuelve Q10)
+**Fecha:** 2026-12-14 · **Fuente:** decisión del desarrollador (resuelve Q10) · **Sustituida por:** D27 (enum)
 **Decisión:** el catálogo `MetodoPago` tiene dos valores: `Efectivo` y `Transferencia/Yape`. Los pagos por Plin se registran como `Transferencia/Yape`; no se crea una opción aparte ni "Transferencia Bancaria".
-**Alternativas:** cuatro métodos (Efectivo, Yape, Plin, Transferencia Bancaria) como en 5.3.4; catálogo editable por el administrador.
+**Alternativas:** cuatro métodos (Efectivo, Yape, Plin, Transferencia Bancaria) como en 5.3.4 (obsoleto por D11); catálogo editable por el administrador.
 **Por qué:** fuera del capítulo 5 el informe solo distingue caja física de dinero digital (3.2.4 y Exclusiones). Menos opciones reducen el error de clasificación que describe D1 y el reporte de caja sigue cuadrando.
+**Nota (2026-12-15):** D27 lo convierte en `enum PaymentMethod`; los dos valores no cambian.
 
 ## D17 — Pantalla de registro de orden: cinco campos tecleados más checklist y diseño
 **Fecha:** 2026-12-14 · **Fuente:** decisión del desarrollador (resuelve Q11) · **Sustituida por:** D21 (el tope de campos ya no aplica)
@@ -149,6 +153,7 @@ D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. 
 - `Valor = NULL` significa "sin calibrar": el cálculo que lo necesita no se ejecuta y la pantalla indica qué parámetro falta. Nunca se usa un valor por defecto escondido en el código (R28).
 - Solo el rol Administrador edita el valor (R17). El cambio aplica sin reiniciar el servidor.
 - Los valores que el informe sí fija se siembran; los que dependen del taller quedan en `NULL` hasta que se midan o se acuerden.
+- **Nombres (D25):** los identificadores de tabla citados en esta decisión (entidad y columnas) son solo una aproximación en español; con Code First (D11) los definitivos surgen del código, con nombre en inglés, y se recogen en el diccionario del modelo (S1-08).
 **Alternativas:** `appsettings.json` (solo editable en el servidor y exige reinicio); constantes en C#; tabla con `Valor` obligatorio y cero por defecto.
 **Por qué:** el taller recalibra puntadas por minuto, buffer y tarifas con la operación real. Si esos valores exigen editar un archivo y reiniciar, se quedan congelados o se cambian a mano sin rastro de quién ni cuándo. `NULL` distingue "no lo sabemos" de "vale cero", que en un divisor o en una tarifa produce resultados falsos.
 
@@ -157,6 +162,57 @@ D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. 
 **Decisión:** `CuentaPorCobrar.IdOrden` es FK obligatoria y UNIQUE hacia `OrdenPedido`. Una orden tiene exactamente una cuenta por cobrar y una cuenta pertenece a una sola orden; no se admite cuenta sin orden ni dos cuentas para la misma orden (la restricción UNIQUE lo impide).
 **Alternativas:** cuenta compartida entre varias órdenes; cuenta opcional que aparece con el primer pago; relación 1:N.
 **Por qué:** el saldo y el cierre se consolidan por orden (D12, R24), así que una cuenta compartida o suelta rompe el cálculo. Q9 nació de la Figura 08 (5.3.3) y del diccionario (5.3.4), que D11 declaró obsoletos como esquema: no queda ninguna sección vigente que contradiga esta decisión, por eso no se abre un `Cnn`. La relación conceptual 1:1 solo figuraba en 5.3.1, también obsoleta; la unicidad se sostiene en D12 y R24, no en el informe.
+
+## D25 — Arquitectura hexagonal ligera, con objetivo de aprendizaje declarado
+**Fecha:** 2026-12-15 · **Fuente:** decisión del desarrollador · **Sustituye:** D05 (arquitectura en tres capas)
+**Revisión:** se revisa al cierre de la semana 4; cualquier cambio se registra como nueva Dnn con "Sustituye: D25".
+**Decisión:** cuatro proyectos: `src/Clivera.Domain` (reglas de dinero y tiempos, sin EF Core ni ASP.NET),
+`src/Clivera.Application` (casos de uso `RegisterPayment`, `ChangeOrderStatus`, `CloseOrder` y
+`CalculateProductionQueue`, más los puertos), `src/Clivera.Infrastructure` (EF Core + SQL Server, reloj y
+respaldo `.bak`) y `src/Clivera.Web` (Razor Pages). Las pruebas viven en `tests/Clivera.Domain.Tests` (D26).
+- Puertos mínimos, por agregado y no por tabla: `IOrders` (cargar y guardar la orden con sus líneas y su
+  cuenta por cobrar), `IUnitOfWork` (frontera de transacción del cobro, R01 y rollback) e `IClock`
+  (probar la alerta de R09 sin esperar 120 min). Sin repositorios genéricos. El respaldo `.bak` no es un
+  puerto: lo dispara un `BackgroundService`.
+- EF Core mapea las entidades del dominio con configuraciones Fluent API en `Clivera.Infrastructure`; no hay
+  modelo de persistencia paralelo ni Data Annotations en el dominio.
+- Las consultas de lectura (tablero de producción, flujo de caja) usan proyecciones directas y no pasan por
+  el dominio.
+- SOLID como criterio: un caso de uso por operación (SRP) e interfaces solo donde hay una frontera real
+  (DIP); no una interfaz por clase.
+- Punto de control: si el alcance del MVP se expande, se congela la creación de puertos nuevos y lo demás se
+  resuelve con servicios simples. Las pruebas de R01, R02, R05, R06 y R09 no se recortan.
+- El código (proyectos, clases, entidades, puertos, casos de uso, pruebas y comentarios) se escribe en
+  inglés; la documentación, los commits y la bitácora siguen en español.
+- **Nota Code First (D11):** los nombres de entidades, puertos, casos de uso y métodos citados aquí son una
+  aproximación ilustrativa; los definitivos surgen del código y se recogen en el diccionario del modelo (S1-08).
+**Alternativas:** un solo proyecto Razor Pages (más simple, no ejercita la arquitectura); hexagonal de manual
+con doble modelo y un caso de uso por clase (ceremonia sin beneficio con ~10 entidades).
+**Por qué:** el riesgo F3 (errores de caja) y los de tiempo se protegen con reglas puras que se prueban sin
+base de datos; el desarrollador declara el aprendizaje de hexagonal y SOLID como objetivo del proyecto.
+
+## D26 — xUnit como framework de pruebas, aserciones nativas y dobles escritos a mano
+**Fecha:** 2026-12-15 · **Fuente:** decisión del desarrollador (resuelve Q7)
+**Decisión:** xUnit y `dotnet test`. Aserciones con `Assert` nativo y dobles escritos a mano; sin librerías
+externas de aserciones ni de mocking por ahora (si se incorporan, se revisa su licencia en ese momento y se
+registra). Nombres de prueba `Method_Condition_Result` en inglés, por ejemplo
+`CalculateBalance_WithPartialAdvance_ReturnsPending`. Una clase de prueba por clase bajo prueba, con
+Arrange/Act/Assert sin comentarios. Las pruebas viven en `tests/Clivera.Domain.Tests`; cuando existan los
+casos de uso se agrega `tests/Clivera.Application.Tests`.
+**Alternativas:** NUnit; MSTest; FluentAssertions o Moq para aserciones y dobles.
+**Por qué:** menos dependencias y ninguna decisión de licencia atada ahora; los dobles a mano documentan el
+contrato del puerto y obligan a que la interfaz sea pequeña.
+
+## D27 — `OrderStatus` y `PaymentMethod` como enums, no tablas catálogo
+**Fecha:** 2026-12-15 · **Fuente:** decisión del desarrollador · **Corrección:** [C006](../correcciones/C006-estados-y-metodos-como-enums.md) · **Sustituye:** D07, D12 y D16 en la parte de catálogo, D13 en la FK del estado y D15 en la frase que mantiene esas dos tablas
+**Decisión:** los estados de la orden y los métodos de pago se representan con enums de C#:
+- `OrderStatus`: `Queued` (En Cola), `InMachine` (En Máquina), `Finished` (Terminado), `Delivered` (Entregado). La secuencia de R08 se valida en el dominio, no con el Id.
+- `PaymentMethod`: `Cash` (Efectivo) y `DigitalTransfer` (Transferencia/Yape).
+- `PaymentStatus` sigue como enum (D15). No hay tablas de estados ni de métodos, y el historial de estados guarda el valor del enum, no una FK.
+- Los tres enums se guardan como texto (`HasConversion<string>()`): la base queda legible y no depende del orden numérico.
+- La interfaz muestra la etiqueta en español; el enum nunca se muestra crudo. El mapeo vive en `Clivera.Web` y se crea con las primeras pantallas (S2, S3).
+**Alternativas:** tablas catálogo como en el informe (5.3, obsoleto como esquema por D11); texto libre.
+**Por qué:** son listas cerradas fijadas por las reglas (D12, D16) y el usuario no las edita; el compilador impide valores inválidos y el dominio deja de depender de tablas de ceremonia. Es el mismo criterio con que D15 resolvió `PaymentStatus`.
 
 ---
 
@@ -169,5 +225,5 @@ Detectadas al leer el informe. Cada una indica cuándo debe resolverse.
 | Q4 | ¿Con qué frecuencia se copia el `.bak` a la unidad externa? | 4.8 E dice semanal (RPO 24 h solo si el disco sobrevive); 6.2 dice diario | S5-05 |
 | Q5 | ¿La doble entrada dura 1 o 2 semanas? | 4.1.3 y 6.2 piden 2; el WBS (3.4.2) deja solo la semana 6 | antes de S6-04 |
 | Q6 | ¿Punto de acceso Wi-Fi o hotspot del celular? ¿Qué IP estática funciona si el celular de respaldo asigna otra subred? | 3.3.2 vs. 5.2.1 y Figura 4; 4.2.2 | S5-03 |
-| Q7 | ¿Framework de pruebas y convención de nombres? | El informe no lo define | S2-01 |
-**Resueltas:** Q1 → D12 (cuatro estados). Q2 → D13 (entidad de historial). Q3 → D23 (parámetros en tabla de configuración). Q8 → D21 (varias líneas por orden). Q9 → D15 (`EstadoPago` como `enum`) y D24 (`IdOrden` obligatorio y único). Q10 → D16 (dos métodos de pago). Q11 → D17 y luego D21 (pantalla de orden). Q12 → D18 (matriz opcional). Q13 → D19 (tipo de cliente y documento). Q14 → D20 (medición manual de RAM/CPU). Q15 → D22 (estimado manual por orden).
+| Q7 | ¿Framework de pruebas y convención de nombres? | El informe no lo define | Resuelta: D26 (adelantada a S1-04) |
+**Resueltas:** Q1 → D12 (cuatro estados). Q2 → D13 (entidad de historial). Q3 → D23 (parámetros en tabla de configuración). Q7 → D26 (xUnit y nombres de prueba en inglés). Q8 → D21 (varias líneas por orden). Q9 → D15 (`EstadoPago` como `enum`) y D24 (`IdOrden` obligatorio y único). Q10 → D16 (dos métodos de pago). Q11 → D17 y luego D21 (pantalla de orden). Q12 → D18 (matriz opcional). Q13 → D19 (tipo de cliente y documento). Q14 → D20 (medición manual de RAM/CPU). Q15 → D22 (estimado manual por orden).

@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-13
 - **Decisión:** [D11](../docs/decisiones.md#d11--code-first-con-ef-core-como-fuente-del-esquema)
-- **Estado:** Aprobada
+- **Estado:** Aprobada · **Parcialmente sustituida por:** [D27](../docs/decisiones.md) (estados y métodos de pago pasan de catálogo a `enum`)
 
 ## Qué dice el informe
 
@@ -14,7 +14,7 @@ La sección 5.3 presenta un modelo de datos ya resuelto: 5.3.1 (modelo lógico, 
 - La base se crea y actualiza con migraciones de EF Core. No se escriben `CREATE TABLE` a mano ni se reutiliza una base con el esquema del informe.
 - El modelo del informe 5.3 queda como **referencia funcional**: qué datos necesita el taller y qué relaciones existen. Los tipos, longitudes y precisiones se configuran en C# (`HasMaxLength`, `HasPrecision`, `IsRequired`).
 - Las "11 tablas" dejan de ser un número fijo; el modelo puede tener más o menos entidades.
-- Los catálogos siguen siendo tablas y se siembran con `HasData` en la migración.
+- Los catálogos que quedan (`Role`, `GarmentType`, `BusinessParameter`) siguen siendo tablas y se siembran con `HasData` en la migración.
 
 ## Por qué
 
@@ -33,3 +33,5 @@ Una sola fuente de verdad, esquema versionado junto con el código, cambios repr
 ## Lo que no cambia
 
 Reglas de negocio, dinero en `DECIMAL(7,2)`, estados y métodos de pago como catálogos, cálculo de cola y tiempos en memoria, respaldo `.bak` y pruebas por regla.
+
+**Nota (2026-12-15):** D27 deja sin efecto "estados y métodos de pago como catálogos": pasan a `enum`. El resto de la decisión sigue vigente.

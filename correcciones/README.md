@@ -40,5 +40,7 @@ Documentos, reglas y tareas del plan que se ajustaron.
 |---|---|---|---|
 | [C001](C001-modelo-code-first.md) | El esquema se define en C# con EF Core Code First; se descarta el modelo físico del informe como implementación | D11 | 2026-12-13 |
 | [C002](C002-cuatro-estados.md) | Cuatro estados de orden y estado de pago separado (`EstadoPago` pasó a `enum` con D15) | D12, D15 | 2026-12-13 |
+| [C003](C003-historial-de-estados.md) | Historial de estados como entidad (el estado pasa a `enum` con D27) | D13, D27 | 2026-12-13 |
 | [C004](C004-columnas-en-ingles.md) | Las columnas del tablero usan los nombres de GitHub en inglés; se elimina Ready | D14 | 2026-12-14 |
 | [C005](C005-formulario-sin-tope.md) | El formulario de orden no tiene tope de cinco campos ni meta de 45 s; encabezado con líneas, precio unitario y descuento | D21, D22 | 2026-12-14 |
+| [C006](C006-estados-y-metodos-como-enums.md) | Estados de la orden y métodos de pago como `enum`, no tablas catálogo | D27 | 2026-12-15 |
