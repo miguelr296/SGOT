@@ -27,6 +27,9 @@ Siglas y términos del proyecto, explicados para quien no conoce el taller ni la
 | **Saldo pendiente** | Lo que falta pagar de una orden (total − adelantos). |
 | **Línea de la orden** | Cada renglón de un pedido: tipo de prenda, cantidad, precio unitario, bordado y observaciones. Una orden puede tener varias (D21). |
 | **Tamaño del bordado** | Ancho × alto del bordado en centímetros; condiciona el bastidor y el tiempo de montaje. |
+| **Tiempo estimado** | Minutos que el taller asigna a mano a una orden al tomarla; es el valor que ordena la cola (D22). |
+| **Contraste de tiempo** | Comparación entre el tiempo calculado con las puntadas y el estimado manual. No corrige el estimado: avisa fuerte si el calculado lo supera y suave si queda muy por debajo (R27). |
+| **Parámetro de negocio** | Valor que el taller ajusta sin tocar el código (puntadas por minuto, buffer, umbrales, tarifas). Se guarda en la tabla `ParametroNegocio` con su unidad; si está sin calibrar, el cálculo se detiene en vez de usar un valor inventado (D23, R28). |
 | **Tipo de cliente** | Persona natural o empresa. Define si el documento es DNI (8 dígitos) o RUC (11) (D19). |
 | **RUC** | Registro Único de Contribuyentes: 11 dígitos que identifican a una empresa. |
 

@@ -50,16 +50,17 @@ Cada regla debe tener: categoría, condición, conclusión, origen, tipo de fuen
 | R21 | RIE E2 | Un formulario en digitación no se pierde ante una microinterrupción de red | 4.8 C | INFORME | 2 | 5 | — | Pendiente |
 | R22 | RIE F1 | El consumo de RAM y CPU en operación normal se mantiene ≤ 80 % | 4.9, D20 | INFORME | — | 5 | — | Pendiente |
 | R23 | NEG | Cliente: tipo Persona (DNI de 8 dígitos opcional) o Empresa (RUC de 11 dígitos obligatorio); teléfono de 9 dígitos obligatorio | 3.2.2, D19 | INFORME | 2 | 2 | — | Pendiente |
-| R24 | NEG | Cada orden tiene una sola cuenta por cobrar y un solo cierre operativo (1:1) | 3.2.4, D12 (ver Q9) | INFORME | 2, 4 | 1, 4 | — | Pendiente |
-
+| R24 | NEG | Cada orden tiene una sola cuenta por cobrar y un solo cierre operativo (1:1) | 3.2.4, D12, D24 | INFORME | 2, 4 | 1, 4 | — | Pendiente |
 | R25 | NEG | Todo ingreso se clasifica como adelanto o saldo en el flujo de caja diario | 3.2.4 | INFORME | 4 | 4 | — | Pendiente |
-| R26 | NEG | El micro-reporte muestra los ingresos acumulados del mes frente a la meta de cobertura | 3.2.4 (ver Q3) | INFORME | 4 | 4 | — | Pendiente |
+| R26 | NEG | El micro-reporte muestra los ingresos acumulados del mes frente a la meta de cobertura | 3.2.4, D23 | INFORME | 4 | 4 | — | Pendiente |
+| R27 | OPE | El tiempo calculado (Σ líneas con matriz ÷ puntadas por minuto × (1 + buffer)) se compara con el estimado manual y nunca lo sobrescribe: aviso fuerte si lo supera, aviso suave si queda por debajo del 25 % del estimado | D22, D23 | SUPUESTO | 3 | 3 | — | Pendiente |
+| R28 | OPE | Ningún parámetro de negocio está fijo en el código: se lee de `ParametroNegocio` (D23); si el valor requerido es `NULL`, el cálculo no se ejecuta y se informa cuál falta | D23 | SUPUESTO | 1–4 | 1 | — | Pendiente |
 
-Siguiente: **R27**.
+Siguiente: **R29**.
 
 ## Parámetros de negocio (sin valor en el informe)
 
-Estos valores los usan las reglas pero el informe no los fija. Se definen en la semana 1 (ver Q3):
+Estos valores los usan las reglas pero el informe no fija su valor. Viven en la tabla `ParametroNegocio` (D23): una fila por parámetro, `Valor` nullable, editable solo por el Administrador. `NULL` significa sin calibrar y el cálculo que lo necesita se detiene (R28). La columna Tipo indica de dónde sale el valor, no dónde se guarda:
 
 | Parámetro | Usada por | Valor | Tipo |
 |---|---|---|---|
@@ -69,10 +70,11 @@ Estos valores los usan las reglas pero el informe no los fija. Se definen en la 
 | Tiempo de inactividad para cerrar sesión | R18 | por definir | SUPUESTO |
 | Tarifa base por millar de puntadas | R17 | por definir | SUPUESTO |
 | Meta mensual de ingresos (alquiler + cuota) | módulo 4 | por definir | SUPUESTO |
+| Umbral del aviso suave del contraste de tiempo estimado | R27 | 25 % (D22) | SUPUESTO |
 
 ## Validación contra el informe (S1-01)
 
-R01–R26 revisadas contra `docs/referencia/PROYECTO_SGOT.txt` y las decisiones vigentes al 2026-12-14.
+R01–R28 revisadas contra `docs/referencia/PROYECTO_SGOT.txt` y las decisiones vigentes al 2026-12-14.
 
 **Capítulo 5 desde 5.3.** Por D11 el esquema se define con Code First; 5.3.1–5.3.4 describen una base que ya no se implementa y quedan solo como referencia funcional. **Ninguna regla puede citar 5.3.1–5.3.4 como respaldo**: si una regla solo existía ahí, se reancla a la sección funcional o a la decisión que la sostiene. No se edita `docs/referencia/`; la corrección `Cnn` que formaliza esta obsolescencia la redacta el desarrollador más adelante. Las reglas que citaban 5.3.x se reanclaron así:
 
@@ -82,7 +84,7 @@ R01–R26 revisadas contra `docs/referencia/PROYECTO_SGOT.txt` y las decisiones 
 | R03 | 3.2.4, 5.3.2 | 3.2.4, D16 | 5.3.2 obsoleta; la lista de métodos quedó en dos (D16) |
 | R16 | 5.3.4 | 5.3.4 (justificación), D11 | la exigencia de BCrypt solo figura en la justificación de la tabla, no en el esquema |
 | R23 | 5.3.4 | 3.2.2, D19 | "DNI/RUC" está en 3.2.2; longitudes y obligatoriedad en D19 |
-| R24 | 5.3.1 | 3.2.4, D12 (ver Q9) | el 1:1 es criterio de modelado derivado de D12; la unicidad de `IdOrden` es Q9 |
+| R24 | 5.3.1 | 3.2.4, D12, D24 | el 1:1 es criterio de modelado derivado de D12; la unicidad de `IdOrden` quedó en D24 |
 
 **Resultado:** 18 reglas se sostienen tal cual; 6 tenían un hallazgo y quedaron cerradas con las decisiones D16–D22:
 
@@ -94,12 +96,12 @@ R01–R26 revisadas contra `docs/referencia/PROYECTO_SGOT.txt` y las decisiones 
 | R23 | 3.2.2 pide DNI/RUC; no había campo para RUC (11 dígitos) | D19: tipo de cliente Persona/Empresa define DNI u RUC |
 | R22 | ≤ 80 % de RAM/CPU es un KPI operativo (4.9); no hay medición automática prevista | D20: medición manual en S5-07 |
 
-**Cerrado también:** Q15 — la orden con diseño sin ponchar ya tiene tiempo estimado manual (D22) y el cálculo automático entra como contraste cuando llega la matriz.
+**Cerrado también:** Q15 — la orden con diseño sin ponchar ya tiene tiempo estimado manual (D22) y el cálculo automático entra como contraste cuando llega la matriz. Ese contraste quedó como regla (R27) para poder probarlo; su parámetro del 25 % se configura en la tabla de D23.
 
 **Aclaraciones sin pregunta:**
 
 - R02 y R08: el cuarto estado "Entregado" y el cierre por entrega vienen de D12, no del informe (3.2.3 y 3.2.4 describen tres estados y cierre por saldo 0).
-- R06: el informe pide un buffer parametrizable del 15 %–20 % (4.8 B); el valor exacto es Q3.
+- R06: el informe pide un buffer parametrizable del 15 %–20 % (4.8 B); el valor vigente se edita en `ParametroNegocio` (D23).
 - R20: el informe se contradice (4.8 E semanal vs. 6.2 diario); ya está en Q4.
 
-**Huecos cerrados:** 3.2.4 pedía dos reglas que no existían; se agregaron como R25 (flujo de caja diario con ingresos clasificados por adelanto o saldo) y R26 (avance del mes frente a la meta de cobertura, dependiente de Q3).
+**Huecos cerrados:** 3.2.4 pedía dos reglas que no existían; se agregaron como R25 (flujo de caja diario con ingresos clasificados por adelanto o saldo) y R26 (avance del mes frente a la meta de cobertura, dependiente del parámetro `MetaMensualIngresos` de D23). D23 agregó R28 para que la ubicación de los parámetros sea verificable, no una convención verbal.
