@@ -9,6 +9,7 @@
 ## Comandos
 - Tablero: `.\scripts\configurar-tablero-s1.ps1` (con `-DryRun` para simular).
 - Crear proyecto de biblioteca: `dotnet new classlib -n Clivera.<Layer> -o src/Clivera.<Layer> -f net8.0`.
+- EF Core (en el proyecto de datos): `dotnet ef migrations add <Nombre> --project src/Clivera.Infrastructure --startup-project src/Clivera.Web`; herramienta local `dotnet-ef` en `.config/dotnet-tools.json` (`dotnet tool restore`).
 
 ## Convenciones de código
 - EF Core Code First: entidades y configuraciones en C#; migraciones versionadas; la base no se edita a mano.
