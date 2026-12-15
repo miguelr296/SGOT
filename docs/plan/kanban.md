@@ -63,7 +63,7 @@ Objetivo del sprint  →  Historias  →  Tareas (tarjetas)
 
 ## 7. Sprint 1 — tareas
 
-Entregable: modelo de dominio en C# con migración inicial y diccionario de datos aprobados. Total: 20 HH. *(Desglose propuesto; ajustar en el planning.)*
+Entregable: modelo de dominio en C# con migración inicial y diccionario del modelo aprobados. Total: 20 HH. *(Desglose propuesto; ajustar en el planning.)*
 
 | ID | Tarea | Tipo | HH | Criterio de aceptación | Depende de |
 |---|---|---|---|---|---|
@@ -74,6 +74,6 @@ Entregable: modelo de dominio en C# con migración inicial y diccionario de dato
 | S1-05 | Crear entidades núcleo (Cliente, Diseño, Usuario, OrdenPedido, DetalleOrden) | codigo | 3 | Entidades creadas con Data Annotations y configuración; la migración las crea con sus longitudes y precisión; la orden tiene una o más líneas (D21) | S1-04 |
 | S1-06 | Crear entidades financieras y de cierre (CuentaPorCobrar, Pago, CierreOperativo, HistorialEstadoOrden) | codigo | 3 | Entidades creadas; relaciones 1:1 y 1:N configuradas; migración aplicada | S1-05 |
 | S1-07 | Definir claves, índices y restricciones en EF Core | codigo | 2 | PK, FK, UNIQUE, longitudes y precisión configuradas; insertar un registro huérfano falla | S1-06 |
-| S1-08 | Cerrar diccionario de datos y revisión del modelo | docs | 2 | Diccionario propio actualizado desde las entidades (no el del capítulo 5, obsoleto por D11); modelo revisado contra el informe como referencia funcional; capítulo de la semana 1; parámetros de `ParametroNegocio` que sigan en `NULL` anotados | S1-07 |
+| S1-08 | Cerrar diccionario del modelo y revisar las entidades | docs | 2 | Diccionario propio actualizado desde las entidades (no el del capítulo 5, obsoleto por D11); modelo revisado contra el informe como referencia funcional; capítulo de la semana 1; parámetros de `ParametroNegocio` que sigan en `NULL` anotados | S1-07 |
 
 Issues del sprint: S1-01 [#1](https://github.com/miguelr296/SGOT/issues/1) · S1-02 [#2](https://github.com/miguelr296/SGOT/issues/2) · S1-03 [#3](https://github.com/miguelr296/SGOT/issues/3) · S1-04 [#4](https://github.com/miguelr296/SGOT/issues/4) · S1-05 [#5](https://github.com/miguelr296/SGOT/issues/5) · S1-06 [#6](https://github.com/miguelr296/SGOT/issues/6) · S1-07 [#7](https://github.com/miguelr296/SGOT/issues/7) · S1-08 [#8](https://github.com/miguelr296/SGOT/issues/8).
