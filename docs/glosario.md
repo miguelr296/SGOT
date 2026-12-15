@@ -61,6 +61,15 @@ Siglas y términos del proyecto, explicados para quien no conoce el taller ni la
 | **SSID** | Nombre de una red Wi-Fi. |
 | **localhost / IP estática** | `localhost`: la propia laptop. IP estática: dirección de red fija. |
 | **Firewall** | Filtro de Windows que decide qué conexiones entran; hay que abrir los puertos 5000/5001. |
+| **Arquitectura hexagonal** | Organización del código con un núcleo (dominio y aplicación) y adaptadores externos (base de datos, web, reloj); el núcleo no conoce a los adaptadores (D25). |
+| **Dominio** | Proyecto `Clivera.Domain`: entidades y reglas de negocio puras, sin EF Core ni ASP.NET (D25). |
+| **Puerto** | Interfaz que la aplicación define para algo que no controla (guardar órdenes, saber la hora); se declara en `Clivera.Application` (D25). |
+| **Adaptador** | Clase de `Clivera.Infrastructure` o `Clivera.Web` que implementa un puerto: EF Core implementa `IOrders`, el reloj del sistema implementa `IClock` (D25). |
+| **Caso de uso** | Clase de `Clivera.Application` que orquesta una operación del taller: `RegisterPayment`, `ChangeOrderStatus`, `CloseOrder` (D25). |
+| **Agregado** | Conjunto de entidades que se cargan y guardan juntas; la orden con sus líneas y su cuenta por cobrar es un agregado (D25). |
+| **Fluent API** | Configuración de EF Core en clases C# (`IEntityTypeConfiguration<T>`) en lugar de atributos sobre la entidad; mantiene el dominio limpio (D25). |
+| **SOLID** | Cinco principios de diseño orientado a objetos (responsabilidad única, abierto/cerrado, sustitución de Liskov, segregación de interfaces e inversión de dependencias); aquí se aplican solo donde hay una frontera real (D25). |
+| **xUnit** | Framework de pruebas unitarias para .NET; se ejecuta con `dotnet test` (D26). |
 
 ## 3. Gestión del proyecto
 

@@ -1,10 +1,10 @@
 # Contexto vivo del proyecto
 
 ## Estado actual
-- Semana 1 (sprint 1) · fechas por definir · Objetivo: modelo de dominio en C# (Code First).
-- Tablero en inglés (D14) y S1-01 cerrada (PR #10). Sin tarjetas en curso; S1-03 es la única desbloqueada.
-- Q3 y Q9 resueltas como D23 (tabla `ParametroNegocio`) y D24 (`IdOrden` 1:1); Q8 y Q15 ya estaban cerradas. Siguiente decisión libre: D25.
-- S1-03 lista para cerrar: falta el commit y el PR `Closes #3`. La documentación quedó al día el 2026-12-14.
+- Semana 1 (sprint 1) · 2026-12-14 a 2026-12-21 · Objetivo: modelo de dominio en C# (Code First).
+- Tablero en inglés (D14). S1-01 (PR #10), S1-02 (PR #9) y S1-03 (PR #11) cerradas; S1-04 es la única tarjeta desbloqueada y está en curso en la rama `s1-04`.
+- Q3, Q8, Q9, Q15 y Q7 resueltas (D23, D21, D24, D22, D26). Siguiente decisión libre: D27. D25 queda sujeta a revisión al cierre de la semana 4.
+- S1-04 en curso: solución `Clivera.sln`, arquitectura D25 y pruebas D26. Actualizado el 2026-12-15.
 
 ## Comandos
 - Tablero: `.\scripts\configurar-tablero-s1.ps1` (con `-DryRun` para simular).
@@ -12,6 +12,8 @@
 ## Convenciones de código
 - EF Core Code First: entidades y configuraciones en C#; migraciones versionadas; la base no se edita a mano.
 - Si un cambio contradice `docs/referencia/`, se documenta en `correcciones/` y no se edita el informe.
+- Solución `Clivera.sln` en la raíz; proyectos en `src/Clivera.<Layer>` (`Domain`, `Application`, `Infrastructure`, `Web`) y pruebas en `tests/Clivera.Domain.Tests`. Arquitectura y puertos en D25; pruebas en D26.
+- Código en inglés (identificadores, archivos, nombres de prueba y comentarios); documentación, commits y bitácora en español.
 
 ## Trampas y lecciones
 Heredadas del proceso del proyecto de referencia; revisar en la primera retro y borrar las que no ocurran.
@@ -22,6 +24,7 @@ Heredadas del proceso del proyecto de referencia; revisar en la primera retro y 
 - Los enlaces de dependencia se crean en la tarjeta que espera ("Blocked by"). Una tarjeta de cierre no debe bloquear a otras.
 - El capítulo 5 del informe (desde 5.3.1) describe un esquema que ya no se implementa (D11). No citarlo como respaldo de una regla ni de un diseño: usar 3.x/4.x o una decisión Dnn. La corrección Cnn que formaliza la obsolescencia está pendiente.
 - El encabezado de `decisiones.md` ("Siguiente: Dnn") se desincroniza del registro real (llegó a decir D14 con D22 escritas): para saber el siguiente número, mirar el último Dnn del archivo, no el encabezado.
+- S1-02 creó el repositorio, las carpetas y el tablero, pero no la solución .NET: no existe `.sln` ni `.csproj` hasta S1-04. No asumir que hay proyecto para compilar o migrar.
 
 ## Pendientes que no son de la semana actual
 - (ninguno)

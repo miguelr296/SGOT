@@ -2,7 +2,7 @@
 
 [← Índice](../README.md)
 
-Formato: fecha · decisión · alternativas consideradas · por qué. Siguiente: **D25**.
+Formato: fecha · decisión · alternativas consideradas · por qué. Siguiente: **D27**.
 
 D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. Desde D11 se registran las decisiones del desarrollo.
 
@@ -149,6 +149,7 @@ D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. 
 - `Valor = NULL` significa "sin calibrar": el cálculo que lo necesita no se ejecuta y la pantalla indica qué parámetro falta. Nunca se usa un valor por defecto escondido en el código (R28).
 - Solo el rol Administrador edita el valor (R17). El cambio aplica sin reiniciar el servidor.
 - Los valores que el informe sí fija se siembran; los que dependen del taller quedan en `NULL` hasta que se midan o se acuerden.
+- **Nombres (D25):** los identificadores de tabla citados en esta decisión (entidad y columnas) son solo una aproximación en español; con Code First (D11) los definitivos surgen del código, con nombre en inglés, y se recogen en el diccionario del modelo (S1-08).
 **Alternativas:** `appsettings.json` (solo editable en el servidor y exige reinicio); constantes en C#; tabla con `Valor` obligatorio y cero por defecto.
 **Por qué:** el taller recalibra puntadas por minuto, buffer y tarifas con la operación real. Si esos valores exigen editar un archivo y reiniciar, se quedan congelados o se cambian a mano sin rastro de quién ni cuándo. `NULL` distingue "no lo sabemos" de "vale cero", que en un divisor o en una tarifa produce resultados falsos.
 
@@ -157,6 +158,46 @@ D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. 
 **Decisión:** `CuentaPorCobrar.IdOrden` es FK obligatoria y UNIQUE hacia `OrdenPedido`. Una orden tiene exactamente una cuenta por cobrar y una cuenta pertenece a una sola orden; no se admite cuenta sin orden ni dos cuentas para la misma orden (la restricción UNIQUE lo impide).
 **Alternativas:** cuenta compartida entre varias órdenes; cuenta opcional que aparece con el primer pago; relación 1:N.
 **Por qué:** el saldo y el cierre se consolidan por orden (D12, R24), así que una cuenta compartida o suelta rompe el cálculo. Q9 nació de la Figura 08 (5.3.3) y del diccionario (5.3.4), que D11 declaró obsoletos como esquema: no queda ninguna sección vigente que contradiga esta decisión, por eso no se abre un `Cnn`. La relación conceptual 1:1 solo figuraba en 5.3.1, también obsoleta; la unicidad se sostiene en D12 y R24, no en el informe.
+
+## D25 — Arquitectura hexagonal ligera, con objetivo de aprendizaje declarado
+**Fecha:** 2026-12-15 · **Fuente:** decisión del desarrollador
+**Revisión:** se revisa al cierre de la semana 4; cualquier cambio se registra como nueva Dnn con "Sustituye: D25".
+**Decisión:** cuatro proyectos: `src/Clivera.Domain` (reglas de dinero y tiempos, sin EF Core ni ASP.NET),
+`src/Clivera.Application` (casos de uso `RegisterPayment`, `ChangeOrderStatus`, `CloseOrder` y
+`CalculateProductionQueue`, más los puertos), `src/Clivera.Infrastructure` (EF Core + SQL Server, reloj y
+respaldo `.bak`) y `src/Clivera.Web` (Razor Pages). Las pruebas viven en `tests/Clivera.Domain.Tests` (D26).
+- Puertos mínimos, por agregado y no por tabla: `IOrders` (cargar y guardar la orden con sus líneas y su
+  cuenta por cobrar), `IUnitOfWork` (frontera de transacción del cobro, R01 y rollback) e `IClock`
+  (probar la alerta de R09 sin esperar 120 min). Sin repositorios genéricos. El respaldo `.bak` no es un
+  puerto: lo dispara un `BackgroundService`.
+- EF Core mapea las entidades del dominio con configuraciones Fluent API en `Clivera.Infrastructure`; no hay
+  modelo de persistencia paralelo ni Data Annotations en el dominio.
+- Las consultas de lectura (tablero de producción, flujo de caja) usan proyecciones directas y no pasan por
+  el dominio.
+- SOLID como criterio: un caso de uso por operación (SRP) e interfaces solo donde hay una frontera real
+  (DIP); no una interfaz por clase.
+- Punto de control: si el alcance del MVP se expande, se congela la creación de puertos nuevos y lo demás se
+  resuelve con servicios simples. Las pruebas de R01, R02, R05, R06 y R09 no se recortan.
+- El código (proyectos, clases, entidades, puertos, casos de uso, pruebas y comentarios) se escribe en
+  inglés; la documentación, los commits y la bitácora siguen en español.
+- **Nota Code First (D11):** los nombres de entidades, puertos, casos de uso y métodos citados aquí son una
+  aproximación ilustrativa; los definitivos surgen del código y se recogen en el diccionario del modelo (S1-08).
+**Alternativas:** un solo proyecto Razor Pages (más simple, no ejercita la arquitectura); hexagonal de manual
+con doble modelo y un caso de uso por clase (ceremonia sin beneficio con ~10 entidades).
+**Por qué:** el riesgo F3 (errores de caja) y los de tiempo se protegen con reglas puras que se prueban sin
+base de datos; el desarrollador declara el aprendizaje de hexagonal y SOLID como objetivo del proyecto.
+
+## D26 — xUnit como framework de pruebas, aserciones nativas y dobles escritos a mano
+**Fecha:** 2026-12-15 · **Fuente:** decisión del desarrollador (resuelve Q7)
+**Decisión:** xUnit y `dotnet test`. Aserciones con `Assert` nativo y dobles escritos a mano; sin librerías
+externas de aserciones ni de mocking por ahora (si se incorporan, se revisa su licencia en ese momento y se
+registra). Nombres de prueba `Method_Condition_Result` en inglés, por ejemplo
+`CalculateBalance_WithPartialAdvance_ReturnsPending`. Una clase de prueba por clase bajo prueba, con
+Arrange/Act/Assert sin comentarios. Las pruebas viven en `tests/Clivera.Domain.Tests`; cuando existan los
+casos de uso se agrega `tests/Clivera.Application.Tests`.
+**Alternativas:** NUnit; MSTest; FluentAssertions o Moq para aserciones y dobles.
+**Por qué:** menos dependencias y ninguna decisión de licencia atada ahora; los dobles a mano documentan el
+contrato del puerto y obligan a que la interfaz sea pequeña.
 
 ---
 
@@ -169,5 +210,5 @@ Detectadas al leer el informe. Cada una indica cuándo debe resolverse.
 | Q4 | ¿Con qué frecuencia se copia el `.bak` a la unidad externa? | 4.8 E dice semanal (RPO 24 h solo si el disco sobrevive); 6.2 dice diario | S5-05 |
 | Q5 | ¿La doble entrada dura 1 o 2 semanas? | 4.1.3 y 6.2 piden 2; el WBS (3.4.2) deja solo la semana 6 | antes de S6-04 |
 | Q6 | ¿Punto de acceso Wi-Fi o hotspot del celular? ¿Qué IP estática funciona si el celular de respaldo asigna otra subred? | 3.3.2 vs. 5.2.1 y Figura 4; 4.2.2 | S5-03 |
-| Q7 | ¿Framework de pruebas y convención de nombres? | El informe no lo define | S2-01 |
-**Resueltas:** Q1 → D12 (cuatro estados). Q2 → D13 (entidad de historial). Q3 → D23 (parámetros en tabla de configuración). Q8 → D21 (varias líneas por orden). Q9 → D15 (`EstadoPago` como `enum`) y D24 (`IdOrden` obligatorio y único). Q10 → D16 (dos métodos de pago). Q11 → D17 y luego D21 (pantalla de orden). Q12 → D18 (matriz opcional). Q13 → D19 (tipo de cliente y documento). Q14 → D20 (medición manual de RAM/CPU). Q15 → D22 (estimado manual por orden).
+| Q7 | ¿Framework de pruebas y convención de nombres? | El informe no lo define | Resuelta: D26 (adelantada a S1-04) |
+**Resueltas:** Q1 → D12 (cuatro estados). Q2 → D13 (entidad de historial). Q3 → D23 (parámetros en tabla de configuración). Q7 → D26 (xUnit y nombres de prueba en inglés). Q8 → D21 (varias líneas por orden). Q9 → D15 (`EstadoPago` como `enum`) y D24 (`IdOrden` obligatorio y único). Q10 → D16 (dos métodos de pago). Q11 → D17 y luego D21 (pantalla de orden). Q12 → D18 (matriz opcional). Q13 → D19 (tipo de cliente y documento). Q14 → D20 (medición manual de RAM/CPU). Q15 → D22 (estimado manual por orden).

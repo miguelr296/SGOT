@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Proyecto de desarrollo del **SGOT** (Sistema de Gestión de Órdenes y Tiempos) para Clivera Bordados. Un desarrollador. Todo en español: documentación, commits, comentarios y términos del dominio.
+Proyecto de desarrollo del **SGOT** (Sistema de Gestión de Órdenes y Tiempos) para Clivera Bordados. Un desarrollador. Todo en español salvo el código: documentación, commits, bitácora y términos del dominio en español; el código (proyectos, clases, entidades, pruebas y comentarios) en inglés (D25).
 
 ## Estado actual
 
@@ -29,7 +29,7 @@ Aplicación web **local** que reemplaza el cuaderno físico del taller. Cuatro m
 - Estados de la orden (En Cola, En Máquina, Terminado, Entregado) y métodos de pago son catálogos (tablas), no texto libre. El estado del dinero va en el `enum EstadoPago` (D15), no en una tabla catálogo.
 - La cola de producción y los tiempos restantes se calculan en memoria; no se guardan.
 - Respaldo `.bak` diario automático (`BackgroundService`). Los `.bak` no van al repositorio.
-- Pruebas: cada regla de `docs/reglas.md` tiene al menos una prueba. Framework por decidir (Q7).
+- Pruebas: cada regla de `docs/reglas.md` tiene al menos una prueba. xUnit con `Assert` nativo y dobles escritos a mano (D26).
 
 ## Reglas de documentación (obligatorias)
 
