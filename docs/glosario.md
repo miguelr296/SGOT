@@ -21,10 +21,14 @@ Siglas y términos del proyecto, explicados para quien no conoce el taller ni la
 | **Pellón** | Material de refuerzo bajo la tela para bordar. Si falta, la orden no puede entrar a máquina (X2). |
 | **Orden** | Pedido de un cliente: prendas, diseño, precio, adelanto y fecha acordada. |
 | **Estado de la orden** | Situación de la orden en el taller: En Cola, En Máquina, Terminado o Entregado (D12). |
-| **Estado de pago** | Situación del dinero de la orden: Pendiente, Parcial o Liquidado (D12). |
+| **Estado de pago** | Situación del dinero de la orden: Pendiente, Parcial o Liquidado. Es un `enum` de C#, no una tabla catálogo (D15). |
 | **Historial de estados** | Registro de cada cambio de estado con fecha, hora y usuario (D13). |
 | **Adelanto** | Pago parcial al hacer el pedido. |
-| **Saldo pendiente** | Lo que falta pagar de una orden (precio − adelantos). |
+| **Saldo pendiente** | Lo que falta pagar de una orden (total − adelantos). |
+| **Línea de la orden** | Cada renglón de un pedido: tipo de prenda, cantidad, precio unitario, bordado y observaciones. Una orden puede tener varias (D21). |
+| **Tamaño del bordado** | Ancho × alto del bordado en centímetros; condiciona el bastidor y el tiempo de montaje. |
+| **Tipo de cliente** | Persona natural o empresa. Define si el documento es DNI (8 dígitos) o RUC (11) (D19). |
+| **RUC** | Registro Único de Contribuyentes: 11 dígitos que identifican a una empresa. |
 
 ## 2. Tecnología
 

@@ -28,7 +28,7 @@ Se recalibra con las horas reales de la bitácora al cierre de cada semana.
 - Acceso desde dispositivo de apoyo por la red local, con firewall y puertos configurados.
 - `BackgroundService` de respaldo diario y prueba de restauración.
 - Controles de riesgo restantes: formulario resistente a microcortes, monitoreo de RAM/CPU, reporte de órdenes en alerta de retraso, checklist de materiales.
-- Atajos de teclado y registro en menos de 45 s.
+- Atajos de teclado y medición del tiempo real de registro de un pedido.
 - Marcha blanca en doble entrada, capacitación y acta de conformidad.
 
 ## 2.4 Solo si sobra tiempo

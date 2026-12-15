@@ -33,7 +33,7 @@ Detalle de tareas: [tablero Kanban](kanban.md#7-sprint-1--tareas).
 | S2-03 Cierre de sesión por inactividad y restricción por perfil | 2 |
 | S2-04 CRUD de clientes | 2 |
 | S2-05 Registro de diseños con validación de puntadas (Data Annotations) | 3 |
-| S2-06 Formulario de órdenes (≤ 5 campos, saldo automático) | 4 |
+| S2-06 Formulario de órdenes (encabezado y líneas, total y saldo automáticos) | 4 |
 | S2-07 Pruebas de los módulos 1 y 2 | 2 |
 
 ### Sprint 3 — Monitoreo de producción
@@ -75,7 +75,7 @@ Detalle de tareas: [tablero Kanban](kanban.md#7-sprint-1--tareas).
 
 | Historia | HH |
 |---|---|
-| S6-01 Atajos de teclado y registro en menos de 45 s | 4 |
+| S6-01 Atajos de teclado y medición del tiempo real de registro | 4 |
 | S6-02 Reporte "Órdenes en alerta de retraso" | 2 |
 | S6-03 Checklist "Materiales en stock" con bloqueo de fecha cercana | 2 |
 | S6-04 Despliegue en producción con doble entrada | 4 |

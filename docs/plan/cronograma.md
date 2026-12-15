@@ -13,7 +13,7 @@ Basado en la tabla WBS del informe (3.4.2). Cada semana es un sprint (ver [Sprin
 | 3 | Monitoreo de producción (Mod. 3) | Tablero de estados, algoritmo de tiempos con buffer, historial | 20 | Tablero y motor de cálculo validados |
 | 4 ⚑ | Caja, liquidación y pruebas (Mod. 4) | Pagos, liquidación, cierre, transacciones, try-catch, pruebas de carga | 20 | Liquidación operativa y pruebas ejecutadas |
 | 5 | Red local, seguridad y persistencia | Firewall y puertos, prueba por hotspot, respaldo .bak | 20 | Servidor accesible desde apoyo y respaldo activo |
-| 6 ⚑ | Marcha blanca, UX y cierre | Doble entrada, atajos de teclado (< 45 s), capacitación | 20 | Acta de conformidad y sistema en producción |
+| 6 ⚑ | Marcha blanca, UX y cierre | Doble entrada, atajos de teclado (medición del registro), capacitación | 20 | Acta de conformidad y sistema en producción |
 
 ## 3.2 Puntos de decisión
 
