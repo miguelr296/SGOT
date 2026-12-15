@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Clivera.Domain.Orders
+﻿namespace Clivera.Domain.Orders
 {
-    internal class OrderStatus
+    public enum OrderStatus
     {
+        Queued = 1,
+        InMachine = 2,
+        Finished = 3,
+        Delivered = 4
     }
 }

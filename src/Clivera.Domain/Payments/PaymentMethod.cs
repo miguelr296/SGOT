@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Clivera.Domain.Payments
+﻿namespace Clivera.Domain.Payments
 {
-    internal class PaymentMethod
+    public enum PaymentMethod
     {
+        Cash = 1,
+        DigitalTransfer = 2
     }
 }

@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Clivera.Domain.Payments
+﻿namespace Clivera.Domain.Payments
 {
-    internal class PaymentStatus
+    public enum PaymentStatus
     {
+        Pending = 1,
+        Partial = 2,
+        Settled = 3
     }
 }
