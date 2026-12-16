@@ -2,9 +2,9 @@
 
 ## Estado actual
 - Semana 1 (sprint 1) · 2026-12-14 a 2026-12-21 · Objetivo: modelo de dominio en C# (Code First).
-- Tablero en inglés (D14). S1-01 (PR #10), S1-02 (PR #9), S1-03 (PR #11) y S1-04 (PR #12) cerradas; `main` limpio y sincronizado con `origin/main`; S1-05 (issue #5) es la siguiente tarjeta y está desbloqueada.
-- Q3, Q8, Q9, Q15 y Q7 resueltas (D23, D21, D24, D22, D26); D25–D27 registradas. Siguiente decisión libre: D28. D25 queda sujeta a revisión al cierre de la semana 4.
-- S1-04 fusionada en `main` (`7d817a3`): solución `Clivera.sln`, arquitectura D25, pruebas D26, entidades de catálogo con configuración Fluent API y migración `InitialCatalog` con la siembra de catálogos (2 roles, 5 prendas, 7 parámetros). Siguiente: S1-05 (issue #5) en rama `s1-05`.
+- Tablero en inglés (D14). S1-01 (PR #10), S1-02 (PR #9), S1-03 (PR #11) y S1-04 (PR #12) cerradas; S1-05 implementada en la rama `s1-05` (prueba de R01 en verde), pendiente de commit, PR y merge.
+- Q3, Q8, Q9, Q15 y Q7 resueltas (D23, D21, D24, D22, D26); D25–D29 registradas. Siguiente decisión libre: D30. D25 queda sujeta a revisión al cierre de la semana 4.
+- S1-05: `Customer`, `Design`, `User`, `Order`, `OrderLine` y `Payment` (adelantado de S1-06), configuraciones Fluent API, migración `CoreEntities` y prueba de R01; `CommitmentDate` es `DateTime`, `Design.ImagePath` (D28) y el adelanto es un `Payment` (D29). Siguiente: S1-06 (issue #6) con `CuentaPorCobrar`, `CierreOperativo` e `HistorialEstadoOrden` en rama `s1-06`.
 
 ## Comandos
 - Tablero: `.\scripts\configurar-tablero-s1.ps1` (con `-DryRun` para simular).
@@ -30,6 +30,7 @@ Heredadas del proceso del proyecto de referencia; revisar en la primera retro y 
 - El encabezado de `decisiones.md` ("Siguiente: Dnn") se desincroniza del registro real (llegó a decir D14 con D22 escritas): para saber el siguiente número, mirar el último Dnn del archivo, no el encabezado.
 - Las migraciones viven en `Clivera.Infrastructure`; `dotnet ef` se ejecuta con `--project src/Clivera.Infrastructure --startup-project src/Clivera.Web`. Si falta el segundo, falla por no encontrar el `DbContext`.
 - Una decisión nueva que cambia una lista (catálogo, estados, arquitectura) debe marcar como sustituidas todas las Dnn anteriores que la afirmaban, no solo la que se recuerda: buscar la palabra clave en `decisiones.md` y `correcciones/` antes de cerrar la sesión.
+- Si una entidad se adelanta de una tarjeta a otra (por ejemplo, `Payment` de S1-06 a S1-05), actualizar la tarjeta de origen y la de destino; si no, la tarjeta de origen pide crear algo que ya existe.
 
 ## Pendientes que no son de la semana actual
 - (ninguno)

@@ -17,6 +17,7 @@ Siglas y términos del proyecto, explicados para quien no conoce el taller ni la
 | **Puntada** | Cada pasada de aguja. Su cantidad por diseño determina el tiempo de bordado. |
 | **Matriz** | Archivo digital de un diseño con sus puntadas, listo para la bordadora. |
 | **.EMB / .DST** | Formatos de matriz: `.EMB` (editable, del software de diseño) y `.DST` (el que lee la máquina). |
+| **Imagen referencial** | Foto o dibujo del bordado que se guarda junto al diseño como guía visual; no reemplaza la matriz ni se procesa (D28). |
 | **Ponchado** | Proceso de convertir un logo en una matriz de puntadas. Se hace en un software externo (fuera de alcance). |
 | **Pellón** | Material de refuerzo bajo la tela para bordar. Si falta, la orden no puede entrar a máquina (X2). |
 | **Orden** | Pedido de un cliente: prendas, diseño, precio, adelanto y fecha acordada. |
@@ -24,8 +25,10 @@ Siglas y términos del proyecto, explicados para quien no conoce el taller ni la
 | **Método de pago** | Efectivo o Transferencia/Yape. Es un `enum` de C#, no una tabla catálogo (D16, D27). |
 | **Estado de pago** | Situación del dinero de la orden: Pendiente, Parcial o Liquidado. Es un `enum` de C#, no una tabla catálogo (D15). |
 | **Historial de estados** | Registro de cada cambio de estado con fecha, hora y usuario (D13). |
-| **Adelanto** | Pago parcial al hacer el pedido. |
-| **Saldo pendiente** | Lo que falta pagar de una orden (total − adelantos). |
+| **Adelanto** | Pago parcial al hacer el pedido; se registra como el primer `Payment` de la orden (D29). |
+| **Saldo pendiente** | Lo que falta pagar de una orden (total − pagos recibidos) (R01). |
+| **Pago** | Dinero recibido por una orden; el adelanto es el primer pago y el saldo es lo que falta (R01, D29). |
+| **Fecha de compromiso** | Día y hora acordados con el cliente para entregar la orden; ordena la cola de producción (R07). |
 | **Línea de la orden** | Cada renglón de un pedido: tipo de prenda, cantidad, precio unitario, bordado y observaciones. Una orden puede tener varias (D21). |
 | **Tamaño del bordado** | Ancho × alto del bordado en centímetros; condiciona el bastidor y el tiempo de montaje. |
 | **Tiempo estimado** | Minutos que el taller asigna a mano a una orden al tomarla; es el valor que ordena la cola (D22). |
