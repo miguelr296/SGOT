@@ -27,7 +27,7 @@ Cada regla debe tener: categoría, condición, conclusión, origen, tipo de fuen
 
 | ID | Cat. | Regla | Origen | Tipo | Mód. | Sem. | Prueba | Estado |
 |---|---|---|---|---|---|---|---|---|
-| R01 | NEG | Saldo pendiente = total de la orden − adelantos acumulados, con total = Σ(cantidad × precio unitario) − descuento; se recalcula en cada pago | 3.2.2, 3.2.4, D21 | INFORME | 2, 4 | 2 | — | Pendiente |
+| R01 | NEG | Saldo pendiente = total de la orden − adelantos acumulados, con total = Σ(cantidad × precio unitario) − descuento; se recalcula en cada pago | 3.2.2, 3.2.4, D21, D29 | INFORME | 2, 4 | 2 | OrderTests.CalculateBalance_WithPartialAdvance_ReturnsRemainingBalance | Probada |
 | R02 | NEG | Una orden se cierra solo cuando está Entregada y su saldo es 0 | 3.2.4, D12 | INFORME | 4 | 4 | — | Pendiente |
 | R03 | NEG | Todo pago registra su método (Efectivo, Transferencia/Yape) | 3.2.4, D16 | INFORME | 4 | 4 | — | Pendiente |
 | R04 | NEG | El formulario de orden se opera solo con teclado y no tiene tope de campos; la toma real de pedido es de 3 a 5 min | D21, C005 | SUPUESTO | 2 | 2, 6 | — | Pendiente |
@@ -97,6 +97,8 @@ R01–R28 revisadas contra `docs/referencia/PROYECTO_SGOT.txt` y las decisiones 
 | R22 | ≤ 80 % de RAM/CPU es un KPI operativo (4.9); no hay medición automática prevista | D20: medición manual en S5-07 |
 
 **Cerrado también:** Q15 — la orden con diseño sin ponchar ya tiene tiempo estimado manual (D22) y el cálculo automático entra como contraste cuando llega la matriz. Ese contraste quedó como regla (R27) para poder probarlo; su parámetro del 25 % se configura en la tabla de D23.
+
+R01 se probó en S1-05 con una orden de una línea y un pago; el flujo completo de cobros se prueba en S4.
 
 **Aclaraciones sin pregunta:**
 

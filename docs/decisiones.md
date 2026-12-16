@@ -2,7 +2,7 @@
 
 [← Índice](../README.md)
 
-Formato: fecha · decisión · alternativas consideradas · por qué. Siguiente: **D28**.
+Formato: fecha · decisión · alternativas consideradas · por qué. Siguiente: **D30**.
 
 D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. Desde D11 se registran las decisiones del desarrollo.
 
@@ -134,6 +134,7 @@ D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. 
 - No hay tope de campos. El formulario se opera solo con teclado para maximizar la velocidad de navegación.
 **Alternativas:** cinco campos con una prenda por orden (4.2.3); precio total pactado como campo y unitario derivado; sin líneas, con una orden por prenda.
 **Por qué:** los pedidos del taller son mixtos (varias prendas y varios bordados con especificaciones propias) y la toma real dura de 3 a 5 minutos. El precio unitario es el dato real de la negociación; con el descuento aparte, la caja cuadra aunque el total no sea divisible entre la cantidad.
+**Nota (2026-12-16):** el adelanto del encabezado se registra como el primer `Payment` de la orden (D29); no es una columna de `Order`.
 
 ## D22 — Tiempo estimado manual por orden, con cálculo automático de contraste
 **Fecha:** 2026-12-14 · **Fuente:** decisión del desarrollador (resuelve Q15)
@@ -213,6 +214,18 @@ contrato del puerto y obligan a que la interfaz sea pequeña.
 - La interfaz muestra la etiqueta en español; el enum nunca se muestra crudo. El mapeo vive en `Clivera.Web` y se crea con las primeras pantallas (S2, S3).
 **Alternativas:** tablas catálogo como en el informe (5.3, obsoleto como esquema por D11); texto libre.
 **Por qué:** son listas cerradas fijadas por las reglas (D12, D16) y el usuario no las edita; el compilador impide valores inválidos y el dominio deja de depender de tablas de ceremonia. Es el mismo criterio con que D15 resolvió `PaymentStatus`.
+
+## D28 — Imagen referencial del diseño
+**Fecha:** 2026-12-16 · **Fuente:** decisión del desarrollador
+**Decisión:** `Design` incluye `ImagePath` (varchar(500), nullable): la ruta local de una imagen opcional que sirve como referencia visual del bordado. La imagen no reemplaza la matriz `.DST`/`.EMB`, no se procesa ni se digitaliza y se guarda en la carpeta local de archivos del servidor, como la matriz (D18). Se registra junto con el diseño y es opcional.
+**Alternativas:** no guardar imagen; guardarla como blob en la base; usar una URL externa.
+**Por qué:** en el taller casi siempre se entrega una imagen de referencia para preparar el bordado; tenerla junto al diseño reduce confusiones sin agregar un módulo nuevo.
+
+## D29 — El adelanto es un pago; no se etiqueta por pago
+**Fecha:** 2026-12-16 · **Fuente:** decisión del desarrollador (interpreta R25)
+**Decisión:** `Payment` no lleva `IsAdvance` ni un tipo de ingreso. El saldo de la orden es el total menos la suma de sus pagos; el adelanto es la suma de los pagos recibidos mientras no se cubra el total. Una orden puede tener uno o varios pagos; el primero suele ser el adelanto. El flujo de caja diario clasifica el ingreso con esa misma regla.
+**Alternativas:** marcar cada pago como adelanto o saldo; una tabla catálogo de tipos de ingreso.
+**Por qué:** en el taller el adelanto no es una entidad distinta del pago: es el dinero recibido antes de completar el total. Un campo de clasificación obligaría al operador a elegir y podría contradecir la suma real.
 
 ---
 

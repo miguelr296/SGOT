@@ -1,5 +1,10 @@
 ﻿using Clivera.Domain.Catalog;
+using Clivera.Domain.Customers;
+using Clivera.Domain.Designs;
+using Clivera.Domain.Orders;
 using Clivera.Domain.Parameters;
+using Clivera.Domain.Payments;
+using Clivera.Domain.Users;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -18,6 +23,12 @@ namespace Clivera.Infrastructure.Data
         public DbSet<Role> Roles => Set<Role>();
         public DbSet<GarmentType> GarmentTypes => Set<GarmentType>();
         public DbSet<BusinessParameter> BusinessParameters => Set<BusinessParameter>();
+        public DbSet<Customer> Customers => Set<Customer>();
+        public DbSet<Design> Designs => Set<Design>();
+        public DbSet<User> Users => Set<User>();
+        public DbSet<Order> Orders => Set<Order>();
+        public DbSet<OrderLine> OrderLines => Set<OrderLine>();
+        public DbSet<Payment> Payments => Set<Payment>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(CliveraDbContext).Assembly);

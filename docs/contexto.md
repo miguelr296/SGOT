@@ -2,9 +2,9 @@
 
 ## Estado actual
 - Semana 1 (sprint 1) · 2026-12-14 a 2026-12-21 · Objetivo: modelo de dominio en C# (Code First).
-- Tablero en inglés (D14). S1-01 (PR #10), S1-02 (PR #9) y S1-03 (PR #11) cerradas; S1-04 es la única tarjeta desbloqueada y está en curso en la rama `s1-04`.
-- Q3, Q8, Q9, Q15 y Q7 resueltas (D23, D21, D24, D22, D26); D25–D27 registradas. Siguiente decisión libre: D28. D25 queda sujeta a revisión al cierre de la semana 4.
-- S1-04 en curso: solución `Clivera.sln`, arquitectura D25, pruebas D26 y migración `InitialCatalog` con la siembra de catálogos. Falta commitear y abrir el PR `Closes #4`.
+- Tablero en inglés (D14). S1-01 (PR #10), S1-02 (PR #9), S1-03 (PR #11) y S1-04 (PR #12) cerradas; S1-05 implementada en la rama `s1-05` (prueba de R01 en verde), pendiente de commit, PR y merge.
+- Q3, Q8, Q9, Q15 y Q7 resueltas (D23, D21, D24, D22, D26); D25–D29 registradas. Siguiente decisión libre: D30. D25 queda sujeta a revisión al cierre de la semana 4.
+- S1-05: `Customer`, `Design`, `User`, `Order`, `OrderLine` y `Payment` (adelantado de S1-06), configuraciones Fluent API, migración `CoreEntities` y prueba de R01; `CommitmentDate` es `DateTime`, `Design.ImagePath` (D28) y el adelanto es un `Payment` (D29). Siguiente: S1-06 (issue #6) con `CuentaPorCobrar`, `CierreOperativo` e `HistorialEstadoOrden` en rama `s1-06`.
 
 ## Comandos
 - Tablero: `.\scripts\configurar-tablero-s1.ps1` (con `-DryRun` para simular).
@@ -28,9 +28,9 @@ Heredadas del proceso del proyecto de referencia; revisar en la primera retro y 
 - El capítulo 5 del informe (desde 5.3.1) describe un esquema que ya no se implementa (D11, corrección C001). No citarlo como respaldo de una regla ni de un diseño: usar 3.x/4.x o una decisión Dnn. Aviso permanente al inicio de `AGENTS.md`.
 - El esquema del informe 5.3 no se copia: los nombres de tablas y columnas salen del código (D11, D25). Si un documento cita una tabla, comprobar que la migración la cree con ese nombre exacto.
 - El encabezado de `decisiones.md` ("Siguiente: Dnn") se desincroniza del registro real (llegó a decir D14 con D22 escritas): para saber el siguiente número, mirar el último Dnn del archivo, no el encabezado.
-- S1-02 creó el repositorio, las carpetas y el tablero, pero no la solución .NET: no existe `.sln` ni `.csproj` hasta S1-04. No asumir que hay proyecto para compilar o migrar.
 - Las migraciones viven en `Clivera.Infrastructure`; `dotnet ef` se ejecuta con `--project src/Clivera.Infrastructure --startup-project src/Clivera.Web`. Si falta el segundo, falla por no encontrar el `DbContext`.
 - Una decisión nueva que cambia una lista (catálogo, estados, arquitectura) debe marcar como sustituidas todas las Dnn anteriores que la afirmaban, no solo la que se recuerda: buscar la palabra clave en `decisiones.md` y `correcciones/` antes de cerrar la sesión.
+- Si una entidad se adelanta de una tarjeta a otra (por ejemplo, `Payment` de S1-06 a S1-05), actualizar la tarjeta de origen y la de destino; si no, la tarjeta de origen pide crear algo que ya existe.
 
 ## Pendientes que no son de la semana actual
 - (ninguno)
