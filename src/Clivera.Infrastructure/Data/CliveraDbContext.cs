@@ -1,9 +1,11 @@
 ﻿using Clivera.Domain.Catalog;
+using Clivera.Domain.Closures;
 using Clivera.Domain.Customers;
 using Clivera.Domain.Designs;
 using Clivera.Domain.Orders;
 using Clivera.Domain.Parameters;
 using Clivera.Domain.Payments;
+using Clivera.Domain.Receivables;
 using Clivera.Domain.Users;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -29,6 +31,9 @@ namespace Clivera.Infrastructure.Data
         public DbSet<Order> Orders => Set<Order>();
         public DbSet<OrderLine> OrderLines => Set<OrderLine>();
         public DbSet<Payment> Payments => Set<Payment>();
+        public DbSet<Receivable> Receivables => Set<Receivable>();
+        public DbSet<OperationalClosure> OperationalClosures => Set<OperationalClosure>();
+        public DbSet<OrderStatusHistory> OrderStatusHistories => Set<OrderStatusHistory>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(CliveraDbContext).Assembly);

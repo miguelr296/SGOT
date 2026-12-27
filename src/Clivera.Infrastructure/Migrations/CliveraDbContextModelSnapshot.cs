@@ -107,6 +107,44 @@ namespace Clivera.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Clivera.Domain.Closures.OperationalClosure", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ActualMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ClosedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DelayMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("DeviationPercentage")
+                        .HasColumnType("decimal(6, 2)");
+
+                    b.Property<int>("EstimatedMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<int>("OrderId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderId")
+                        .IsUnique();
+
+                    b.ToTable("OperationalClosures", (string)null);
+                });
+
             modelBuilder.Entity("Clivera.Domain.Customers.Customer", b =>
                 {
                     b.Property<int>("Id")
@@ -271,6 +309,37 @@ namespace Clivera.Infrastructure.Migrations
                     b.ToTable("OrderLines", (string)null);
                 });
 
+            modelBuilder.Entity("Clivera.Domain.Orders.OrderStatusHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("ChangedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ChangedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChangedByUserId");
+
+                    b.HasIndex("OrderId");
+
+                    b.ToTable("OrderStatusHistories", (string)null);
+                });
+
             modelBuilder.Entity("Clivera.Domain.Parameters.BusinessParameter", b =>
                 {
                     b.Property<int>("Id")
@@ -387,6 +456,30 @@ namespace Clivera.Infrastructure.Migrations
                     b.ToTable("Payments", (string)null);
                 });
 
+            modelBuilder.Entity("Clivera.Domain.Receivables.Receivable", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderId")
+                        .IsUnique();
+
+                    b.ToTable("Receivables", (string)null);
+                });
+
             modelBuilder.Entity("Clivera.Domain.Users.User", b =>
                 {
                     b.Property<int>("Id")
@@ -421,6 +514,17 @@ namespace Clivera.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Users", (string)null);
+                });
+
+            modelBuilder.Entity("Clivera.Domain.Closures.OperationalClosure", b =>
+                {
+                    b.HasOne("Clivera.Domain.Orders.Order", "Order")
+                        .WithOne()
+                        .HasForeignKey("Clivera.Domain.Closures.OperationalClosure", "OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Order");
                 });
 
             modelBuilder.Entity("Clivera.Domain.Orders.Order", b =>
@@ -469,11 +573,41 @@ namespace Clivera.Infrastructure.Migrations
                     b.Navigation("Order");
                 });
 
+            modelBuilder.Entity("Clivera.Domain.Orders.OrderStatusHistory", b =>
+                {
+                    b.HasOne("Clivera.Domain.Users.User", "ChangedBy")
+                        .WithMany()
+                        .HasForeignKey("ChangedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Clivera.Domain.Orders.Order", "Order")
+                        .WithMany()
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ChangedBy");
+
+                    b.Navigation("Order");
+                });
+
             modelBuilder.Entity("Clivera.Domain.Payments.Payment", b =>
                 {
                     b.HasOne("Clivera.Domain.Orders.Order", "Order")
                         .WithMany("Payments")
                         .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Order");
+                });
+
+            modelBuilder.Entity("Clivera.Domain.Receivables.Receivable", b =>
+                {
+                    b.HasOne("Clivera.Domain.Orders.Order", "Order")
+                        .WithOne()
+                        .HasForeignKey("Clivera.Domain.Receivables.Receivable", "OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

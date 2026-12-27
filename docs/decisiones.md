@@ -2,7 +2,7 @@
 
 [← Índice](../README.md)
 
-Formato: fecha · decisión · alternativas consideradas · por qué. Siguiente: **D30**.
+Formato: fecha · decisión · alternativas consideradas · por qué. Siguiente: **D31**.
 
 D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. Desde D11 se registran las decisiones del desarrollo.
 
@@ -226,6 +226,12 @@ contrato del puerto y obligan a que la interfaz sea pequeña.
 **Decisión:** `Payment` no lleva `IsAdvance` ni un tipo de ingreso. El saldo de la orden es el total menos la suma de sus pagos; el adelanto es la suma de los pagos recibidos mientras no se cubra el total. Una orden puede tener uno o varios pagos; el primero suele ser el adelanto. El flujo de caja diario clasifica el ingreso con esa misma regla.
 **Alternativas:** marcar cada pago como adelanto o saldo; una tabla catálogo de tipos de ingreso.
 **Por qué:** en el taller el adelanto no es una entidad distinta del pago: es el dinero recibido antes de completar el total. Un campo de clasificación obligaría al operador a elegir y podría contradecir la suma real.
+
+## D30 — Métricas derivadas del cierre operativo
+**Fecha:** 2026-12-26 · **Fuente:** decisión del desarrollador
+**Decisión:** `OperationalClosure` no recibe `DelayMinutes` ni `DeviationPercentage` por parámetro: los calcula en el constructor. `DelayMinutes = ActualMinutes − EstimatedMinutes` y `DeviationPercentage = DelayMinutes ÷ EstimatedMinutes × 100`, redondeado a 2 decimales (`decimal(6,2)`). Un `EstimatedMinutes <= 0` lanza `ArgumentOutOfRangeException`.
+**Alternativas:** guardar los valores tal como los ingresa el usuario (puede contradecir los tiempos); dejar la desviación en 0 cuando el estimado es 0 (oculta un dato inválido).
+**Por qué:** son atributos derivados (informe 5.3.1, funcional); calcularlos evita inconsistencias entre tiempo real, retraso y desviación.
 
 ---
 
