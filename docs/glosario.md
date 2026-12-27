@@ -24,7 +24,11 @@ Siglas y términos del proyecto, explicados para quien no conoce el taller ni la
 | **Estado de la orden** | Situación de la orden en el taller: En Cola, En Máquina, Terminado o Entregado. Es un `enum` de C#, no una tabla catálogo (D12, D27). |
 | **Método de pago** | Efectivo o Transferencia/Yape. Es un `enum` de C#, no una tabla catálogo (D16, D27). |
 | **Estado de pago** | Situación del dinero de la orden: Pendiente, Parcial o Liquidado. Es un `enum` de C#, no una tabla catálogo (D15). |
-| **Historial de estados** | Registro de cada cambio de estado con fecha, hora y usuario (D13). |
+| **Historial de estados** | Registro de cada cambio de estado con fecha, hora y usuario; entidad `OrderStatusHistory`, una fila por cambio (D13, D27). |
+| **Cuenta por cobrar** | Control financiero 1:1 con la orden; entidad `Receivable`. Guarda el estado de pago y calcula lo pagado y el saldo desde los pagos de la orden (D15, D24, D29). |
+| **Cierre operativo** | Registro único por orden de las métricas al terminar; entidad `OperationalClosure` (D13, R24). |
+| **Retraso (DelayMinutes)** | Minutos reales menos minutos estimados en el cierre operativo; negativo si terminó antes. |
+| **Desviación porcentual (DeviationPercentage)** | Retraso ÷ tiempo estimado × 100, redondeado a 2 decimales; mide el error de la estimación. |
 | **Adelanto** | Pago parcial al hacer el pedido; se registra como el primer `Payment` de la orden (D29). |
 | **Saldo pendiente** | Lo que falta pagar de una orden (total − pagos recibidos) (R01). |
 | **Pago** | Dinero recibido por una orden; el adelanto es el primer pago y el saldo es lo que falta (R01, D29). |

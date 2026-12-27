@@ -2,9 +2,10 @@
 
 ## Estado actual
 - Semana 1 (sprint 1) · 2026-12-14 a 2026-12-21 · Objetivo: modelo de dominio en C# (Code First).
-- Tablero en inglés (D14). S1-01 (PR #10), S1-02 (PR #9), S1-03 (PR #11) y S1-04 (PR #12) cerradas; S1-05 implementada en la rama `s1-05` (prueba de R01 en verde), pendiente de commit, PR y merge.
+- Tablero en inglés (D14). S1-01 (PR #10), S1-02 (PR #9), S1-03 (PR #11), S1-04 (PR #12) y S1-05 (PR #13) cerradas; S1-06 implementada en la rama `s1-06` (build y prueba de R01 en verde; migración `ReceivablesAndClosures` generada sin aplicar), pendiente de commit, PR y merge.
 - Q3, Q8, Q9, Q15 y Q7 resueltas (D23, D21, D24, D22, D26); D25–D29 registradas. Siguiente decisión libre: D30. D25 queda sujeta a revisión al cierre de la semana 4.
-- S1-05: `Customer`, `Design`, `User`, `Order`, `OrderLine` y `Payment` (adelantado de S1-06), configuraciones Fluent API, migración `CoreEntities` y prueba de R01; `CommitmentDate` es `DateTime`, `Design.ImagePath` (D28) y el adelanto es un `Payment` (D29). Siguiente: S1-06 (issue #6) con `CuentaPorCobrar`, `CierreOperativo` e `HistorialEstadoOrden` en rama `s1-06`.
+- S1-05: `Customer`, `Design`, `User`, `Order`, `OrderLine` y `Payment` (adelantado de S1-06), configuraciones Fluent API, migración `CoreEntities` y prueba de R01; `CommitmentDate` es `DateTime`, `Design.ImagePath` (D28) y el adelanto es un `Payment` (D29).
+- S1-06: `Receivable` (Cuenta por cobrar, 1:1 con `Order`, `Status` como `PaymentStatus` en texto; pagado y saldo se calculan desde los pagos), `OperationalClosure` (Cierre operativo, 1:1; `DelayMinutes` = real − estimado y `DeviationPercentage` = retraso ÷ estimado × 100, 2 decimales) y `OrderStatusHistory` (Historial de estados, 1:N; `Status` como `OrderStatus` en texto), con configuraciones Fluent API y migración `ReceivablesAndClosures`. Siguiente: S1-07 (issue #7) con claves, índices y restricciones en rama `s1-07`, después de fusionar S1-06.
 
 ## Comandos
 - Tablero: `.\scripts\configurar-tablero-s1.ps1` (con `-DryRun` para simular).
