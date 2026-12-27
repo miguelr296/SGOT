@@ -50,7 +50,7 @@ Cada regla debe tener: categoría, condición, conclusión, origen, tipo de fuen
 | R21 | RIE E2 | Un formulario en digitación no se pierde ante una microinterrupción de red | 4.8 C | INFORME | 2 | 5 | — | Pendiente |
 | R22 | RIE F1 | El consumo de RAM y CPU en operación normal se mantiene ≤ 80 % | 4.9, D20 | INFORME | — | 5 | — | Pendiente |
 | R23 | NEG | Cliente: tipo Persona (DNI de 8 dígitos opcional) o Empresa (RUC de 11 dígitos obligatorio); teléfono de 9 dígitos obligatorio | 3.2.2, D19 | INFORME | 2 | 2 | — | Pendiente |
-| R24 | NEG | Cada orden tiene una sola cuenta por cobrar y un solo cierre operativo (1:1) | 3.2.4, D12, D24 | INFORME | 2, 4 | 1, 4 | — | Pendiente |
+| R24 | NEG | Cada orden tiene una sola cuenta por cobrar y un solo cierre operativo (1:1) | 3.2.4, D12, D24 | INFORME | 2, 4 | 1, 4 | ModelConstraintsTests.SaveChanges_WithDuplicateReceivableForOrder_ThrowsDbUpdateException; ModelConstraintsTests.SaveChanges_WithDuplicateOperationalClosureForOrder_ThrowsDbUpdateException | Probada |
 | R25 | NEG | Todo ingreso se clasifica como adelanto o saldo en el flujo de caja diario | 3.2.4 | INFORME | 4 | 4 | — | Pendiente |
 | R26 | NEG | El micro-reporte muestra los ingresos acumulados del mes frente a la meta de cobertura | 3.2.4, D23 | INFORME | 4 | 4 | — | Pendiente |
 | R27 | OPE | El tiempo calculado (Σ líneas con matriz ÷ puntadas por minuto × (1 + buffer)) se compara con el estimado manual y nunca lo sobrescribe: aviso fuerte si lo supera, aviso suave si queda por debajo del 25 % del estimado | D22, D23 | SUPUESTO | 3 | 3 | — | Pendiente |
