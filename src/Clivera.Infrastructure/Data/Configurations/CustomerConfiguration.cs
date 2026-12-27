@@ -8,7 +8,8 @@ namespace Clivera.Infrastructure.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Customer> builder)
         {
-            builder.ToTable("Customers");
+            builder.ToTable("Customers", table =>
+                table.HasCheckConstraint("CK_Customers_Type", "[Type] IN ('Person', 'Company')"));
             builder.HasKey(customer => customer.Id);
 
             builder.Property(customer => customer.Type)

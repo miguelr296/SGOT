@@ -125,7 +125,8 @@ namespace Clivera.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("DeviationPercentage")
-                        .HasColumnType("decimal(6, 2)");
+                        .HasPrecision(6, 2)
+                        .HasColumnType("decimal(6,2)");
 
                     b.Property<int>("EstimatedMinutes")
                         .HasColumnType("int");
@@ -142,7 +143,10 @@ namespace Clivera.Infrastructure.Migrations
                     b.HasIndex("OrderId")
                         .IsUnique();
 
-                    b.ToTable("OperationalClosures", (string)null);
+                    b.ToTable("OperationalClosures", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_OperationalClosures_EstimatedMinutes_Positive", "[EstimatedMinutes] > 0");
+                        });
                 });
 
             modelBuilder.Entity("Clivera.Domain.Customers.Customer", b =>
@@ -174,7 +178,10 @@ namespace Clivera.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Customers", (string)null);
+                    b.ToTable("Customers", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Customers_Type", "[Type] IN ('Person', 'Company')");
+                        });
                 });
 
             modelBuilder.Entity("Clivera.Domain.Designs.Design", b =>
@@ -211,7 +218,10 @@ namespace Clivera.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Designs", (string)null);
+                    b.ToTable("Designs", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Designs_StitchCount_Range", "[StitchCount] IS NULL OR ([StitchCount] >= 1 AND [StitchCount] <= 500000)");
+                        });
                 });
 
             modelBuilder.Entity("Clivera.Domain.Orders.Order", b =>
@@ -232,6 +242,7 @@ namespace Clivera.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("Discount")
+                        .HasPrecision(7, 2)
                         .HasColumnType("decimal(7,2)");
 
                     b.Property<DateTime>("EstimatedAt")
@@ -257,7 +268,12 @@ namespace Clivera.Infrastructure.Migrations
 
                     b.HasIndex("EstimatedByUserId");
 
-                    b.ToTable("Orders", (string)null);
+                    b.HasIndex("Status", "CommitmentDate");
+
+                    b.ToTable("Orders", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Orders_Status", "[Status] IN ('Queued', 'InMachine', 'Finished', 'Delivered')");
+                        });
                 });
 
             modelBuilder.Entity("Clivera.Domain.Orders.OrderLine", b =>
@@ -280,6 +296,7 @@ namespace Clivera.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("HeightCm")
+                        .HasPrecision(5, 2)
                         .HasColumnType("decimal(5,2)");
 
                     b.Property<int>("OrderId")
@@ -293,9 +310,11 @@ namespace Clivera.Infrastructure.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<decimal>("UnitPrice")
+                        .HasPrecision(7, 2)
                         .HasColumnType("decimal(7,2)");
 
                     b.Property<decimal>("WidthCm")
+                        .HasPrecision(5, 2)
                         .HasColumnType("decimal(5,2)");
 
                     b.HasKey("Id");
@@ -337,7 +356,10 @@ namespace Clivera.Infrastructure.Migrations
 
                     b.HasIndex("OrderId");
 
-                    b.ToTable("OrderStatusHistories", (string)null);
+                    b.ToTable("OrderStatusHistories", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_OrderStatusHistories_Status", "[Status] IN ('Queued', 'InMachine', 'Finished', 'Delivered')");
+                        });
                 });
 
             modelBuilder.Entity("Clivera.Domain.Parameters.BusinessParameter", b =>
@@ -364,6 +386,7 @@ namespace Clivera.Infrastructure.Migrations
                         .HasColumnType("nvarchar(12)");
 
                     b.Property<decimal?>("Value")
+                        .HasPrecision(7, 2)
                         .HasColumnType("decimal(7,2)");
 
                     b.HasKey("Id");
@@ -436,6 +459,7 @@ namespace Clivera.Infrastructure.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<decimal>("Amount")
+                        .HasPrecision(7, 2)
                         .HasColumnType("decimal(7,2)");
 
                     b.Property<string>("Method")
@@ -453,7 +477,10 @@ namespace Clivera.Infrastructure.Migrations
 
                     b.HasIndex("OrderId");
 
-                    b.ToTable("Payments", (string)null);
+                    b.ToTable("Payments", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Payments_Method", "[Method] IN ('Cash', 'DigitalTransfer')");
+                        });
                 });
 
             modelBuilder.Entity("Clivera.Domain.Receivables.Receivable", b =>
@@ -477,7 +504,10 @@ namespace Clivera.Infrastructure.Migrations
                     b.HasIndex("OrderId")
                         .IsUnique();
 
-                    b.ToTable("Receivables", (string)null);
+                    b.ToTable("Receivables", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Receivables_Status", "[Status] IN ('Pending', 'Partial', 'Settled')");
+                        });
                 });
 
             modelBuilder.Entity("Clivera.Domain.Users.User", b =>

@@ -16,7 +16,7 @@ namespace Clivera.Infrastructure.Data.Configurations
             builder.ToTable("BusinessParameters");
             builder.HasKey(parameter => parameter.Id);
             builder.Property(parameter => parameter.Key).IsRequired().HasMaxLength(40);
-            builder.Property(parameter => parameter.Value).HasColumnType("decimal(7,2)");
+            builder.Property(parameter => parameter.Value).HasPrecision(7, 2);
             builder.Property(parameter => parameter.Unit).IsRequired().HasMaxLength(12);
             builder.Property(parameter => parameter.Description).IsRequired().HasMaxLength(200);
             builder.HasIndex(parameter => parameter.Key).IsUnique();

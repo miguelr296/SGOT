@@ -8,7 +8,8 @@ namespace Clivera.Infrastructure.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Receivable> builder)
         {
-            builder.ToTable("Receivables");
+            builder.ToTable("Receivables", table =>
+                table.HasCheckConstraint("CK_Receivables_Status", "[Status] IN ('Pending', 'Partial', 'Settled')"));
             builder.HasKey(receivable => receivable.Id);
 
             builder.Property(receivable => receivable.Status)
