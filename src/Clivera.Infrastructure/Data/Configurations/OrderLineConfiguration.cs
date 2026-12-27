@@ -15,17 +15,20 @@ namespace Clivera.Infrastructure.Data.Configurations
                 .IsRequired();
 
             builder.Property(line => line.UnitPrice)
-                .HasColumnType("decimal(7,2)");
+                .HasPrecision(7, 2)
+                .IsRequired();
 
             builder.Property(line => line.EmbroideryDescription)
                 .IsRequired()
                 .HasMaxLength(255);
 
             builder.Property(line => line.WidthCm)
-                .HasColumnType("decimal(5,2)");
+                .HasPrecision(5, 2)
+                .IsRequired();
 
             builder.Property(line => line.HeightCm)
-                .HasColumnType("decimal(5,2)");
+                .HasPrecision(5, 2)
+                .IsRequired();
 
             builder.Property(line => line.TechnicalNotes)
                 .HasMaxLength(500);

@@ -8,7 +8,10 @@ namespace Clivera.Infrastructure.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<OrderStatusHistory> builder)
         {
-            builder.ToTable("OrderStatusHistories");
+            builder.ToTable("OrderStatusHistories", table =>
+                table.HasCheckConstraint(
+                    "CK_OrderStatusHistories_Status",
+                    "[Status] IN ('Queued', 'InMachine', 'Finished', 'Delivered')"));
             builder.HasKey(h => h.Id);
 
             builder.Property(h => h.Status)

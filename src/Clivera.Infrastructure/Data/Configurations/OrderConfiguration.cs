@@ -8,7 +8,10 @@ namespace Clivera.Infrastructure.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Order> builder)
         {
-            builder.ToTable("Orders");
+            builder.ToTable("Orders", table =>
+                table.HasCheckConstraint(
+                    "CK_Orders_Status",
+                    "[Status] IN ('Queued', 'InMachine', 'Finished', 'Delivered')"));
             builder.HasKey(order => order.Id);
 
             builder.Property(order => order.CommitmentDate)
@@ -21,7 +24,8 @@ namespace Clivera.Infrastructure.Data.Configurations
                 .IsRequired();
 
             builder.Property(order => order.Discount)
-                .HasColumnType("decimal(7,2)");
+                .HasPrecision(7, 2)
+                .IsRequired();
 
             builder.Property(order => order.Status)
                 .HasConversion<string>()
@@ -56,6 +60,8 @@ namespace Clivera.Infrastructure.Data.Configurations
 
             builder.Navigation(order => order.Lines)
                 .UsePropertyAccessMode(PropertyAccessMode.Field);
+
+            builder.HasIndex(order => new { order.Status, order.CommitmentDate });
         }
     }
 }

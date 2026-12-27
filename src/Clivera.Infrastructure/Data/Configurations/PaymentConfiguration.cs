@@ -8,11 +8,13 @@ namespace Clivera.Infrastructure.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Payment> builder)
         {
-            builder.ToTable("Payments");
+            builder.ToTable("Payments", table =>
+                table.HasCheckConstraint("CK_Payments_Method", "[Method] IN ('Cash', 'DigitalTransfer')"));
             builder.HasKey(payment => payment.Id);
 
             builder.Property(payment => payment.Amount)
-                .HasColumnType("decimal(7,2)");
+                .HasPrecision(7, 2)
+                .IsRequired();
 
             builder.Property(payment => payment.Method)
                 .HasConversion<string>()

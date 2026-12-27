@@ -8,7 +8,10 @@ namespace Clivera.Infrastructure.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Design> builder)
         {
-            builder.ToTable("Designs");
+            builder.ToTable("Designs", table =>
+                table.HasCheckConstraint(
+                    "CK_Designs_StitchCount_Range",
+                    "[StitchCount] IS NULL OR ([StitchCount] >= 1 AND [StitchCount] <= 500000)"));
             builder.HasKey(design => design.Id);
 
             builder.Property(design => design.Name)

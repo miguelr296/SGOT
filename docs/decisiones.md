@@ -2,7 +2,7 @@
 
 [← Índice](../README.md)
 
-Formato: fecha · decisión · alternativas consideradas · por qué. Siguiente: **D31**.
+Formato: fecha · decisión · alternativas consideradas · por qué. Siguiente: **D33**.
 
 D01–D10 se **heredan del informe** (`PROYECTO_SGOT.pdf`) y ya vienen tomadas. Desde D11 se registran las decisiones del desarrollo.
 
@@ -232,6 +232,22 @@ contrato del puerto y obligan a que la interfaz sea pequeña.
 **Decisión:** `OperationalClosure` no recibe `DelayMinutes` ni `DeviationPercentage` por parámetro: los calcula en el constructor. `DelayMinutes = ActualMinutes − EstimatedMinutes` y `DeviationPercentage = DelayMinutes ÷ EstimatedMinutes × 100`, redondeado a 2 decimales (`decimal(6,2)`). Un `EstimatedMinutes <= 0` lanza `ArgumentOutOfRangeException`.
 **Alternativas:** guardar los valores tal como los ingresa el usuario (puede contradecir los tiempos); dejar la desviación en 0 cuando el estimado es 0 (oculta un dato inválido).
 **Por qué:** son atributos derivados (informe 5.3.1, funcional); calcularlos evita inconsistencias entre tiempo real, retraso y desviación.
+
+## D31 — Pruebas de integridad referencial con SQLite en memoria
+**Fecha:** 2026-12-26 · **Fuente:** decisión del desarrollador
+**Decisión:** complementa D26: se agrega `tests/Clivera.Infrastructure.Tests` con `Microsoft.EntityFrameworkCore.Sqlite` 8.0.34 (licencia MIT; SQLite es de dominio público) para probar contra una base relacional las restricciones del modelo EF Core: PK, FK, UNIQUE y CHECK. SQLite vive solo en las pruebas, en memoria por conexión (`Data Source=:memory:`) y con `Foreign Keys=True`. La base del producto sigue siendo SQL Server Express y ninguna migración se aplica en las pruebas; la primera aplicación sigue en S2-01.
+**Alternativas:** revisar solo metadatos del modelo (no comprueba que la base rechace una fila); usar SQL Server Express local (ata el `dotnet test` al servicio y a S2-01); usar el proveedor InMemory de EF Core (no aplica FK, UNIQUE ni CHECK).
+**Por qué:** S1-07 exige verificar que la base rechaza un registro huérfano y que se cumple el 1:1 de R24; SQLite es relacional, gratuito y corre en el pipeline sin servidor.
+
+## D32 — Restricciones CHECK e índice de cola en la base
+**Fecha:** 2026-12-26 · **Fuente:** decisión del desarrollador
+**Decisión:** se declaran con Fluent API y viajan en la migración `Constraints` (no aplicada; se aplica en S2-01):
+- CHECK sobre las columnas enum guardadas como texto: `Customers.Type`, `Orders.Status`, `OrderStatusHistories.Status`, `Payments.Method` y `Receivables.Status`, con los nombres que genera `HasConversion<string>()` (D15, D27).
+- CHECK de rango de `Designs.StitchCount`: `NULL` o entre 1 y 500 000 (R10, D18); el diseño sin matriz sigue permitido.
+- CHECK de `OperationalClosures.EstimatedMinutes > 0` (D30).
+- Índice `IX_Orders_Status_CommitmentDate` para listar las órdenes activas por fecha de compromiso (R07).
+**Alternativas:** validar solo en el dominio (una carga directa o un script podrían saltarse la regla); usar tablas catálogo para los enum (descartado en D15 y D27); no indexar la cola (obligaría a recorrer toda la tabla).
+**Por qué:** la base debe rechazar valores imposibles aunque otro adaptador escriba en ella; los CHECK refuerzan reglas ya decididas y el índice prepara la lectura del tablero (S3-01). La unicidad 1:1 de `Receivables` y `OperationalClosures` ya estaba configurada en S1-06 (R24, D24).
 
 ---
 

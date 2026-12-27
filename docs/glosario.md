@@ -56,6 +56,8 @@ Siglas y términos del proyecto, explicados para quien no conoce el taller ni la
 | **SQL Server Express** | Edición gratuita de SQL Server, hasta 10 GB por base. |
 | **IDENTITY** | Propiedad de SQL Server que numera automáticamente las claves primarias. |
 | **PK / FK / UNIQUE** | Clave primaria, clave foránea y restricción de valor único. |
+| **CHECK** | Restricción de la base que exige que los valores de una columna cumplan una condición (por ejemplo, un estado permitido o un rango). |
+| **SQLite en memoria** | Base relacional embebida que se usa solo en las pruebas de restricciones (`tests/Clivera.Infrastructure.Tests`); no es la base del producto, que es SQL Server Express (D31). |
 | **3FN** | Tercera forma normal: diseño de tablas sin redundancia. |
 | **DECIMAL(7,2)** | Número con 7 dígitos y 2 decimales; para dinero (evita errores de redondeo). |
 | **Transacción / rollback** | Grupo de operaciones que se guardan juntas o no se guardan; el rollback deshace todo si algo falla. |

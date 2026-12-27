@@ -8,7 +8,10 @@ namespace Clivera.Infrastructure.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<OperationalClosure> builder)
         {
-            builder.ToTable("OperationalClosures");
+            builder.ToTable("OperationalClosures", table =>
+                table.HasCheckConstraint(
+                    "CK_OperationalClosures_EstimatedMinutes_Positive",
+                    "[EstimatedMinutes] > 0"));
             builder.HasKey(closure => closure.Id);
 
             builder.Property(closure => closure.ClosedAt)
@@ -24,7 +27,7 @@ namespace Clivera.Infrastructure.Data.Configurations
                    .IsRequired();
 
             builder.Property(closure => closure.DeviationPercentage)
-                   .HasColumnType("decimal(6, 2)")
+                   .HasPrecision(6, 2)
                    .IsRequired();
 
             builder.Property(closure => closure.Notes)
